@@ -111,6 +111,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 8
+  health: 200
+  max_scale: 2
+  min_scale: 0.5
 --- !u!1 &5418936133507524009
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,10 +1,21 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class enemy : MonoBehaviour
 {
     public float speed;
     public float health = 200;
+    public float max_scale = 2.0f;
+    public float min_scale = 0.5f;
+
+    void Start()
+    {
+        //randomise scale
+        float random_scale = Random.Range(min_scale, max_scale);
+        transform.localScale = new Vector3(random_scale, random_scale, 1);
+    }
     
     void Update()
     {
