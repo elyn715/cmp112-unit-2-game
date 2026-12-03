@@ -2,6 +2,8 @@ using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public enum FacingDir {LEFT, RIGHT};
+
 public class player : MonoBehaviour
 {
     private float move_x;
@@ -12,7 +14,7 @@ public class player : MonoBehaviour
     private bool airbourne = false;
     private bool can_wall_jump = false;
     private bool used_wall_jump = false;
-    
+    private FacingDir dir = FacingDir.RIGHT;
     private Rigidbody2D rb;
 
     void Start()
@@ -23,7 +25,19 @@ public class player : MonoBehaviour
     void OnMove(InputValue value)
     {
         move_x = value.Get<Vector2>().x;
+        if(move_x < 0)
+        {
+            dir = FacingDir.LEFT;
+            transform.eulerAngles = new Vector3(0, 180, 0);
+        }
+        else if(move_x > 0)
+        {
+            dir = FacingDir.RIGHT;
+            transform.eulerAngles = new Vector3(0, 0, 0);
+        }
     }
+    
+    public FacingDir get_facing_dir(){return dir;}
 
     void OnJump(InputValue value)
     {
