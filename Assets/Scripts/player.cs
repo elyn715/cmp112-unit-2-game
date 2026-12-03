@@ -6,6 +6,18 @@ public enum FacingDir {LEFT, RIGHT};
 
 public class player : MonoBehaviour
 {
+    public static player instance;
+
+    void Awake()
+    {
+        if (!instance)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else Destroy(gameObject);
+    }
+    
     private float move_x;
     private float move_y;
     public float speed = 5.0f;
