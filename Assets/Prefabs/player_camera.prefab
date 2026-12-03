@@ -153,3 +153,4 @@ MonoBehaviour:
   player: {fileID: 2053150452051950497, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
   x_left_limit: -10
   x_right_limit: 20
+  y_player_limit: 1.5
