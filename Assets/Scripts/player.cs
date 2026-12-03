@@ -28,6 +28,7 @@ public class player : MonoBehaviour
     private bool used_wall_jump = false;
     private FacingDir dir = FacingDir.RIGHT;
     private Rigidbody2D rb;
+    private int attack = 100;
 
     void Start()
     {
@@ -50,6 +51,7 @@ public class player : MonoBehaviour
     }
     
     public FacingDir get_facing_dir(){return dir;}
+    public int get_attack(){return attack;}
 
     void OnJump(InputValue value)
     {
