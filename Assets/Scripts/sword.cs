@@ -16,6 +16,7 @@ public class sword : MonoBehaviour
         {
             attacking = true;
             sprite.enabled = true;
+            GetComponentInChildren<BoxCollider2D>().enabled = true;
             
             switch (dir)
             {
@@ -32,6 +33,7 @@ public class sword : MonoBehaviour
         foreach (SpriteRenderer s in GetComponentsInChildren<SpriteRenderer>()) 
             if (s.name == "sword_sprite") sprite = s;
         sprite.enabled = false;
+        GetComponentInChildren<BoxCollider2D>().enabled = false;
         
         dir = GetComponentInParent<player>().get_facing_dir();
         
@@ -51,6 +53,7 @@ public class sword : MonoBehaviour
                     {
                         attacking = false;
                         sprite.enabled = false;
+                        GetComponentInChildren<BoxCollider2D>().enabled = false;
                     }
                     break;
                 case FacingDir.RIGHT:
@@ -59,6 +62,7 @@ public class sword : MonoBehaviour
                     {
                         attacking = false; 
                         sprite.enabled = false;
+                        GetComponentInChildren<BoxCollider2D>().enabled = false;
                     }
                     break;
             }
