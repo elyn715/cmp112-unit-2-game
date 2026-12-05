@@ -1,4 +1,5 @@
 using NUnit.Framework.Constraints;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -29,6 +30,9 @@ public class player : MonoBehaviour
     private FacingDir dir = FacingDir.RIGHT;
     private Rigidbody2D rb;
     private int attack = 100;
+
+    private int money = 0;
+    public TMP_Text money_text;
 
     void Start()
     {
@@ -92,6 +96,11 @@ public class player : MonoBehaviour
         {
             airbourne = false;
             used_wall_jump = false;
+        }
+        else if (collision.gameObject.CompareTag("money"))
+        {
+            ++money;
+            money_text.text = "money: " + money;
         }
     }
 

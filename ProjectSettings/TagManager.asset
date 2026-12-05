@@ -8,6 +8,7 @@ TagManager:
   - wall
   - sword
   - player
+  - money
   layers:
   - Default
   - TransparentFX
