@@ -1,8 +1,21 @@
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 public class camera : MonoBehaviour
 {
+    public static camera instance;
+
+    void Awake()
+    {
+        if (!instance)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else Destroy(gameObject);
+    }
+    
     public player player;
     private int CAMERA_Z = -10;
 
@@ -10,7 +23,7 @@ public class camera : MonoBehaviour
     public float x_right_limit = 20.0f;
     public float y_player_limit = 5.0f;
 
-    private float world_width;
+    [NonSerialized] public float world_width;
 
     void Start()
     {

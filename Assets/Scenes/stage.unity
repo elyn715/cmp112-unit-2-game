@@ -695,6 +695,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
+      propertyPath: stage_left_x_limit
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
+      propertyPath: stage_right_x_limit
+      value: 27
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
       propertyPath: spawn_points.Array.size
       value: 2
       objectReference: {fileID: 0}
