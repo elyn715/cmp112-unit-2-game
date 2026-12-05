@@ -175,6 +175,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0958842c847f66e42bf6f526c8524a43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  lerp_delay: 0.6
+  speed: 0.08
 --- !u!50 &6225463201419434922
 Rigidbody2D:
   serializedVersion: 5

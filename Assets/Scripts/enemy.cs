@@ -39,10 +39,10 @@ public class enemy : MonoBehaviour
                 {
                     money new_money = spawner.instance.money_pool.Get();
                     new_money.transform.position = transform.position;
+                    
                     //add a random force to the rigidbody
-                    float x_force = Random.Range(-1000.0f, 1000.0f);
-                    float y_force = Random.Range(0.0f, 500.0f);
-                    new_money.GetComponent<Rigidbody2D>().AddForce(new Vector2(x_force, y_force));
+                    new_money.GetComponent<Rigidbody2D>().AddForce(new Vector2(Random.Range(-1000.0f, 1000.0f), Random.Range(0.0f, 500.0f)));
+                    new_money.start_delay();
                 }
             }
         }
