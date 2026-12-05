@@ -4,13 +4,9 @@ using System.Collections.Generic;
 
 public class spawner : MonoBehaviour
 {
-    [SerializeField] public List<Vector3> spawn_points;
     //spawn a new enemy every second
     public float spawn_interval = 1.0f;
-    
-    //private Vector3 default_spawn = new Vector3(0, 2, 0);
     private bool waiting = false;
-    //private int list_index = 0;
 
     public float stage_left_x_limit = 0.0f;
     public float stage_right_x_limit = 0.0f;
@@ -18,55 +14,47 @@ public class spawner : MonoBehaviour
     
     public enemy enemy_type;
 
+    private bool interval_increase_waiting = true;
+    public float interval_increase_rate = 2.0f;
+
+    private IEnumerator increase_interval()
+    {
+        interval_increase_waiting = true;
+        yield return new WaitForSeconds(interval_increase_rate);
+        spawn_interval *= 0.8f;
+        interval_increase_waiting = false;
+    }
+    
+    void Start()
+    {
+        StartCoroutine(increase_interval());
+    }
+    
     IEnumerator spawn_enemy()
     {
-        //check the possible spawn points - either side of the player camera
-        //if one is avaiable - off screen,
-        //use that one
-        //try to use the other one next time, but just use that one again if the other is unavailable
-        
-        //start with right
-
         float camera_left_spawn = camera.instance.transform.position.x - camera.instance.world_width - 1.0f;
         float camera_right_spawn = camera.instance.transform.position.x + camera.instance.world_width + 1.0f;
 
         if (last_used_right)
         {
-            //check left, use if available
             if (camera_left_spawn > stage_left_x_limit)
             {
-                //use
+                //use left
                 Instantiate(enemy_type, new Vector3(camera_left_spawn, 2, 0), transform.rotation);
                 last_used_right = false;
             }
-            else
-            {
-                //use right
-                Instantiate(enemy_type, new Vector3(camera_right_spawn, 2, 0), transform.rotation);
-            }
+            else Instantiate(enemy_type, new Vector3(camera_right_spawn, 2, 0), transform.rotation); //use right
         }
         else
         {
             if (camera_right_spawn < stage_right_x_limit)
             {
-                //use
+                //use right
                 Instantiate(enemy_type, new Vector3(camera_right_spawn, 2, 0), transform.rotation);
                 last_used_right = true;
             }
-            else
-            {
-                //use left
-                Instantiate(enemy_type, new Vector3(camera_left_spawn, 2, 0), transform.rotation);
-            }
+            else Instantiate(enemy_type, new Vector3(camera_left_spawn, 2, 0), transform.rotation); //use left
         }
-        
-        /*if (spawn_points.Count > 0)
-        {
-            Instantiate(enemy_type, spawn_points[list_index], transform.rotation);
-            if(list_index + 1 < spawn_points.Count) ++list_index;
-            else list_index = 0;
-        }
-        else Instantiate(enemy_type, default_spawn, transform.rotation);*/
         waiting = true;
         yield return new WaitForSeconds(spawn_interval);
         waiting = false;
@@ -74,9 +62,10 @@ public class spawner : MonoBehaviour
     
     void Update()
     {
-        if (!waiting)
-        {
-            StartCoroutine(spawn_enemy());
-        }
+        //spawn enemy every interval
+        if (!waiting) StartCoroutine(spawn_enemy());
+        
+        //every 2 seconds, the spawn interval decreases by 20%
+        if (!interval_increase_waiting) StartCoroutine(increase_interval());
     }
 }

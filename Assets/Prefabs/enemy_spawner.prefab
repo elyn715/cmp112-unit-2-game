@@ -44,6 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 599612fff82576646931748b8b7a7275, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  spawn_points: []
-  spawn_interval: 5
+  spawn_interval: 2
+  stage_left_x_limit: 0
+  stage_right_x_limit: 0
   enemy_type: {fileID: 8298859936716543496, guid: fec6465276e760b4482f4e0dc8c6e1d3, type: 3}
+  interval_increase_rate: 5
