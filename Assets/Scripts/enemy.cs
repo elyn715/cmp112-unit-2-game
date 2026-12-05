@@ -19,12 +19,11 @@ public class enemy : MonoBehaviour
     
     void Update()
     {
-        if (Mathf.Abs(player.instance.transform.position.x - transform.position.x) > 0.0001f)
-        {
-            transform.position = new Vector3(Mathf.Lerp(transform.position.x, player.instance.transform.position.x, 0.0005f * speed), transform.position.y, transform.position.z);
-        }
+        if (player.instance.transform.position.x - transform.position.x > 0) transform.position += new Vector3(speed * Time.deltaTime, 0, 0); //move right
+        else transform.position -= new Vector3(speed * Time.deltaTime, 0, 0); //move left
     }
 
+    //lose health on sword collision
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("sword"))
