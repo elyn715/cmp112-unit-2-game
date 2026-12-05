@@ -7,6 +7,7 @@ TagManager:
   - floor
   - wall
   - sword
+  - player
   layers:
   - Default
   - TransparentFX

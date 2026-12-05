@@ -114,6 +114,8 @@ MonoBehaviour:
   health: 200
   max_scale: 2
   min_scale: 0.5
+  money: {fileID: 8718167492403129198, guid: 03258f9208ead304181f39bd4fa93f78, type: 3}
+  money_to_drop: 5
 --- !u!1 &5418936133507524009
 GameObject:
   m_ObjectHideFlags: 0
