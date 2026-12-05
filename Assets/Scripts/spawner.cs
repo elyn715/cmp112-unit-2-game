@@ -27,9 +27,11 @@ public class spawner : MonoBehaviour
     private bool last_used_right = false;
     
     public enemy enemy_type;
+    public money money_type;
 
     [NonSerialized] public IObjectPool<enemy> enemy_pool;
-
+    [NonSerialized] public IObjectPool<money> money_pool;
+    
     private bool interval_increase_waiting = true;
     public float interval_increase_rate = 2.0f;
 
@@ -55,6 +57,20 @@ public class spawner : MonoBehaviour
         }, enemy =>
         {
             if(enemy) Destroy(enemy.gameObject);
+        }, false,  10, 100);
+        
+        money_pool = new ObjectPool<money>(() =>
+        {
+            return Instantiate(money_type);
+        }, money =>
+        {
+            money.gameObject.SetActive(true);
+        }, money =>
+        {
+            money.gameObject.SetActive(false);
+        }, money =>
+        {
+            if(money) Destroy(money.gameObject);
         }, false,  10, 100);
         
         StartCoroutine(increase_interval());

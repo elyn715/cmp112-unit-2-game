@@ -10,7 +10,7 @@ public class enemy : MonoBehaviour
     public float max_scale = 2.0f;
     public float min_scale = 0.5f;
 
-    public money money;
+    //public money money;
     public int money_to_drop = 5;
 
     void Start()
@@ -37,9 +37,10 @@ public class enemy : MonoBehaviour
                 spawner.instance.enemy_pool.Release(this);
                 for (int i = 0; i < money_to_drop; ++i)
                 {
-                    Instantiate(money, new Vector3(transform.position.x + i * 0.5f, transform.position.y, transform.position.z), transform.rotation);
+                    money new_money = spawner.instance.money_pool.Get();
+                    new_money.transform.position = new Vector3(transform.position.x + i * 0.5f, transform.position.y, transform.position.z);
                     //add a random force to the rigidbody
-                    
+
                 }
             }
         }

@@ -48,4 +48,5 @@ MonoBehaviour:
   stage_left_x_limit: 0
   stage_right_x_limit: 0
   enemy_type: {fileID: 8298859936716543496, guid: fec6465276e760b4482f4e0dc8c6e1d3, type: 3}
+  money_type: {fileID: 8718167492403129198, guid: 03258f9208ead304181f39bd4fa93f78, type: 3}
   interval_increase_rate: 5

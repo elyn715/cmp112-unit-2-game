@@ -7,7 +7,7 @@ public class money : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("player"))
         {
-            Destroy(gameObject);
+            spawner.instance.money_pool.Release(this);
         }
     }
 }
