@@ -854,15 +854,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5137540304559522000, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: speed
-      value: 10
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5137540304559522000, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: end_angle
-      value: 140
+      value: 160
       objectReference: {fileID: 0}
     - target: {fileID: 5137540304559522000, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: start_angle
-      value: 10
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 6345845404179063299, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: m_LocalPosition.x

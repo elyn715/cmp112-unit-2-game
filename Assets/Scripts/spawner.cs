@@ -1,9 +1,23 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Pool;
 
 public class spawner : MonoBehaviour
 {
+    public static spawner instance;
+
+    void Awake()
+    {
+        if (!instance)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else Destroy(gameObject);
+    }
+    
     //spawn a new enemy every second
     public float spawn_interval = 1.0f;
     private bool waiting = false;
@@ -13,6 +27,8 @@ public class spawner : MonoBehaviour
     private bool last_used_right = false;
     
     public enemy enemy_type;
+
+    [NonSerialized] public IObjectPool<enemy> enemy_pool;
 
     private bool interval_increase_waiting = true;
     public float interval_increase_rate = 2.0f;
@@ -27,34 +43,44 @@ public class spawner : MonoBehaviour
     
     void Start()
     {
+        enemy_pool = new ObjectPool<enemy>(() =>
+        {
+            return Instantiate(enemy_type);
+        }, enemy =>
+        {
+            enemy.gameObject.SetActive(true);
+        }, enemy =>
+        {
+            enemy.gameObject.SetActive(false);
+        }, enemy =>
+        {
+            if(enemy) Destroy(enemy.gameObject);
+        }, false,  10, 100);
+        
         StartCoroutine(increase_interval());
     }
     
     IEnumerator spawn_enemy()
     {
         float camera_left_spawn = camera.instance.transform.position.x - camera.instance.world_width - 1.0f;
-        float camera_right_spawn = camera.instance.transform.position.x + camera.instance.world_width + 1.0f;
-
+        float spawn_to_use = camera.instance.transform.position.x + camera.instance.world_width + 1.0f; //right spawn by default
+        
         if (last_used_right)
         {
-            if (camera_left_spawn > stage_left_x_limit)
+            if (camera_left_spawn > stage_left_x_limit) //use left
             {
-                //use left
-                Instantiate(enemy_type, new Vector3(camera_left_spawn, 2, 0), transform.rotation);
+                spawn_to_use = camera_left_spawn;
                 last_used_right = false;
             }
-            else Instantiate(enemy_type, new Vector3(camera_right_spawn, 2, 0), transform.rotation); //use right
         }
         else
         {
-            if (camera_right_spawn < stage_right_x_limit)
-            {
-                //use right
-                Instantiate(enemy_type, new Vector3(camera_right_spawn, 2, 0), transform.rotation);
-                last_used_right = true;
-            }
-            else Instantiate(enemy_type, new Vector3(camera_left_spawn, 2, 0), transform.rotation); //use left
+            if (spawn_to_use < stage_right_x_limit) last_used_right = true; //use right
+            else spawn_to_use = camera_left_spawn; //use left
         }
+        enemy new_enemy = enemy_pool.Get();
+        new_enemy.transform.position = new Vector3(spawn_to_use, 2, 0);
+        
         waiting = true;
         yield return new WaitForSeconds(spawn_interval);
         waiting = false;

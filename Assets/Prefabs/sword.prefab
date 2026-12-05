@@ -344,7 +344,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   start_angle: 0
   end_angle: 1
-  speed: 10
+  speed: 20
 --- !u!114 &-8187673046201404776
 MonoBehaviour:
   m_ObjectHideFlags: 0

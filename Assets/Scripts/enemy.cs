@@ -31,7 +31,7 @@ public class enemy : MonoBehaviour
             health -= player.instance.get_attack();
             if (health <= 0)
             {
-                Destroy(gameObject);
+                spawner.instance.enemy_pool.Release(this);
             }
         }
     }

@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0584c80632b70b84fa64184287bde547, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 2
+  speed: 1.5
   health: 200
   max_scale: 2
   min_scale: 0.5
