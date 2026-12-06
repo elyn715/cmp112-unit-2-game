@@ -51,6 +51,26 @@ public class spawner : MonoBehaviour
         }, enemy =>
         {
             enemy.gameObject.SetActive(true);
+            enemy.reset_health();
+            
+            float camera_left_spawn = camera.instance.transform.position.x - camera.instance.world_width - 1.0f;
+            float spawn_to_use = camera.instance.transform.position.x + camera.instance.world_width + 1.0f; //right spawn by default
+        
+            if (last_used_right)
+            {
+                if (camera_left_spawn > stage_left_x_limit) //use left
+                {
+                    spawn_to_use = camera_left_spawn;
+                    last_used_right = false;
+                }
+            }
+            else
+            {
+                if (spawn_to_use < stage_right_x_limit) last_used_right = true; //use right
+                else spawn_to_use = camera_left_spawn; //use left
+            }
+            enemy.transform.position = new Vector3(spawn_to_use, 2, 0);
+            
         }, enemy =>
         {
             enemy.gameObject.SetActive(false);
@@ -78,24 +98,7 @@ public class spawner : MonoBehaviour
     
     IEnumerator spawn_enemy()
     {
-        float camera_left_spawn = camera.instance.transform.position.x - camera.instance.world_width - 1.0f;
-        float spawn_to_use = camera.instance.transform.position.x + camera.instance.world_width + 1.0f; //right spawn by default
-        
-        if (last_used_right)
-        {
-            if (camera_left_spawn > stage_left_x_limit) //use left
-            {
-                spawn_to_use = camera_left_spawn;
-                last_used_right = false;
-            }
-        }
-        else
-        {
-            if (spawn_to_use < stage_right_x_limit) last_used_right = true; //use right
-            else spawn_to_use = camera_left_spawn; //use left
-        }
-        enemy new_enemy = enemy_pool.Get();
-        new_enemy.transform.position = new Vector3(spawn_to_use, 2, 0);
+        enemy_pool.Get();
         
         waiting = true;
         yield return new WaitForSeconds(spawn_interval);

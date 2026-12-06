@@ -9,6 +9,7 @@ TagManager:
   - sword
   - player
   - money
+  - enemy
   layers:
   - Default
   - TransparentFX

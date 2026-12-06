@@ -1,3 +1,4 @@
+using System;
 using NUnit.Framework.Constraints;
 using TMPro;
 using UnityEngine;
@@ -29,14 +30,17 @@ public class player : MonoBehaviour
     private bool used_wall_jump = false;
     private FacingDir dir = FacingDir.RIGHT;
     private Rigidbody2D rb;
-    private int attack = 100;
+    private int attack = 1;
 
     private int money = 0;
     public TMP_Text money_text;
 
+    [NonSerialized] public sword sword;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        sword = GetComponentInChildren<sword>();
     }
 
     void OnMove(InputValue value)

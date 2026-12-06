@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 public class enemy : MonoBehaviour
 {
     public float speed;
-    public float health = 200;
+    public float health = 2;
     public float max_scale = 2.0f;
     public float min_scale = 0.5f;
 
@@ -26,11 +26,14 @@ public class enemy : MonoBehaviour
         else transform.position -= new Vector3(speed * Time.deltaTime, 0, 0); //move left
     }
 
+    public void reset_health() {health = 2;}
+
     //lose health on sword collision
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("sword"))
         {
+            Debug.Log("hit");
             health -= player.instance.get_attack();
             if (health <= 0)
             {

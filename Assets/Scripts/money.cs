@@ -11,6 +11,8 @@ public class money : MonoBehaviour
     IEnumerator delay_lerp_move()
     {
         yield return new WaitForSeconds(lerp_delay);
+        //prevent interference from the physics system
+        GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
         can_move = true;
     }
 

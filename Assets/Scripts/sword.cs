@@ -9,7 +9,7 @@ public class sword : MonoBehaviour
     private bool attacking = false;
     private FacingDir dir = FacingDir.RIGHT;
     private SpriteRenderer sprite;
-    
+
     void OnAttack()
     {
         if (!attacking)
@@ -45,26 +45,25 @@ public class sword : MonoBehaviour
     {
         if (attacking)
         {
+            bool end_attack = false;
             switch (dir)
             {
                 case FacingDir.LEFT:
                     transform.eulerAngles += new Vector3(0, 0, speed);
-                    if (transform.eulerAngles.z > end_angle)
-                    {
-                        attacking = false;
-                        sprite.enabled = false;
-                        GetComponentInChildren<BoxCollider2D>().enabled = false;
-                    }
+                    if (transform.eulerAngles.z > end_angle) end_attack = true;
                     break;
+                
                 case FacingDir.RIGHT:
                     transform.eulerAngles -= new Vector3(0, 0, speed);
-                    if (360 - transform.eulerAngles.z > end_angle)
-                    {
-                        attacking = false; 
-                        sprite.enabled = false;
-                        GetComponentInChildren<BoxCollider2D>().enabled = false;
-                    }
+                    if (360 - transform.eulerAngles.z > end_angle) end_attack = true;
                     break;
+            }
+
+            if (end_attack)
+            {
+                attacking = false; 
+                sprite.enabled = false;
+                GetComponentInChildren<BoxCollider2D>().enabled = false;
             }
         }
         else
