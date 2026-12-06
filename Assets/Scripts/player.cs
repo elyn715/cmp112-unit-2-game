@@ -37,6 +37,8 @@ public class player : MonoBehaviour
     private Vector3 start_pos;
 
     private int money = 0;
+    private int max_potions = 1;
+    private int potions = 1;
 
     [NonSerialized] public sword sword;
     
@@ -61,6 +63,8 @@ public class player : MonoBehaviour
         get_field("health_text").text = "health: " + health;
         money = 0;
         get_field("money_text").text = "money: " + money;
+        potions = max_potions;
+        get_field("potion_text").text = "potions: " + potions;
 
         dir = FacingDir.RIGHT;
         transform.position = start_pos;
@@ -75,6 +79,7 @@ public class player : MonoBehaviour
         
         get_field("health_text").text = "health: " + health;
         get_field("money_text").text = "money: " + money;
+        get_field("potion_text").text = "potions: " + potions;
     }
 
     void OnMove(InputValue value)
@@ -89,6 +94,18 @@ public class player : MonoBehaviour
         {
             dir = FacingDir.RIGHT;
             transform.eulerAngles = new Vector3(0, 0, 0);
+        }
+    }
+
+    void OnItem(InputValue value)
+    {
+        if (potions > 0)
+        {
+            health += 50;
+            if (health > max_health) health = max_health;
+            --potions;
+            get_field("potion_text").text = "potions: " + potions;
+            get_field("health_text").text = "health: " + health;
         }
     }
     

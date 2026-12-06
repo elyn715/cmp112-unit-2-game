@@ -10,16 +10,23 @@ public class spawner : MonoBehaviour
 
     void Awake()
     {
+        Debug.Log("IN AWAKE");
         if (!instance)
         {
             instance = this;
+            Debug.Log("NEW INSTANCE");
             DontDestroyOnLoad(gameObject);
         }
-        else Destroy(gameObject);
+        else
+        {
+            Debug.Log("DESTROYING PREVIOUS");
+            Destroy(gameObject);
+        }
     }
     
     //spawn a new enemy every second
-    public float spawn_interval = 1.0f;
+    public float starting_spawn_interval = 2.0f;
+    private float spawn_interval = 2.0f;
     private bool waiting = false;
 
     public float stage_left_x_limit = 0.0f;
@@ -35,7 +42,7 @@ public class spawner : MonoBehaviour
     private bool interval_increase_waiting = true;
     public float interval_increase_rate = 2.0f;
 
-    private IEnumerator increase_interval()
+    private IEnumerator decrease_interval()
     {
         interval_increase_waiting = true;
         yield return new WaitForSeconds(interval_increase_rate);
@@ -45,17 +52,20 @@ public class spawner : MonoBehaviour
     
     public void reset()
     {
-        spawn_interval = 1.0f;
+        spawn_interval = starting_spawn_interval;
         waiting = false;
         last_used_right = false;
         interval_increase_waiting = true;
         
         enemy_pool.Clear();
         money_pool.Clear();
+        StopAllCoroutines();
     }
     
     void Start()
     {
+        spawn_interval = starting_spawn_interval;
+        
         enemy_pool = new ObjectPool<enemy>(() =>
         {
             return Instantiate(enemy_type);
@@ -104,7 +114,7 @@ public class spawner : MonoBehaviour
             if(money) Destroy(money.gameObject);
         }, false,  10, 100);
         
-        StartCoroutine(increase_interval());
+        StartCoroutine(decrease_interval());
     }
     
     IEnumerator spawn_enemy()
@@ -122,6 +132,6 @@ public class spawner : MonoBehaviour
         if (!waiting) StartCoroutine(spawn_enemy());
         
         //every 2 seconds, the spawn interval decreases by 20%
-        if (!interval_increase_waiting) StartCoroutine(increase_interval());
+        if (!interval_increase_waiting) StartCoroutine(decrease_interval());
     }
 }
