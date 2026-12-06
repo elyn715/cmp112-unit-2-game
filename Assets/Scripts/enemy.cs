@@ -50,6 +50,15 @@ public class enemy : MonoBehaviour
                     new_money.start_delay();
                 }
             }
+            else
+            {
+                //send back
+                Debug.Log("adding force");
+                float knockback = 100.0f;
+                if (speed_mod > 1.5f) knockback *= 2.0f;
+                if (player.instance.get_facing_dir() == FacingDir.RIGHT) knockback *= -1.0f;
+                GetComponent<Rigidbody2D>().AddForce(new Vector3(-knockback, 0, 0));
+            }
         }
     }
 }
