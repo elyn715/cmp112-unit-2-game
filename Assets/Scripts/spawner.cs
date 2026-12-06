@@ -26,7 +26,7 @@ public class spawner : MonoBehaviour
     
     //spawn a new enemy every second
     public float starting_spawn_interval = 2.0f;
-    private float spawn_interval = 2.0f;
+    [SerializeField] private float spawn_interval = 2.0f;
     private bool waiting = false;
 
     public float stage_left_x_limit = 0.0f;
@@ -44,6 +44,7 @@ public class spawner : MonoBehaviour
 
     private IEnumerator decrease_interval()
     {
+        Debug.Log("in decrease interval");
         interval_increase_waiting = true;
         yield return new WaitForSeconds(interval_increase_rate);
         spawn_interval *= 0.8f;
@@ -60,6 +61,8 @@ public class spawner : MonoBehaviour
         enemy_pool.Clear();
         money_pool.Clear();
         StopAllCoroutines();
+        
+        StartCoroutine(decrease_interval());
     }
     
     void Start()

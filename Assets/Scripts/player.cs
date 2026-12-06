@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using NUnit.Framework.Constraints;
 using TMPro;
 using UnityEngine;
@@ -20,6 +21,9 @@ public class player : MonoBehaviour
         }
         else Destroy(gameObject);
     }
+
+    private int seconds_since_start = 0;
+    private bool waiting_for_second = false;
     
     private float move_x;
     private float move_y;
@@ -56,6 +60,22 @@ public class player : MonoBehaviour
         }
         return null;
     }
+
+    IEnumerator seconds_update()
+    {
+        waiting_for_second = true;
+        yield return new WaitForSeconds(1);
+        ++seconds_since_start;
+        //update text
+        int minutes = seconds_since_start / 60;
+        int seconds = seconds_since_start - (minutes * 60);
+        String seconds_string = "";
+        if (seconds < 10) seconds_string += "0";
+        seconds_string += seconds.ToString();
+        
+        get_field("timer_text").text = minutes.ToString() + ":" + seconds_string;
+        waiting_for_second = false;
+    }
     
     void reset()
     {
@@ -68,6 +88,8 @@ public class player : MonoBehaviour
 
         dir = FacingDir.RIGHT;
         transform.position = start_pos;
+        seconds_since_start = 0;
+        seconds_update();
     }
 
     void Start()
@@ -148,6 +170,8 @@ public class player : MonoBehaviour
             spawner.instance.reset();
             reset_pending = false;
         }
+
+        if (!waiting_for_second) StartCoroutine(seconds_update());
     }
 
     public int wall_jump_window = 0;
