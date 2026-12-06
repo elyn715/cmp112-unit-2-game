@@ -3,6 +3,7 @@ using NUnit.Framework.Constraints;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public enum FacingDir {LEFT, RIGHT};
 
@@ -31,16 +32,49 @@ public class player : MonoBehaviour
     private FacingDir dir = FacingDir.RIGHT;
     private Rigidbody2D rb;
     private int attack = 1;
+    public int max_health = 50;
+    public int health = 50;
+    private Vector3 start_pos;
 
     private int money = 0;
-    public TMP_Text money_text;
 
     [NonSerialized] public sword sword;
+    
+    private bool reset_pending = false;
+    
+    //get a text field
+    private TMP_Text get_field(string name)
+    {
+        foreach (TMP_Text text in FindObjectsByType<TMP_Text>())
+        {
+            if (name == text.name)
+            {
+                return text;
+            }
+        }
+        return null;
+    }
+    
+    void reset()
+    {
+        health = max_health;
+        get_field("health_text").text = "health: " + health;
+        money = 0;
+        get_field("money_text").text = "money: " + money;
+
+        dir = FacingDir.RIGHT;
+        transform.position = start_pos;
+    }
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         sword = GetComponentInChildren<sword>();
+        
+        start_pos = transform.position;
+        
+        get_field("health_text").text = "health: " + health;
+        get_field("money_text").text = "money: " + money;
     }
 
     void OnMove(InputValue value)
@@ -90,6 +124,13 @@ public class player : MonoBehaviour
         {
             can_wall_jump = false;
         }
+        
+        if (reset_pending)
+        {
+            reset(); 
+            spawner.instance.reset();
+            reset_pending = false;
+        }
     }
 
     public int wall_jump_window = 0;
@@ -104,7 +145,7 @@ public class player : MonoBehaviour
         else if (collision.gameObject.CompareTag("money"))
         {
             ++money;
-            money_text.text = "money: " + money;
+            get_field("money_text").text = "money: " + money;
         }
     }
 
@@ -115,5 +156,21 @@ public class player : MonoBehaviour
             can_wall_jump = true;
             wall_jump_window = 10;
         }
+        else if (collision.gameObject.CompareTag("enemy"))
+        {
+            health -= 1;
+
+            if (health < 0) health = 0;
+            
+            get_field("health_text").text = "health: " + health;
+            
+            if (health <= 0)
+            {
+                //restart on death
+                SceneManager.LoadScene(0);
+                reset_pending = true;
+            }
+        }
     }
+
 }

@@ -43,6 +43,17 @@ public class spawner : MonoBehaviour
         interval_increase_waiting = false;
     }
     
+    public void reset()
+    {
+        spawn_interval = 1.0f;
+        waiting = false;
+        last_used_right = false;
+        interval_increase_waiting = true;
+        
+        enemy_pool.Clear();
+        money_pool.Clear();
+    }
+    
     void Start()
     {
         enemy_pool = new ObjectPool<enemy>(() =>
