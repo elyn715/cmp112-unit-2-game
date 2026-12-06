@@ -9,6 +9,7 @@ public class enemy : MonoBehaviour
     public float health = 2;
     public float max_scale = 2.0f;
     public float min_scale = 0.5f;
+    private float speed_mod = 1.0f;
 
     //public money money;
     public int money_to_drop = 5;
@@ -18,12 +19,13 @@ public class enemy : MonoBehaviour
         //randomise scale
         float random_scale = Random.Range(min_scale, max_scale);
         transform.localScale = new Vector3(random_scale, random_scale, 1);
+        speed_mod = max_scale - random_scale + min_scale;
     }
     
     void Update()
     {
-        if (player.instance.transform.position.x - transform.position.x > 0) transform.position += new Vector3(speed * Time.deltaTime, 0, 0); //move right
-        else transform.position -= new Vector3(speed * Time.deltaTime, 0, 0); //move left
+        if (player.instance.transform.position.x - transform.position.x > 0) transform.position += new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move right
+        else transform.position -= new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move left
     }
 
     public void reset_health() {health = 2;}
