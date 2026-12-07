@@ -152,7 +152,16 @@ public class upgrades : MonoBehaviour
 
     public void buy_sprint()
     {
-        
+        if (player.instance.get_money() >= sprint_price)
+        {
+            //sprint
+            player.instance.can_sprint = true;
+            
+            player.instance.subtract_money(sprint_price);
+            money_text.text = player.instance.get_money().ToString();
+            
+            sprint_button.gameObject.SetActive(false);
+        }
     }
 
     public void buy_null_knockback()

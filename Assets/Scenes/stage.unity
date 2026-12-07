@@ -273,7 +273,7 @@ MonoBehaviour:
   total_health_upgrades: 5
   attack_up_price: 1
   total_attack_upgrades: 5
-  sprint_price: 500
+  sprint_price: 1
   null_knockback_price: 500
 --- !u!1001 &824473047
 PrefabInstance:
@@ -1071,7 +1071,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6291199040649876137, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: sprint_button
+      value: buy_sprint
       objectReference: {fileID: 0}
     - target: {fileID: 6291199040649876137, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1127,7 +1127,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8834518059605687816, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: null_knockback_button
+      value: buy_null_knockback
       objectReference: {fileID: 0}
     - target: {fileID: 8834518059605687816, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

@@ -49,6 +49,9 @@ public class player : MonoBehaviour
 
     [NonSerialized] public bool reset_pending = false;
 
+    public bool can_sprint = false;
+    private float speed_mod = 1.0f;
+    
     public int get_money() {return money;}
 
     public void subtract_money(int amount)
@@ -84,7 +87,6 @@ public class player : MonoBehaviour
         
         health = max_health;
         in_game_ui.instance.health_text.text = "health: " + health;
-        money = 0;
         in_game_ui.instance.money_text.text = "money: " + money;
         potions = max_potions;
         in_game_ui.instance.potion_text.text = "potions: " + potions;
@@ -150,9 +152,27 @@ public class player : MonoBehaviour
         }
     }
 
+    void OnSprint(InputValue value)
+    {
+        if (can_sprint && !airbourne)
+        {
+            //set speed mod
+            speed_mod *= 2.0f;
+        }
+    }
+
+    void Update()
+    {
+        //unspeed
+        if (can_sprint && speed_mod != 0 && Keyboard.current.leftCtrlKey.wasReleasedThisFrame)
+        {
+            speed_mod = 1.0f;
+        }
+    }
+
     void FixedUpdate()
     {
-        Vector3 move = new Vector3(move_x * speed * Time.deltaTime, 0.0f, 0.0f);
+        Vector3 move = new Vector3(move_x * speed * speed_mod * Time.deltaTime, 0.0f, 0.0f);
         if (jump_started)
         {
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
