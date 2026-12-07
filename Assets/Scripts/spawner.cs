@@ -44,7 +44,6 @@ public class spawner : MonoBehaviour
 
     private IEnumerator decrease_interval()
     {
-        Debug.Log("in decrease interval");
         interval_increase_waiting = true;
         yield return new WaitForSeconds(interval_increase_rate);
         spawn_interval *= 0.8f;

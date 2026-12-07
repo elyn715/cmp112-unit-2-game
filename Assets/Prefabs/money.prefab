@@ -176,7 +176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   lerp_delay: 0.6
-  speed: 0.08
+  speed: 0.2
 --- !u!50 &6225463201419434922
 Rigidbody2D:
   serializedVersion: 5

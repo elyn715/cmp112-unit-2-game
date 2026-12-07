@@ -43,22 +43,23 @@ public class player : MonoBehaviour
     private int money = 0;
     private int max_potions = 1;
     private int potions = 1;
+    [NonSerialized] public int enemies_defeated;
 
     [NonSerialized] public sword sword;
-    
-    private bool reset_pending = false;
-    
-    //get a text field
-    private TMP_Text get_field(string name)
+
+    [NonSerialized] public bool reset_pending = false;
+
+    public int get_money() {return money;}
+
+    public String get_time_survived()
     {
-        foreach (TMP_Text text in FindObjectsByType<TMP_Text>())
-        {
-            if (name == text.name)
-            {
-                return text;
-            }
-        }
-        return null;
+        int minutes = seconds_since_start / 60;
+        int seconds = seconds_since_start - (minutes * 60);
+        String seconds_string = "";
+        if (seconds < 10) seconds_string += "0";
+        seconds_string += seconds.ToString();
+
+        return minutes.ToString() + ":" + seconds_string;
     }
 
     IEnumerator seconds_update()
@@ -67,24 +68,20 @@ public class player : MonoBehaviour
         yield return new WaitForSeconds(1);
         ++seconds_since_start;
         //update text
-        int minutes = seconds_since_start / 60;
-        int seconds = seconds_since_start - (minutes * 60);
-        String seconds_string = "";
-        if (seconds < 10) seconds_string += "0";
-        seconds_string += seconds.ToString();
-        
-        get_field("timer_text").text = minutes.ToString() + ":" + seconds_string;
+        in_game_ui.instance.timer_text.text = get_time_survived();
         waiting_for_second = false;
     }
     
     void reset()
     {
+        enemies_defeated = 0;
+        
         health = max_health;
-        get_field("health_text").text = "health: " + health;
+        in_game_ui.instance.health_text.text = "health: " + health;
         money = 0;
-        get_field("money_text").text = "money: " + money;
+        in_game_ui.instance.money_text.text = "money: " + money;
         potions = max_potions;
-        get_field("potion_text").text = "potions: " + potions;
+        in_game_ui.instance.potion_text.text = "potions: " + potions;
 
         dir = FacingDir.RIGHT;
         transform.position = start_pos;
@@ -99,9 +96,9 @@ public class player : MonoBehaviour
         
         start_pos = transform.position;
         
-        get_field("health_text").text = "health: " + health;
-        get_field("money_text").text = "money: " + money;
-        get_field("potion_text").text = "potions: " + potions;
+        in_game_ui.instance.health_text.text = "health: " + health;
+        in_game_ui.instance.money_text.text = "money: " + money;
+        in_game_ui.instance.potion_text.text = "potions: " + potions;
     }
 
     void OnMove(InputValue value)
@@ -126,8 +123,8 @@ public class player : MonoBehaviour
             health += 50;
             if (health > max_health) health = max_health;
             --potions;
-            get_field("potion_text").text = "potions: " + potions;
-            get_field("health_text").text = "health: " + health;
+            in_game_ui.instance.potion_text.text = "potions: " + potions;
+            in_game_ui.instance.health_text.text = "health: " + health;
         }
     }
     
@@ -175,6 +172,12 @@ public class player : MonoBehaviour
     }
 
     public int wall_jump_window = 0;
+
+    public void increase_money()
+    {
+        ++money;
+        in_game_ui.instance.money_text.text = "money: " + money;
+    }
     
     void OnCollisionEnter2D(Collision2D collision)
     {
@@ -182,11 +185,6 @@ public class player : MonoBehaviour
         {
             airbourne = false;
             used_wall_jump = false;
-        }
-        else if (collision.gameObject.CompareTag("money"))
-        {
-            ++money;
-            get_field("money_text").text = "money: " + money;
         }
     }
 
@@ -203,13 +201,11 @@ public class player : MonoBehaviour
 
             if (health < 0) health = 0;
             
-            get_field("health_text").text = "health: " + health;
+            in_game_ui.instance.health_text.text = "health: " + health;
             
             if (health <= 0)
             {
-                //restart on death
-                SceneManager.LoadScene(0);
-                reset_pending = true;
+                end_of_run.instance.show_end_screen();
             }
         }
     }

@@ -35,7 +35,7 @@ public class enemy : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("sword"))
         {
-            Debug.Log("hit");
+            ++player.instance.enemies_defeated;
             health -= player.instance.get_attack();
             if (health <= 0)
             {
@@ -53,7 +53,6 @@ public class enemy : MonoBehaviour
             else
             {
                 //send back
-                Debug.Log("adding force");
                 float knockback = 100.0f;
                 if (speed_mod > 1.5f) knockback *= 2.0f;
                 if (player.instance.get_facing_dir() == FacingDir.RIGHT) knockback *= -1.0f;
