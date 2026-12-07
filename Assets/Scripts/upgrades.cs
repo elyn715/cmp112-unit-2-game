@@ -166,6 +166,15 @@ public class upgrades : MonoBehaviour
 
     public void buy_null_knockback()
     {
-        
+        if (player.instance.get_money() >= null_knockback_price)
+        {
+            //sprint
+            player.instance.knockback_immune = true;
+            
+            player.instance.subtract_money(null_knockback_price);
+            money_text.text = player.instance.get_money().ToString();
+            
+            null_knockback_button.gameObject.SetActive(false);
+        }
     }
 }

@@ -274,7 +274,7 @@ MonoBehaviour:
   attack_up_price: 1
   total_attack_upgrades: 5
   sprint_price: 1
-  null_knockback_price: 500
+  null_knockback_price: 1
 --- !u!1001 &824473047
 PrefabInstance:
   m_ObjectHideFlags: 0

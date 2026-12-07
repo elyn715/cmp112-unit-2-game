@@ -51,6 +51,8 @@ public class player : MonoBehaviour
 
     public bool can_sprint = false;
     private float speed_mod = 1.0f;
+
+    public bool knockback_immune = false;
     
     public int get_money() {return money;}
 
@@ -172,6 +174,11 @@ public class player : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (knockback_immune)
+        {
+            GetComponent<Rigidbody2D>().linearVelocityX = 0;
+        }
+        
         Vector3 move = new Vector3(move_x * speed * speed_mod * Time.deltaTime, 0.0f, 0.0f);
         if (jump_started)
         {
