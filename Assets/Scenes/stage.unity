@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df5b9d949db7bd44b6f2290a4dc3330, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  health_up_price: 100
+  health_up_price: 1
   total_health_upgrades: 5
   attack_up_price: 200
   total_attack_upgrades: 5
@@ -1015,7 +1015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2007494878514695099, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: health_up_button
+      value: buy_health
       objectReference: {fileID: 0}
     - target: {fileID: 2007494878514695099, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1099,7 +1099,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7468808768727519256, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: attack_up_button
+      value: buy_attack
       objectReference: {fileID: 0}
     - target: {fileID: 7468808768727519256, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

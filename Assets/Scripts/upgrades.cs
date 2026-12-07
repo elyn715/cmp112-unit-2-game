@@ -21,9 +21,16 @@ public class upgrades : MonoBehaviour
     private TMP_Text money_text;
     private TMP_Text enemies_text;
 
+    private Button health_button;
+    private Button attack_button;
+    private Button sprint_button;
+    private Button null_knockback_button;
+    
+
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
     public int total_health_upgrades = 5;
+    private int health_upgrades_used = 0;
     
     //attack up stuff - increases by 1 each time
     public int attack_up_price = 200;
@@ -50,18 +57,22 @@ public class upgrades : MonoBehaviour
             if (button.gameObject.CompareTag("health_up"))
             {
                 button.GetComponentInChildren<TMP_Text>().text = health_up_price.ToString() + " money";
+                health_button = button;
             }
             else if (button.gameObject.CompareTag("attack_up"))
             {
                 button.GetComponentInChildren<TMP_Text>().text = attack_up_price.ToString() + " money";
+                attack_button = button;
             }
             else if (button.gameObject.CompareTag("sprint"))
             {
                 button.GetComponentInChildren<TMP_Text>().text = sprint_price.ToString() + " money";
+                sprint_button = button;
             }
             else if (button.gameObject.CompareTag("null_knockback"))
             {
                 button.GetComponentInChildren<TMP_Text>().text = null_knockback_price.ToString() + " money";
+                null_knockback_button = button;
             }
         }
     }
@@ -89,22 +100,43 @@ public class upgrades : MonoBehaviour
     }
 
     //prices will double after purchase if there are further upgrades
-    public void health_up_button()
+    public void buy_health()
+    {
+        //use the button
+        //if max reached, hide button
+        if (player.instance.get_money() >= health_up_price)
+        {
+            //increase player health
+            player.instance.max_health += 50;
+            ++health_upgrades_used;
+            
+            player.instance.subtract_money(health_up_price);
+            money_text.text = player.instance.get_money().ToString();
+
+            if (health_upgrades_used >= total_health_upgrades)
+            {
+                //hide button
+                health_button.gameObject.SetActive(false);
+            }
+            else
+            {
+                health_up_price *= 2;
+                health_button.GetComponentInChildren<TMP_Text>().text = health_up_price.ToString() + " money";
+            }
+        }
+    }
+
+    public void buy_attack()
     {
         
     }
 
-    public void attack_up_button()
+    public void buy_sprint()
     {
         
     }
 
-    public void sprint_button()
-    {
-        
-    }
-
-    public void null_knockback_button()
+    public void buy_null_knockback()
     {
         
     }
