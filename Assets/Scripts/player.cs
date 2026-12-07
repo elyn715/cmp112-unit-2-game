@@ -51,6 +51,12 @@ public class player : MonoBehaviour
 
     public int get_money() {return money;}
 
+    public void subtract_money(int amount)
+    {
+        money -= amount;
+        if (money < 0) money = 0;
+    }
+
     public String get_time_survived()
     {
         int minutes = seconds_since_start / 60;
@@ -205,7 +211,7 @@ public class player : MonoBehaviour
             
             if (health <= 0)
             {
-                end_of_run.instance.show_end_screen();
+                upgrades.instance.show_end_screen();
             }
         }
     }

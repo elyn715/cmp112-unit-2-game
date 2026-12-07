@@ -10,6 +10,10 @@ TagManager:
   - player
   - money
   - enemy
+  - health_up
+  - attack_up
+  - sprint
+  - null_knockback
   layers:
   - Default
   - TransparentFX
