@@ -10,16 +10,13 @@ public class spawner : MonoBehaviour
 
     void Awake()
     {
-        Debug.Log("IN AWAKE");
         if (!instance)
         {
             instance = this;
-            Debug.Log("NEW INSTANCE");
             DontDestroyOnLoad(gameObject);
         }
         else
         {
-            Debug.Log("DESTROYING PREVIOUS");
             Destroy(gameObject);
         }
     }
