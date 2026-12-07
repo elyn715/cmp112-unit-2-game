@@ -36,7 +36,7 @@ public class enemy : MonoBehaviour
         if (collision.gameObject.CompareTag("sword"))
         {
             ++player.instance.enemies_defeated;
-            health -= player.instance.get_attack();
+            health -= player.instance.attack;
             if (health <= 0)
             {
                 spawner.instance.enemy_pool.Release(this);

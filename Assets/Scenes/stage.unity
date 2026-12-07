@@ -271,7 +271,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   health_up_price: 1
   total_health_upgrades: 5
-  attack_up_price: 200
+  attack_up_price: 1
   total_attack_upgrades: 5
   sprint_price: 500
   null_knockback_price: 500

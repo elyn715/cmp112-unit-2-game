@@ -35,6 +35,7 @@ public class upgrades : MonoBehaviour
     //attack up stuff - increases by 1 each time
     public int attack_up_price = 200;
     public int total_attack_upgrades = 5;
+    private int attack_upgrades_used = 0;
     
     //1 time
     public int sprint_price = 500;
@@ -128,7 +129,25 @@ public class upgrades : MonoBehaviour
 
     public void buy_attack()
     {
-        
+        if (player.instance.get_money() >= attack_up_price)
+        {
+            //increase attack
+            ++player.instance.attack;
+            ++attack_upgrades_used;
+            
+            player.instance.subtract_money(attack_up_price);
+            money_text.text = player.instance.get_money().ToString();
+
+            if (attack_upgrades_used >= total_attack_upgrades)
+            {
+                attack_button.gameObject.SetActive(false);
+            }
+            else
+            {
+                attack_up_price *= 2;
+                attack_button.GetComponentInChildren<TMP_Text>().text = attack_up_price.ToString() + " money";
+            }
+        }
     }
 
     public void buy_sprint()
