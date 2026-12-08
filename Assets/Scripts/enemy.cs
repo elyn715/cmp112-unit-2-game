@@ -20,6 +20,8 @@ public class enemy : MonoBehaviour
         float random_scale = Random.Range(min_scale, max_scale);
         transform.localScale = new Vector3(random_scale, random_scale, 1);
         speed_mod = max_scale - random_scale + min_scale;
+
+        if (random_scale > 1.2f) health *= 2;
     }
     
     void Update()
