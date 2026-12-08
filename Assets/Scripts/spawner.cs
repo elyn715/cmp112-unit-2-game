@@ -38,11 +38,13 @@ public class spawner : MonoBehaviour
     
     private bool interval_increase_waiting = true;
     public float interval_increase_rate = 2.0f;
+    private int times_increased = 0;
 
     private IEnumerator decrease_interval()
     {
         interval_increase_waiting = true;
         yield return new WaitForSeconds(interval_increase_rate);
+        ++times_increased;
         spawn_interval *= 0.8f;
         interval_increase_waiting = false;
     }
@@ -118,7 +120,13 @@ public class spawner : MonoBehaviour
     
     IEnumerator spawn_enemy()
     {
-        enemy_pool.Get();
+        enemy new_enemy = enemy_pool.Get();
+        //get stronger every 4 increases
+        if (times_increased % 4 == 0 && times_increased != 0)
+        {
+            Debug.Log("health increase");
+            new_enemy.health *= 2;
+        }
         
         waiting = true;
         yield return new WaitForSeconds(spawn_interval);
