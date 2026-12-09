@@ -14,6 +14,7 @@ TagManager:
   - attack_up
   - sprint
   - null_knockback
+  - enemy2_string
   layers:
   - Default
   - TransparentFX

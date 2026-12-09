@@ -3,31 +3,98 @@ using Unity.Mathematics;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+public enum EnemyType {NORMAL, SPIDER, GUN};
+
 public class enemy : MonoBehaviour
 {
     public float speed;
     public float health = 2;
+    
+    //scaling and speed
     public float max_scale = 2.0f;
     public float min_scale = 0.5f;
     private float speed_mod = 1.0f;
-
-    //public money money;
+    public bool randomise_scale = true;
+    
     public int money_to_drop = 5;
 
+    public EnemyType type = EnemyType.NORMAL;
+    
+    //spider details
+    //move down, speed decreases
+    //when at bottom point of movement, apply a small force upwards and detatch the string
+    //let enemy fall to ground
+    //apply large force in direction of player every 1 or so seconds
+    
+    //use y = (h(x - t))^2 where t is the time taken to reach bottom point, x is current time, h is descent height
+    public float initial_descent_time = 1.0f;
+    public float descent_height = 5.0f;
+    public float upwards_force = 1000.0f;
+    private bool on_string = true;
+    private float start_time = 0.0f;
+    private float starting_y = 0.0f;
+    private SpriteRenderer string_sprite;
+    public float string_speed = 2.0f;
+    
     void Start()
     {
         //randomise scale
-        float random_scale = Random.Range(min_scale, max_scale);
-        transform.localScale = new Vector3(random_scale, random_scale, 1);
-        speed_mod = max_scale - random_scale + min_scale;
+        if (randomise_scale)
+        {
+            float random_scale = Random.Range(min_scale, max_scale);
+            transform.localScale = new Vector3(random_scale, random_scale, 1);
+            speed_mod = max_scale - random_scale + min_scale;
+            
+            if (random_scale > 1.2f) health *= 2;
+        }
 
-        if (random_scale > 1.2f) health *= 2;
+        start_time = Time.time;
+        starting_y = transform.position.y;
+        if (type == EnemyType.SPIDER)
+        {
+            foreach (SpriteRenderer sprite in GetComponentsInChildren<SpriteRenderer>())
+            {
+                if (sprite.gameObject.CompareTag("enemy2_string")) string_sprite = sprite;
+            }
+        }
     }
     
     void Update()
     {
-        if (player.instance.transform.position.x - transform.position.x > 0) transform.position += new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move right
-        else transform.position -= new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move left
+        switch (type)
+        {
+            case EnemyType.NORMAL:
+                if (player.instance.transform.position.x - transform.position.x > 0) transform.position += new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move right
+                else transform.position -= new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move left
+                break;
+            
+            case EnemyType.SPIDER:
+                //if on string, calculate the new y based on time and x
+                //if x > t, off string
+                float time_passed = Time.time - start_time;
+                
+                if (on_string)
+                {
+                    float y = (descent_height * (time_passed - initial_descent_time)) * (descent_height * (time_passed - initial_descent_time));
+                    transform.position = new Vector3(transform.position.x, starting_y - (descent_height - (y)), transform.position.z);
+                    
+                    if (time_passed > initial_descent_time)
+                    {
+                        on_string = false;
+                        GetComponentInChildren<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+                        GetComponentInChildren<Rigidbody2D>().AddForce(new Vector2(0, upwards_force));
+                    }
+                }
+                else
+                {
+                    //move string up
+                    if(string_sprite.transform.position.y < 8) string_sprite.transform.position += new Vector3(0.0f, string_speed * Time.deltaTime, 0.0f);
+                }
+                break;
+            
+            case EnemyType.GUN:
+                break;
+        }
     }
 
     public void reset_health() {health = 2;}

@@ -605,6 +605,75 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 125db0dbdab01be4c88e1c6f0f85cae1, type: 3}
+--- !u!1001 &1687833995
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -1498679320245537376, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: string_speed
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -1498679320245537376, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: descent_height
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -1498679320245537376, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: initial_descent_time
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956176867560924290, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6836555258222747506, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
+      propertyPath: m_Name
+      value: enemy2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
 --- !u!1001 &2055103402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1353,8 +1422,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7663575081791720177, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7663575081791720177, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
       propertyPath: orthographic size
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7663575081791720177, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0.7790764
+      objectReference: {fileID: 0}
+    - target: {fileID: 7663575081791720177, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0.8113208
+      objectReference: {fileID: 0}
+    - target: {fileID: 7663575081791720177, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0.43244928
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1380,3 +1465,4 @@ SceneRoots:
   - {fileID: 1216577325911410095}
   - {fileID: 5912349892804320600}
   - {fileID: 1173210142}
+  - {fileID: 1687833995}
