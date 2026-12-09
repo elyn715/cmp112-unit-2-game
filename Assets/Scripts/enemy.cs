@@ -41,7 +41,6 @@ public class enemy : MonoBehaviour
     public float move_force = 5.0f;
     private bool move_wait = false;
     private Rigidbody2D rb;
-    private Transform body;
     
     void Start()
     {
@@ -65,18 +64,14 @@ public class enemy : MonoBehaviour
             }
         }
 
-        rb = GetComponentInChildren<Rigidbody2D>();
-        foreach (Transform o in GetComponentsInChildren<Transform>())
-        {
-            if (o.gameObject.CompareTag("enemy2_body")) body = o;
-        }
+        rb = GetComponent<Rigidbody2D>();
     }
 
     IEnumerator move_spider()
     {
         move_wait = true;
-        Debug.Log("player x is " + player.instance.transform.position.x + ", x is " + body.position.x);
-        if (player.instance.transform.position.x < body.position.x)
+        Debug.Log("player x is " + player.instance.transform.position.x + ", x is " + transform.position.x);
+        if (player.instance.transform.position.x < transform.position.x)
         {
             //move left
             rb.AddForce(new Vector2(-move_force, 0));
@@ -118,17 +113,7 @@ public class enemy : MonoBehaviour
                 else
                 {
                     //move string up
-                    //if(!string_complete)
-                    //{
-                        
-                        if (string_sprite.transform.position.y < 8) string_sprite.transform.position += new Vector3(0.0f, string_speed * Time.deltaTime, 0.0f);
-                        /*{
-                            string_complete = true;
-                            string_sprite.transform.position = Vector3.zero;
-                            string_sprite.enabled = false;
-                        }
-                    }*/
-                    
+                    if (string_sprite.transform.position.y < 8) string_sprite.transform.position += new Vector3(0.0f, string_speed * Time.deltaTime, 0.0f);
                     
                     //move towards player
                     if (!move_wait) StartCoroutine(move_spider());
