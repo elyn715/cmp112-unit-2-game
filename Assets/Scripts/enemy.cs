@@ -78,7 +78,9 @@ public class enemy : MonoBehaviour
     IEnumerator shoot_player()
     {
         shoot_wait = true;
-        Instantiate(bullet.gameObject, transform.position, transform.rotation);
+        bullet new_bullet = Instantiate(bullet.gameObject, transform.position, transform.rotation).GetComponent<bullet>();
+        new_bullet.target = (player.instance.transform.position - transform.position).normalized;
+        
         yield return new WaitForSeconds(shot_rate);
         shoot_wait = false;
     }

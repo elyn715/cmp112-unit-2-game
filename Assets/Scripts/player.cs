@@ -218,6 +218,20 @@ public class player : MonoBehaviour
             airbourne = false;
             used_wall_jump = false;
         }
+        else if (collision.gameObject.CompareTag("bullet"))
+        {
+            Destroy(collision.gameObject);
+            health -= 10;
+            
+            if (health < 0) health = 0;
+            
+            in_game_ui.instance.health_text.text = "health: " + health;
+            
+            if (health <= 0)
+            {
+                upgrades.instance.show_end_screen();
+            }
+        }
     }
 
     void OnCollisionStay2D(Collision2D collision)
