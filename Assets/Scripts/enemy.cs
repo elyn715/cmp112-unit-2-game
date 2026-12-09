@@ -42,6 +42,14 @@ public class enemy : MonoBehaviour
     private bool move_wait = false;
     private Rigidbody2D rb;
     
+    //enemy 3 details
+    //move up out of the ground
+    public float shot_rate;
+    public float initial_ascent_speed = 5.0f;
+    public bullet bullet;
+    private bool is_ascending = true;
+    private bool shoot_wait = true;
+    
     void Start()
     {
         //randomise scale
@@ -67,6 +75,14 @@ public class enemy : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
+    IEnumerator shoot_player()
+    {
+        shoot_wait = true;
+        Instantiate(bullet.gameObject, transform.position, transform.rotation);
+        yield return new WaitForSeconds(shot_rate);
+        shoot_wait = false;
+    }
+    
     IEnumerator move_spider()
     {
         move_wait = true;
@@ -121,6 +137,20 @@ public class enemy : MonoBehaviour
                 break;
             
             case EnemyType.GUN:
+                if (is_ascending)
+                {
+                    transform.position += new Vector3(0, initial_ascent_speed * Time.deltaTime, 0);
+                    if (transform.position.y >= 2)
+                    {
+                        is_ascending = false;
+                        StartCoroutine(shoot_player());
+                    }
+                }
+                else
+                {
+                    //shoot at player
+                    if (!shoot_wait) StartCoroutine(shoot_player());
+                }
                 break;
         }
     }
