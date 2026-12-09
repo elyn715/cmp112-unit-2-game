@@ -49,6 +49,7 @@ public class enemy : MonoBehaviour
     public bullet bullet;
     private bool is_ascending = true;
     private bool shoot_wait = true;
+    public float push_back_force = 80;
     
     void Start()
     {
@@ -73,6 +74,8 @@ public class enemy : MonoBehaviour
         }
 
         rb = GetComponent<Rigidbody2D>();
+
+        if (type == EnemyType.GUN) GetComponent<BoxCollider2D>().enabled = false;
     }
 
     IEnumerator shoot_player()
@@ -142,9 +145,11 @@ public class enemy : MonoBehaviour
                 if (is_ascending)
                 {
                     transform.position += new Vector3(0, initial_ascent_speed * Time.deltaTime, 0);
-                    if (transform.position.y >= 2)
+                    if (transform.position.y >= player.instance.transform.position.y + 1)
                     {
                         is_ascending = false;
+                        rb.bodyType = RigidbodyType2D.Dynamic;
+                        GetComponent<BoxCollider2D>().enabled = true;
                         StartCoroutine(shoot_player());
                     }
                 }
@@ -152,6 +157,17 @@ public class enemy : MonoBehaviour
                 {
                     //shoot at player
                     if (!shoot_wait) StartCoroutine(shoot_player());
+                    
+                    //dodge
+                    if (Math.Abs(player.instance.transform.position.x - transform.position.x) < 2.0f)
+                    {
+                        if (player.instance.transform.position.x > transform.position.x)
+                        {
+                            //left
+                            rb.AddForce(new Vector2(-push_back_force, 0));
+                        }
+                        else rb.AddForce(new Vector2(push_back_force, 0));
+                    }
                 }
                 break;
         }

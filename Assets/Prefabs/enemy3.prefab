@@ -96,7 +96,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 5
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -133,7 +133,7 @@ MonoBehaviour:
   string_speed: 20
   move_interval: 1
   move_force: 400
-  shot_rate: 0.5
+  shot_rate: 2
   initial_ascent_speed: 5
   bullet: {fileID: 4285862913553482175, guid: 02190c61558581e4682d46a81da45476, type: 3}
 --- !u!1 &8617298521947716982

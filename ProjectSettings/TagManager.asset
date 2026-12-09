@@ -15,6 +15,7 @@ TagManager:
   - sprint
   - null_knockback
   - enemy2_string
+  - bullet
   layers:
   - Default
   - TransparentFX
