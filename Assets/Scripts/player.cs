@@ -227,7 +227,7 @@ public class player : MonoBehaviour
             can_wall_jump = true;
             wall_jump_window = 10;
         }
-        else if (collision.gameObject.CompareTag("enemy"))
+        else if (collision.gameObject.CompareTag("enemy") || collision.gameObject.CompareTag("enemy2_body"))
         {
             health -= 1;
 

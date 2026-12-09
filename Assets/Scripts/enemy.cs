@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -35,6 +37,11 @@ public class enemy : MonoBehaviour
     private float starting_y = 0.0f;
     private SpriteRenderer string_sprite;
     public float string_speed = 2.0f;
+    public float move_interval = 1.0f;
+    public float move_force = 5.0f;
+    private bool move_wait = false;
+    private Rigidbody2D rb;
+    private Transform body;
     
     void Start()
     {
@@ -57,6 +64,29 @@ public class enemy : MonoBehaviour
                 if (sprite.gameObject.CompareTag("enemy2_string")) string_sprite = sprite;
             }
         }
+
+        rb = GetComponentInChildren<Rigidbody2D>();
+        foreach (Transform o in GetComponentsInChildren<Transform>())
+        {
+            if (o.gameObject.CompareTag("enemy2_body")) body = o;
+        }
+    }
+
+    IEnumerator move_spider()
+    {
+        move_wait = true;
+        Debug.Log("player x is " + player.instance.transform.position.x + ", x is " + body.position.x);
+        if (player.instance.transform.position.x < body.position.x)
+        {
+            //move left
+            rb.AddForce(new Vector2(-move_force, 0));
+        }
+        else
+        {
+            rb.AddForce(new Vector2(move_force, 0));
+        }
+        yield return new WaitForSeconds(move_interval);
+        move_wait = false;
     }
     
     void Update()
@@ -81,14 +111,27 @@ public class enemy : MonoBehaviour
                     if (time_passed > initial_descent_time)
                     {
                         on_string = false;
-                        GetComponentInChildren<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
-                        GetComponentInChildren<Rigidbody2D>().AddForce(new Vector2(0, upwards_force));
+                        rb.bodyType = RigidbodyType2D.Dynamic;
+                        rb.AddForce(new Vector2(0, upwards_force));
                     }
                 }
                 else
                 {
                     //move string up
-                    if(string_sprite.transform.position.y < 8) string_sprite.transform.position += new Vector3(0.0f, string_speed * Time.deltaTime, 0.0f);
+                    //if(!string_complete)
+                    //{
+                        
+                        if (string_sprite.transform.position.y < 8) string_sprite.transform.position += new Vector3(0.0f, string_speed * Time.deltaTime, 0.0f);
+                        /*{
+                            string_complete = true;
+                            string_sprite.transform.position = Vector3.zero;
+                            string_sprite.enabled = false;
+                        }
+                    }*/
+                    
+                    
+                    //move towards player
+                    if (!move_wait) StartCoroutine(move_spider());
                 }
                 break;
             
@@ -104,10 +147,11 @@ public class enemy : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("sword"))
         {
-            ++player.instance.enemies_defeated;
+            Debug.Log("hit");
             health -= player.instance.attack;
             if (health <= 0)
             {
+                ++player.instance.enemies_defeated;
                 spawner.instance.enemy_pool.Release(this);
                 for (int i = 0; i < money_to_drop; ++i)
                 {
