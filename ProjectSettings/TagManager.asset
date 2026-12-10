@@ -16,6 +16,7 @@ TagManager:
   - null_knockback
   - enemy2_string
   - bullet
+  - double_jump
   layers:
   - Default
   - TransparentFX

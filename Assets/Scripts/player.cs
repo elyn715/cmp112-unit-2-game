@@ -53,6 +53,9 @@ public class player : MonoBehaviour
     private float speed_mod = 1.0f;
 
     public bool knockback_immune = false;
+
+    public bool can_double_jump = false;
+    private bool used_double_jump = false;
     
     public int get_money() {return money;}
 
@@ -152,6 +155,11 @@ public class player : MonoBehaviour
             used_wall_jump = true;
             jump_started = true;
         }
+        else if (can_double_jump && !used_double_jump)
+        {
+            used_double_jump = true;
+            jump_started = true;
+        }
     }
 
     void OnSprint(InputValue value)
@@ -217,6 +225,7 @@ public class player : MonoBehaviour
         {
             airbourne = false;
             used_wall_jump = false;
+            used_double_jump = false;
         }
     }
 

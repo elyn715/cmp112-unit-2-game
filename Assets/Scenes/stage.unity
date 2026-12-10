@@ -275,6 +275,7 @@ MonoBehaviour:
   total_attack_upgrades: 5
   sprint_price: 1
   null_knockback_price: 1
+  double_jump_price: 1
 --- !u!1001 &824473047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1227,6 +1228,34 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 7358614582988254055, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7358614582988254055, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7358614582988254055, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 521420227}
+    - target: {fileID: 7358614582988254055, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7358614582988254055, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: buy_double_jump
+      objectReference: {fileID: 0}
+    - target: {fileID: 7358614582988254055, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: upgrades, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7358614582988254055, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7468808768727519256, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -1329,11 +1358,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6345845404179063299, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.13
+      value: -4.58
       objectReference: {fileID: 0}
     - target: {fileID: 6345845404179063299, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.92
+      value: 2.1
       objectReference: {fileID: 0}
     - target: {fileID: 6345845404179063299, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: m_LocalPosition.z

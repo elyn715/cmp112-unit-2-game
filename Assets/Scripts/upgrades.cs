@@ -25,7 +25,7 @@ public class upgrades : MonoBehaviour
     private Button attack_button;
     private Button sprint_button;
     private Button null_knockback_button;
-    
+    private Button double_jump_button;
 
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
@@ -40,6 +40,7 @@ public class upgrades : MonoBehaviour
     //1 time
     public int sprint_price = 500;
     public int null_knockback_price = 500;
+    public int double_jump_price = 300;
     
     void Start()
     {
@@ -74,6 +75,11 @@ public class upgrades : MonoBehaviour
             {
                 button.GetComponentInChildren<TMP_Text>().text = null_knockback_price.ToString() + " money";
                 null_knockback_button = button;
+            }
+            else if (button.gameObject.CompareTag("double_jump"))
+            {
+                button.GetComponentInChildren<TMP_Text>().text = double_jump_price.ToString() + " money";
+                double_jump_button = button;
             }
         }
     }
@@ -175,6 +181,20 @@ public class upgrades : MonoBehaviour
             money_text.text = player.instance.get_money().ToString();
             
             null_knockback_button.gameObject.SetActive(false);
+        }
+    }
+
+    public void buy_double_jump()
+    {
+        if (player.instance.get_money() >= double_jump_price)
+        {
+            //double jump
+            player.instance.can_double_jump = true;
+            
+            player.instance.subtract_money(double_jump_price);
+            money_text.text = player.instance.get_money().ToString();
+            
+            double_jump_button.gameObject.SetActive(false);
         }
     }
 }
