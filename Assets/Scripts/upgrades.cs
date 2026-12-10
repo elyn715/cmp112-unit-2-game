@@ -26,7 +26,8 @@ public class upgrades : MonoBehaviour
     private Button sprint_button;
     private Button null_knockback_button;
     private Button double_jump_button;
-
+    private Button more_potions_button;
+    
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
     public int total_health_upgrades = 5;
@@ -36,6 +37,11 @@ public class upgrades : MonoBehaviour
     public int attack_up_price = 200;
     public int total_attack_upgrades = 5;
     private int attack_upgrades_used = 0;
+    
+    //up to 3 potions - does not increase
+    public int potion_up_price = 1000;
+    public int total_potion_upgrades = 2;
+    private int potion_upgrades_used = 0;
     
     //1 time
     public int sprint_price = 500;
@@ -80,6 +86,11 @@ public class upgrades : MonoBehaviour
             {
                 button.GetComponentInChildren<TMP_Text>().text = double_jump_price.ToString() + " money";
                 double_jump_button = button;
+            }
+            else if (button.gameObject.CompareTag("more_potions"))
+            {
+                button.GetComponentInChildren<TMP_Text>().text = potion_up_price.ToString() + " money";
+                more_potions_button = button;
             }
         }
     }
@@ -195,6 +206,24 @@ public class upgrades : MonoBehaviour
             money_text.text = player.instance.get_money().ToString();
             
             double_jump_button.gameObject.SetActive(false);
+        }
+    }
+
+    public void buy_potion()
+    {
+        if (player.instance.get_money() >= potion_up_price)
+        {
+            //increase attack
+            ++player.instance.max_potions;
+            ++potion_upgrades_used;
+            
+            player.instance.subtract_money(potion_up_price);
+            money_text.text = player.instance.get_money().ToString();
+
+            if (potion_upgrades_used >= total_potion_upgrades)
+            {
+                more_potions_button.gameObject.SetActive(false);
+            }
         }
     }
 }

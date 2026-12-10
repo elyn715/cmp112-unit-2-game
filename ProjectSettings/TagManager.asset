@@ -17,6 +17,7 @@ TagManager:
   - enemy2_string
   - bullet
   - double_jump
+  - more_potions
   layers:
   - Default
   - TransparentFX

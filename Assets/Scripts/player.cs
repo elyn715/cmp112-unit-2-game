@@ -41,7 +41,7 @@ public class player : MonoBehaviour
     private Vector3 start_pos;
 
     private int money = 0;
-    private int max_potions = 1;
+    public int max_potions = 1;
     private int potions = 1;
     [NonSerialized] public int enemies_defeated;
 
