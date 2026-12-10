@@ -39,6 +39,7 @@ public class player : MonoBehaviour
     public int max_health = 50;
     public int health = 50;
     private Vector3 start_pos;
+    public SpriteRenderer sprite;
 
     private int money = 0;
     public int max_potions = 1;

@@ -203,6 +203,7 @@ MonoBehaviour:
   attack: 1
   max_health: 50
   health: 50
+  sprite: {fileID: 1566973169461660534}
   max_potions: 1
   can_sprint: 0
   knockback_immune: 0
@@ -210,7 +211,6 @@ MonoBehaviour:
   can_dodge: 0
   dodge_cooldown: 0.5
   sharpness: 1.2
-  time: 0.5
   wall_jump_window: 0
 --- !u!61 &526719723904343203
 BoxCollider2D:

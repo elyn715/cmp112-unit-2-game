@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,6 +25,9 @@ public class sword : MonoBehaviour
     public float length_increase = 0.2f;
     public float extra_knockback = 200.0f;
     private bool spin_ready = false;
+    
+    private bool flash_wait = false;
+    private Color original_player_colour;
 
     void OnAttack()
     {
@@ -63,28 +67,43 @@ public class sword : MonoBehaviour
         else transform.eulerAngles = new Vector3(0, 0, -start_angle);
 
         total_spin_amount = spin_rotations * 360;
+        original_player_colour = player.instance.sprite.color;
+    }
+
+    IEnumerator ready_flash()
+    {
+        flash_wait = true;
+        player.instance.sprite.color = Color.lightBlue;
+        yield return new WaitForSeconds(0.2f);
+        player.instance.sprite.color = original_player_colour;
+        yield return new WaitForSeconds(0.2f);
+        flash_wait = false;
     }
 
     void Update()
     {
-        if (spin_ready && Keyboard.current.zKey.wasReleasedThisFrame)
+        if (spin_ready)
         {
-            spin_ready = false;
-            is_sword_spinning = true;
-            
-            sprite.enabled = true;
-            GetComponentInChildren<BoxCollider2D>().enabled = true;
-            
-            switch (dir)
+            if (Keyboard.current.zKey.wasReleasedThisFrame)
             {
-                //use positive
-                case FacingDir.LEFT: transform.eulerAngles = new Vector3(0, 0, start_angle); break;
-                //use negative
-                case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -start_angle); break;
+                spin_ready = false;
+                is_sword_spinning = true;
+
+                sprite.enabled = true;
+                GetComponentInChildren<BoxCollider2D>().enabled = true;
+
+                switch (dir)
+                {
+                    //use positive
+                    case FacingDir.LEFT: transform.eulerAngles = new Vector3(0, 0, start_angle); break;
+                    //use negative
+                    case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -start_angle); break;
+                }
+
+                //increase scale
+                transform.localScale += new Vector3(0.0f, length_increase, 0.0f);
             }
-                
-            //increase scale
-            transform.localScale += new Vector3(0.0f, length_increase, 0.0f);
+            else if(!flash_wait) StartCoroutine(ready_flash());
         }
     }
 
