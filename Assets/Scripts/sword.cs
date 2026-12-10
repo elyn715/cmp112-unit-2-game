@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class sword : MonoBehaviour
 {
@@ -9,6 +10,20 @@ public class sword : MonoBehaviour
     private bool attacking = false;
     private FacingDir dir = FacingDir.RIGHT;
     private SpriteRenderer sprite;
+    
+    //sword spin
+    public bool can_sword_spin = false;
+    public float sword_spin_wait = 2.0f;
+    private bool spin_waiting = false;
+    private float spin_hold_start_time = 0.0f;
+    public float spin_speed = 25.0f;
+    [NonSerialized] public bool is_sword_spinning = false;
+    public float spin_rotations = 2.0f;
+    private float total_spin_amount = 0.0f;
+    private float amount_spun = 0.0f;
+    public float length_increase = 0.2f;
+    public float extra_knockback = 200.0f;
+    private bool spin_ready = false;
 
     void OnAttack()
     {
@@ -25,6 +40,13 @@ public class sword : MonoBehaviour
                 //use negative
                 case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -start_angle); break;
             }
+
+            if (can_sword_spin)
+            {
+                Debug.Log("starting sword spin");
+                spin_hold_start_time = Time.time;
+                spin_waiting = true;
+            }
         }
     }
     
@@ -39,6 +61,31 @@ public class sword : MonoBehaviour
         
         if(dir == FacingDir.LEFT) transform.eulerAngles = new Vector3(0, 0, start_angle);
         else transform.eulerAngles = new Vector3(0, 0, -start_angle);
+
+        total_spin_amount = spin_rotations * 360;
+    }
+
+    void Update()
+    {
+        if (spin_ready && Keyboard.current.zKey.wasReleasedThisFrame)
+        {
+            spin_ready = false;
+            is_sword_spinning = true;
+            
+            sprite.enabled = true;
+            GetComponentInChildren<BoxCollider2D>().enabled = true;
+            
+            switch (dir)
+            {
+                //use positive
+                case FacingDir.LEFT: transform.eulerAngles = new Vector3(0, 0, start_angle); break;
+                //use negative
+                case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -start_angle); break;
+            }
+                
+            //increase scale
+            transform.localScale += new Vector3(0.0f, length_increase, 0.0f);
+        }
     }
 
     private void FixedUpdate()
@@ -69,6 +116,36 @@ public class sword : MonoBehaviour
         else
         {
             dir = GetComponentInParent<player>().get_facing_dir();
+        }
+
+        if (can_sword_spin && spin_waiting)
+        {
+            if (Keyboard.current.zKey.isPressed && Time.time >= spin_hold_start_time + sword_spin_wait)
+            {
+                spin_ready = true;
+                spin_waiting = false;
+            }
+            else if(!Keyboard.current.zKey.isPressed) spin_waiting = false;
+        }
+
+        if (is_sword_spinning)
+        {
+            if (amount_spun < total_spin_amount)
+            {
+                //spin
+                amount_spun += spin_speed;
+                transform.eulerAngles = new Vector3(0, 0, -amount_spun);
+            }
+            else
+            {
+                amount_spun = 0.0f;
+                is_sword_spinning = false;
+                sprite.enabled = false;
+                GetComponentInChildren<BoxCollider2D>().enabled = false;
+                
+                //reset scale
+                transform.localScale -= new Vector3(0.0f, length_increase, 0.0f);
+            }
         }
     }
 }

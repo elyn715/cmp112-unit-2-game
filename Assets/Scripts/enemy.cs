@@ -185,7 +185,11 @@ public class enemy : MonoBehaviour
             if (health <= 0)
             {
                 ++player.instance.enemies_defeated;
-                spawner.instance.enemy_pool.Release(this);
+                
+                //FIX THIS
+                if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
+                else Destroy(gameObject);
+                
                 for (int i = 0; i < money_to_drop; ++i)
                 {
                     money new_money = spawner.instance.money_pool.Get();
@@ -201,6 +205,10 @@ public class enemy : MonoBehaviour
                 //send back
                 float knockback = 100.0f;
                 if (speed_mod > 1.5f) knockback *= 2.0f;
+                
+                //extra if the sword was spinning
+                if (player.instance.sword.is_sword_spinning) knockback += player.instance.sword.extra_knockback;
+                
                 if (player.instance.get_facing_dir() == FacingDir.RIGHT) knockback *= -1.0f;
                 GetComponent<Rigidbody2D>().AddForce(new Vector3(-knockback, 0, 0));
             }

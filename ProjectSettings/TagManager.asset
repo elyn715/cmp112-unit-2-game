@@ -19,6 +19,7 @@ TagManager:
   - double_jump
   - more_potions
   - dodge
+  - sword_spin
   layers:
   - Default
   - TransparentFX

@@ -23,11 +23,15 @@ public class upgrades : MonoBehaviour
 
     private Button health_button;
     private Button attack_button;
+    //hold control to sprint
     private Button sprint_button;
     private Button null_knockback_button;
     private Button double_jump_button;
     private Button more_potions_button;
+    //press c to dodge
     private Button dodge_button;
+    //hold down attack for 2 seconds then release
+    private Button sword_spin_button;
     
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
@@ -49,6 +53,7 @@ public class upgrades : MonoBehaviour
     public int null_knockback_price = 500;
     public int double_jump_price = 300;
     public int dodge_price = 600;
+    public int sword_spin_price = 3000;
     
     void Start()
     {
@@ -98,6 +103,11 @@ public class upgrades : MonoBehaviour
             {
                 button.GetComponentInChildren<TMP_Text>().text = dodge_price.ToString() + " money";
                 dodge_button = button;
+            }
+            else if (button.gameObject.CompareTag("sword_spin"))
+            {
+                button.GetComponentInChildren<TMP_Text>().text = sword_spin_price.ToString() + " money";
+                sword_spin_button = button;
             }
         }
     }
@@ -245,6 +255,20 @@ public class upgrades : MonoBehaviour
             money_text.text = player.instance.get_money().ToString();
             
             dodge_button.gameObject.SetActive(false);
+        }
+    }
+
+    public void buy_sword_spin()
+    {
+        if (player.instance.get_money() >= sword_spin_price)
+        {
+            //double jump
+            player.instance.sword.can_sword_spin = true;
+            
+            player.instance.subtract_money(sword_spin_price);
+            money_text.text = player.instance.get_money().ToString();
+            
+            sword_spin_button.gameObject.SetActive(false);
         }
     }
 }
