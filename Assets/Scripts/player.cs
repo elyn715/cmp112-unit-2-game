@@ -56,6 +56,15 @@ public class player : MonoBehaviour
 
     public bool can_double_jump = false;
     private bool used_double_jump = false;
+
+    public bool can_dodge = false;
+    public float dodge_cooldown = 1.0f;
+    private bool is_dodging = false;
+    //dodge parameters
+    public float sharpness = 3.0f;
+    private float time = 0.5f;
+    private float dodge_start_time = 0.0f;
+    private float dodge_start_x = 0.0f;
     
     public int get_money() {return money;}
 
@@ -170,6 +179,16 @@ public class player : MonoBehaviour
             speed_mod *= 2.0f;
         }
     }
+    
+    void OnDodge(InputValue value)
+    {
+        if (can_dodge && !is_dodging)
+        {
+            is_dodging = true;
+            dodge_start_time = Time.time;
+            dodge_start_x = transform.position.x;
+        }
+    }
 
     void Update()
     {
@@ -193,7 +212,7 @@ public class player : MonoBehaviour
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;
         }
-        transform.position += move;
+        if(!is_dodging) transform.position += move;
 
         if (wall_jump_window > 0) --wall_jump_window;
         if (wall_jump_window == 0)
@@ -206,6 +225,18 @@ public class player : MonoBehaviour
             reset(); 
             spawner.instance.reset();
             reset_pending = false;
+        }
+
+        if (is_dodging)
+        {
+            //use x = (sharpness(time passed - time))^2
+            float time_passed = Time.time - dodge_start_time;
+
+            float x = (sharpness * (time_passed - time)) * (sharpness * (time_passed - time));
+            if (dir == FacingDir.LEFT) transform.position -= new Vector3(x, 0.0f, 0.0f);
+            else transform.position += new Vector3(x, 0.0f, 0.0f);
+
+            if (time_passed >= time) is_dodging = false;
         }
 
         if (!waiting_for_second) StartCoroutine(seconds_update());

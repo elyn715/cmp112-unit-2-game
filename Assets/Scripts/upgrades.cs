@@ -27,6 +27,7 @@ public class upgrades : MonoBehaviour
     private Button null_knockback_button;
     private Button double_jump_button;
     private Button more_potions_button;
+    private Button dodge_button;
     
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
@@ -47,6 +48,7 @@ public class upgrades : MonoBehaviour
     public int sprint_price = 500;
     public int null_knockback_price = 500;
     public int double_jump_price = 300;
+    public int dodge_price = 600;
     
     void Start()
     {
@@ -91,6 +93,11 @@ public class upgrades : MonoBehaviour
             {
                 button.GetComponentInChildren<TMP_Text>().text = potion_up_price.ToString() + " money";
                 more_potions_button = button;
+            }
+            else if (button.gameObject.CompareTag("dodge"))
+            {
+                button.GetComponentInChildren<TMP_Text>().text = dodge_price.ToString() + " money";
+                dodge_button = button;
             }
         }
     }
@@ -224,6 +231,20 @@ public class upgrades : MonoBehaviour
             {
                 more_potions_button.gameObject.SetActive(false);
             }
+        }
+    }
+
+    public void buy_dodge()
+    {
+        if (player.instance.get_money() >= dodge_price)
+        {
+            //double jump
+            player.instance.can_dodge = true;
+            
+            player.instance.subtract_money(dodge_price);
+            money_text.text = player.instance.get_money().ToString();
+            
+            dodge_button.gameObject.SetActive(false);
         }
     }
 }

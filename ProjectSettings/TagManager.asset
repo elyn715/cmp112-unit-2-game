@@ -18,6 +18,7 @@ TagManager:
   - bullet
   - double_jump
   - more_potions
+  - dodge
   layers:
   - Default
   - TransparentFX

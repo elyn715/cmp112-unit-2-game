@@ -200,6 +200,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   speed: 5
   jump: 6
+  attack: 1
+  max_health: 50
+  health: 50
+  max_potions: 1
+  can_sprint: 0
+  knockback_immune: 0
+  can_double_jump: 0
+  can_dodge: 0
+  dodge_cooldown: 0.5
+  sharpness: 1.2
+  time: 0.5
   wall_jump_window: 0
 --- !u!61 &526719723904343203
 BoxCollider2D:
