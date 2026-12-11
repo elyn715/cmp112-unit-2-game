@@ -39,12 +39,35 @@ public class sword : MonoBehaviour
     private float time = 0.5f;
     public float stab_knockback = 300.0f;
     
+    //launch stuff
+    public bool can_launch = false;
+    public float launch_speed = 10.0f;
+    public float launch_knockback = 1000.0f;
+    public float launch_height = 2.0f;
+    private float launch_travelled = 0.0f;
+    [NonSerialized] public bool is_launching = false;
+    
     void OnAttack()
     {
         if (!attacking)
         {
-            //check stab first
-            if (can_stab && !is_stabbing && (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.rightArrowKey.isPressed))
+            //check launch first
+            if (can_launch && !is_launching && Keyboard.current.upArrowKey.isPressed)
+            {
+                player.instance.airbourne = true;
+                is_launching = true;
+                sprite.enabled = true;
+                GetComponentInChildren<BoxCollider2D>().enabled = true;
+                
+                switch (dir)
+                {
+                    //use positive
+                    case FacingDir.LEFT: transform.eulerAngles = new Vector3(0, 0, 90); break;
+                    //use negative
+                    case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -90); break;
+                }
+            }
+            else if (can_stab && !is_stabbing && (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.rightArrowKey.isPressed))
             {
                 is_stabbing = true;
                 stab_start_time = Time.time;
@@ -213,6 +236,30 @@ public class sword : MonoBehaviour
                 sprite.enabled = false;
                 GetComponentInChildren<BoxCollider2D>().enabled = false;
                 is_stabbing = false;
+            }
+        }
+        
+        //launch
+        if (is_launching)
+        {
+            //move player up
+            if (launch_travelled < launch_height)
+            {
+                launch_travelled += launch_speed * Time.deltaTime;
+                player.instance.transform.position += new Vector3(0.0f, launch_speed * Time.deltaTime, 0.0f);
+
+                if (launch_travelled >= launch_height)
+                {
+                    sprite.enabled = false;
+                    GetComponentInChildren<BoxCollider2D>().enabled = false;
+                }
+            }
+            else if (!player.instance.airbourne)
+            {
+                Debug.Log("hit ground after launch");
+                //wait for player to hit ground
+                is_launching = false;
+                launch_travelled = 0.0f;
             }
         }
     }

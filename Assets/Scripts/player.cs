@@ -31,7 +31,7 @@ public class player : MonoBehaviour
     public float speed = 5.0f;
     public float jump = 2.0f;
     private bool jump_started = false;
-    private bool airbourne = false;
+    [NonSerialized] public bool airbourne = false;
     private bool can_wall_jump = false;
     private bool used_wall_jump = false;
     private FacingDir dir = FacingDir.RIGHT;

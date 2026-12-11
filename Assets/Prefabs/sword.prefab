@@ -355,6 +355,10 @@ MonoBehaviour:
   stab_speed: 10
   stab_sharpness: 1
   stab_knockback: 1000
+  can_launch: 0
+  launch_speed: 20
+  launch_knockback: 400
+  launch_height: 3
 --- !u!114 &-8187673046201404776
 MonoBehaviour:
   m_ObjectHideFlags: 0

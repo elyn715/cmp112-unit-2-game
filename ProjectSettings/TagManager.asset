@@ -22,6 +22,7 @@ TagManager:
   - sword_spin
   - ground_pound
   - stab
+  - launch
   layers:
   - Default
   - TransparentFX
