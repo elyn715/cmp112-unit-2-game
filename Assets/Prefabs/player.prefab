@@ -211,6 +211,10 @@ MonoBehaviour:
   can_dodge: 0
   dodge_cooldown: 0.5
   sharpness: 1.2
+  can_ground_pound: 0
+  ground_pound_speed: 15
+  ground_pound_knockback: 300
+  ground_pound_radius: 3
   wall_jump_window: 0
 --- !u!61 &526719723904343203
 BoxCollider2D:

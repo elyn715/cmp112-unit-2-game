@@ -32,6 +32,8 @@ public class upgrades : MonoBehaviour
     private Button dodge_button;
     //hold down attack for 2 seconds then release
     private Button sword_spin_button;
+    //press down in midair
+    private Button ground_pound_button;
     
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
@@ -54,6 +56,7 @@ public class upgrades : MonoBehaviour
     public int double_jump_price = 300;
     public int dodge_price = 600;
     public int sword_spin_price = 3000;
+    public int ground_pound_price = 2000;
     
     void Start()
     {
@@ -108,6 +111,11 @@ public class upgrades : MonoBehaviour
             {
                 button.GetComponentInChildren<TMP_Text>().text = sword_spin_price.ToString() + " money";
                 sword_spin_button = button;
+            }
+            else if (button.gameObject.CompareTag("ground_pound"))
+            {
+                button.GetComponentInChildren<TMP_Text>().text = ground_pound_price.ToString() + " money";
+                ground_pound_button = button;
             }
         }
     }
@@ -269,6 +277,20 @@ public class upgrades : MonoBehaviour
             money_text.text = player.instance.get_money().ToString();
             
             sword_spin_button.gameObject.SetActive(false);
+        }
+    }
+
+    public void buy_ground_pound()
+    {
+        if (player.instance.get_money() >= ground_pound_price)
+        {
+            //double jump
+            player.instance.can_ground_pound = true;
+            
+            player.instance.subtract_money(ground_pound_price);
+            money_text.text = player.instance.get_money().ToString();
+            
+            ground_pound_button.gameObject.SetActive(false);
         }
     }
 }

@@ -40,7 +40,7 @@ public class enemy : MonoBehaviour
     public float move_interval = 1.0f;
     public float move_force = 5.0f;
     private bool move_wait = false;
-    private Rigidbody2D rb;
+    [NonSerialized] public Rigidbody2D rb;
     
     //enemy 3 details
     //move up out of the ground
@@ -212,6 +212,47 @@ public class enemy : MonoBehaviour
                 if (player.instance.get_facing_dir() == FacingDir.RIGHT) knockback *= -1.0f;
                 GetComponent<Rigidbody2D>().AddForce(new Vector3(-knockback, 0, 0));
             }
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("player") && player.instance.is_ground_pounding)
+        {
+            health -= 1;
+            if (health <= 0)
+            {
+                ++player.instance.enemies_defeated;
+                
+                //FIX THIS
+                if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
+                else Destroy(gameObject);
+                
+                for (int i = 0; i < money_to_drop; ++i)
+                {
+                    money new_money = spawner.instance.money_pool.Get();
+                    new_money.transform.position = transform.position;
+                    
+                    //add a random force to the rigidbody
+                    new_money.GetComponent<Rigidbody2D>().AddForce(new Vector2(Random.Range(-1000.0f, 1000.0f), Random.Range(0.0f, 500.0f)));
+                    new_money.start_delay();
+                }
+            }
+            else
+            {
+                //add force
+                if (player.instance.transform.position.x > transform.position.x)
+                {
+                    //move left
+                    transform.position -= new Vector3(1, 0, 0);
+                    rb.AddForce(new Vector2(-player.instance.ground_pound_knockback, 0));
+                }
+                else
+                {
+                    transform.position += new Vector3(1, 0, 0);
+                    rb.AddForce(new Vector2(player.instance.ground_pound_knockback, 0));
+                }
+}
         }
     }
 }

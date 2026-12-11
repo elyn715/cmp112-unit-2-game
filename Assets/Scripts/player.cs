@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using NUnit.Framework.Constraints;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -66,6 +67,14 @@ public class player : MonoBehaviour
     private float time = 0.5f;
     private float dodge_start_time = 0.0f;
     private float dodge_start_x = 0.0f;
+    
+    //ground pound stuff
+    public bool can_ground_pound = false;
+    public float ground_pound_speed = 10.0f;
+    [NonSerialized] public bool is_ground_pounding = false;
+    public float ground_pound_knockback = 1000.0f;
+    public float ground_pound_radius = 2.0f;
+    
     
     public int get_money() {return money;}
 
@@ -198,6 +207,12 @@ public class player : MonoBehaviour
         {
             speed_mod = 1.0f;
         }
+        
+        //ground pound
+        if (can_ground_pound && airbourne && Keyboard.current.downArrowKey.wasPressedThisFrame && !is_ground_pounding)
+        {
+            is_ground_pounding = true;
+        }
     }
 
     void FixedUpdate()
@@ -213,7 +228,7 @@ public class player : MonoBehaviour
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;
         }
-        if(!is_dodging) transform.position += move;
+        if(!is_dodging && !is_ground_pounding) transform.position += move;
 
         if (wall_jump_window > 0) --wall_jump_window;
         if (wall_jump_window == 0)
@@ -239,6 +254,18 @@ public class player : MonoBehaviour
 
             if (time_passed >= time) is_dodging = false;
         }
+        
+        //ground pound stuff
+        if (can_ground_pound && is_ground_pounding)
+        {
+            //if still airbourne
+            //send player down at ground pound speed, do not let x movement through
+            //stop when player hits ground, add an x force to all enemies in the area
+            if (airbourne)
+            {
+                transform.position -= new Vector3(0.0f, ground_pound_speed * Time.deltaTime, 0.0f);
+            }
+        }
 
         if (!waiting_for_second) StartCoroutine(seconds_update());
     }
@@ -258,6 +285,32 @@ public class player : MonoBehaviour
             airbourne = false;
             used_wall_jump = false;
             used_double_jump = false;
+
+            if (is_ground_pounding)
+            {
+                is_ground_pounding = false;
+                //add forces to all enemies in the area
+
+                foreach (enemy enemy in FindObjectsByType<enemy>())
+                {
+                    if (enemy.isActiveAndEnabled)
+                    {
+                        //find distance
+                        float distance = Vector3.Distance(transform.position, enemy.transform.position);
+                        Debug.Log(distance);
+                        
+                        if (Math.Abs(distance) <= ground_pound_radius)
+                        {
+                            if (enemy.transform.position.x < transform.position.x)
+                            {
+                                //send left
+                                enemy.rb.AddForce(new Vector2(-ground_pound_knockback, 0));
+                            }
+                            else enemy.rb.AddForce(new Vector2(ground_pound_knockback, 0));
+                        }
+                    }
+                }
+            }
         }
     }
 
