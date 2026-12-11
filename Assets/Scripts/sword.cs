@@ -28,28 +28,59 @@ public class sword : MonoBehaviour
     
     private bool flash_wait = false;
     private Color original_player_colour;
-
+    
+    //stab stuff
+    public bool can_stab = false;
+    public float stab_speed = 10.0f;
+    [NonSerialized] public bool is_stabbing = false;
+    private float stab_start_time = 0.0f;
+    private float stab_start_x = 0.0f;
+    public float stab_sharpness = 1.0f;
+    private float time = 0.5f;
+    public float stab_knockback = 300.0f;
+    
     void OnAttack()
     {
         if (!attacking)
         {
-            attacking = true;
-            sprite.enabled = true;
-            GetComponentInChildren<BoxCollider2D>().enabled = true;
-            
-            switch (dir)
+            //check stab first
+            if (can_stab && !is_stabbing && (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.rightArrowKey.isPressed))
             {
-                //use positive
-                case FacingDir.LEFT: transform.eulerAngles = new Vector3(0, 0, start_angle); break;
-                //use negative
-                case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -start_angle); break;
+                is_stabbing = true;
+                stab_start_time = Time.time;
+                stab_start_x = player.instance.transform.position.x;
+                
+                sprite.enabled = true;
+                GetComponentInChildren<BoxCollider2D>().enabled = true;
+                
+                switch (dir)
+                {
+                    //use positive
+                    case FacingDir.LEFT: transform.eulerAngles = new Vector3(0, 0, 90); break;
+                    //use negative
+                    case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -90); break;
+                }
             }
-
-            if (can_sword_spin)
+            else
             {
-                Debug.Log("starting sword spin");
-                spin_hold_start_time = Time.time;
-                spin_waiting = true;
+                attacking = true;
+                sprite.enabled = true;
+                GetComponentInChildren<BoxCollider2D>().enabled = true;
+                
+                switch (dir)
+                {
+                    //use positive
+                    case FacingDir.LEFT: transform.eulerAngles = new Vector3(0, 0, start_angle); break;
+                    //use negative
+                    case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -start_angle); break;
+                }
+
+                if (can_sword_spin)
+                {
+                    Debug.Log("starting sword spin");
+                    spin_hold_start_time = Time.time;
+                    spin_waiting = true;
+                }
             }
         }
     }
@@ -132,7 +163,7 @@ public class sword : MonoBehaviour
                 GetComponentInChildren<BoxCollider2D>().enabled = false;
             }
         }
-        else
+        else if(!is_stabbing)
         {
             dir = GetComponentInParent<player>().get_facing_dir();
         }
@@ -166,6 +197,23 @@ public class sword : MonoBehaviour
                 transform.localScale -= new Vector3(0.0f, length_increase, 0.0f);
             }
         }
+        
+        //stab
+        if (is_stabbing)
+        {
+            //use x = (sharpness(time passed - time))^2
+            float time_passed = Time.time - stab_start_time;
+
+            float x = (stab_sharpness * (time_passed - time)) * (stab_sharpness * (time_passed - time));
+            if (dir == FacingDir.LEFT) player.instance.transform.position -= new Vector3(x, 0.0f, 0.0f);
+            else player.instance.transform.position += new Vector3(x, 0.0f, 0.0f);
+
+            if (time_passed >= time)
+            {
+                sprite.enabled = false;
+                GetComponentInChildren<BoxCollider2D>().enabled = false;
+                is_stabbing = false;
+            }
+        }
     }
 }
-

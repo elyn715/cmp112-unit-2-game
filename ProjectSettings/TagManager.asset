@@ -21,6 +21,7 @@ TagManager:
   - dodge
   - sword_spin
   - ground_pound
+  - stab
   layers:
   - Default
   - TransparentFX

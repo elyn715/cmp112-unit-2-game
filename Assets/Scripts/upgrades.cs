@@ -34,6 +34,8 @@ public class upgrades : MonoBehaviour
     private Button sword_spin_button;
     //press down in midair
     private Button ground_pound_button;
+    //press z while a directional button is pressed
+    private Button stab_button;
     
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
@@ -57,6 +59,7 @@ public class upgrades : MonoBehaviour
     public int dodge_price = 600;
     public int sword_spin_price = 3000;
     public int ground_pound_price = 2000;
+    public int stab_price = 1000;
     
     void Start()
     {
@@ -117,6 +120,11 @@ public class upgrades : MonoBehaviour
                 button.GetComponentInChildren<TMP_Text>().text = ground_pound_price.ToString() + " money";
                 ground_pound_button = button;
             }
+            else if (button.gameObject.CompareTag("stab"))
+            {
+                button.GetComponentInChildren<TMP_Text>().text = stab_price.ToString() + " money";
+                stab_button = button;
+            }
         }
     }
 
@@ -141,21 +149,28 @@ public class upgrades : MonoBehaviour
         GetComponent<Canvas>().enabled = false;
         Time.timeScale = 1;
     }
+    
+    private bool buy_upgrade(int price)
+    {
+        if (player.instance.get_money() >= price)
+        {
+            player.instance.subtract_money(price);
+            money_text.text = player.instance.get_money().ToString();
+            return true;
+        }
+        return false;
+    }
+    
 
     //prices will double after purchase if there are further upgrades
     public void buy_health()
     {
-        //use the button
-        //if max reached, hide button
-        if (player.instance.get_money() >= health_up_price)
+        if (buy_upgrade(health_up_price))
         {
             //increase player health
             player.instance.max_health += 50;
             ++health_upgrades_used;
             
-            player.instance.subtract_money(health_up_price);
-            money_text.text = player.instance.get_money().ToString();
-
             if (health_upgrades_used >= total_health_upgrades)
             {
                 //hide button
@@ -168,18 +183,15 @@ public class upgrades : MonoBehaviour
             }
         }
     }
-
+    
     public void buy_attack()
     {
-        if (player.instance.get_money() >= attack_up_price)
+        if (buy_upgrade(attack_up_price))
         {
             //increase attack
             ++player.instance.attack;
             ++attack_upgrades_used;
             
-            player.instance.subtract_money(attack_up_price);
-            money_text.text = player.instance.get_money().ToString();
-
             if (attack_upgrades_used >= total_attack_upgrades)
             {
                 attack_button.gameObject.SetActive(false);
@@ -194,57 +206,40 @@ public class upgrades : MonoBehaviour
 
     public void buy_sprint()
     {
-        if (player.instance.get_money() >= sprint_price)
+        if (buy_upgrade(sprint_price))
         {
             //sprint
             player.instance.can_sprint = true;
-            
-            player.instance.subtract_money(sprint_price);
-            money_text.text = player.instance.get_money().ToString();
-            
             sprint_button.gameObject.SetActive(false);
         }
     }
 
     public void buy_null_knockback()
     {
-        if (player.instance.get_money() >= null_knockback_price)
+        if (buy_upgrade(null_knockback_price))
         {
-            //sprint
             player.instance.knockback_immune = true;
-            
-            player.instance.subtract_money(null_knockback_price);
-            money_text.text = player.instance.get_money().ToString();
-            
             null_knockback_button.gameObject.SetActive(false);
         }
     }
 
     public void buy_double_jump()
     {
-        if (player.instance.get_money() >= double_jump_price)
+        if (buy_upgrade(double_jump_price))
         {
             //double jump
             player.instance.can_double_jump = true;
-            
-            player.instance.subtract_money(double_jump_price);
-            money_text.text = player.instance.get_money().ToString();
-            
             double_jump_button.gameObject.SetActive(false);
         }
     }
 
     public void buy_potion()
     {
-        if (player.instance.get_money() >= potion_up_price)
+        if (buy_upgrade(potion_up_price))
         {
-            //increase attack
             ++player.instance.max_potions;
             ++potion_upgrades_used;
             
-            player.instance.subtract_money(potion_up_price);
-            money_text.text = player.instance.get_money().ToString();
-
             if (potion_upgrades_used >= total_potion_upgrades)
             {
                 more_potions_button.gameObject.SetActive(false);
@@ -254,43 +249,37 @@ public class upgrades : MonoBehaviour
 
     public void buy_dodge()
     {
-        if (player.instance.get_money() >= dodge_price)
+        if (buy_upgrade(dodge_price))
         {
-            //double jump
             player.instance.can_dodge = true;
-            
-            player.instance.subtract_money(dodge_price);
-            money_text.text = player.instance.get_money().ToString();
-            
             dodge_button.gameObject.SetActive(false);
         }
     }
 
     public void buy_sword_spin()
     {
-        if (player.instance.get_money() >= sword_spin_price)
+        if (buy_upgrade(sword_spin_price))
         {
-            //double jump
             player.instance.sword.can_sword_spin = true;
-            
-            player.instance.subtract_money(sword_spin_price);
-            money_text.text = player.instance.get_money().ToString();
-            
             sword_spin_button.gameObject.SetActive(false);
         }
     }
 
     public void buy_ground_pound()
     {
-        if (player.instance.get_money() >= ground_pound_price)
+        if (buy_upgrade(ground_pound_price))
         {
-            //double jump
             player.instance.can_ground_pound = true;
-            
-            player.instance.subtract_money(ground_pound_price);
-            money_text.text = player.instance.get_money().ToString();
-            
             ground_pound_button.gameObject.SetActive(false);
+        }
+    }
+
+    public void buy_stab()
+    {
+        if (buy_upgrade(stab_price))
+        {
+            player.instance.sword.can_stab = true;
+            stab_button.gameObject.SetActive(false);
         }
     }
 }

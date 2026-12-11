@@ -281,6 +281,7 @@ MonoBehaviour:
   dodge_price: 1
   sword_spin_price: 1
   ground_pound_price: 1
+  stab_price: 1
 --- !u!1001 &824473047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1148,6 +1149,34 @@ PrefabInstance:
     - target: {fileID: 302048335338982367, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 849548984996994639, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 849548984996994639, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 849548984996994639, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 521420227}
+    - target: {fileID: 849548984996994639, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 849548984996994639, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: buy_stab
+      objectReference: {fileID: 0}
+    - target: {fileID: 849548984996994639, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: upgrades, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 849548984996994639, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1593729312733773906, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
       propertyPath: m_Name

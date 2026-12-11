@@ -206,8 +206,9 @@ public class enemy : MonoBehaviour
                 float knockback = 100.0f;
                 if (speed_mod > 1.5f) knockback *= 2.0f;
                 
-                //extra if the sword was spinning
+                //extra if the sword was spinning or stabbing
                 if (player.instance.sword.is_sword_spinning) knockback += player.instance.sword.extra_knockback;
+                else if (player.instance.sword.is_stabbing) knockback += player.instance.sword.stab_knockback;
                 
                 if (player.instance.get_facing_dir() == FacingDir.RIGHT) knockback *= -1.0f;
                 GetComponent<Rigidbody2D>().AddForce(new Vector3(-knockback, 0, 0));

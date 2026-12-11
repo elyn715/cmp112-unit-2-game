@@ -351,6 +351,10 @@ MonoBehaviour:
   spin_rotations: 3
   length_increase: 0.2
   extra_knockback: 200
+  can_stab: 0
+  stab_speed: 10
+  stab_sharpness: 1
+  stab_knockback: 1000
 --- !u!114 &-8187673046201404776
 MonoBehaviour:
   m_ObjectHideFlags: 0
