@@ -399,7 +399,7 @@ public class sword : MonoBehaviour
             RaycastHit2D[] ray = Physics2D.RaycastAll(transform.position, ray_dir, teleport_range);
             if (ray.Length > 1)
             {
-                if(ray[1])
+                if(ray[1] && !ray[1].collider.CompareTag("enemy") && !ray[1].collider.CompareTag("bullet"))
                 {
                     Debug.Log("hit found, name was " + ray[1].collider.name);
                     player.instance.transform.position = ray[1].point;
