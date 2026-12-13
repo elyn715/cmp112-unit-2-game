@@ -47,6 +47,23 @@ public class sword : MonoBehaviour
     private float launch_travelled = 0.0f;
     [NonSerialized] public bool is_launching = false;
     
+    //teleport stuff
+    public bool can_teleport = false;
+    [NonSerialized] public bool teleport_started = false;
+    public float teleport_time_limit = 3.0f;
+    //add a cooldown
+    private bool[] key_states =
+    {
+        false, //up
+        false, //down
+        false, //left
+        false //right
+    };
+
+    private bool direction_key_pressed = false;
+    private bool teleport_ready = false;
+    private int teleport_direction = 0;
+    
     void OnAttack()
     {
         if (!attacking)
@@ -107,6 +124,14 @@ public class sword : MonoBehaviour
             }
         }
     }
+
+    void OnTeleport(InputValue value)
+    {
+        if (can_teleport)
+        {
+            teleport_started = true;
+        }
+    }
     
     void Start()
     {
@@ -158,6 +183,65 @@ public class sword : MonoBehaviour
                 transform.localScale += new Vector3(0.0f, length_increase, 0.0f);
             }
             else if(!flash_wait) StartCoroutine(ready_flash());
+        }
+        
+        //teleport
+        if (can_teleport && teleport_started)
+        {
+            //if v is released, cancel teleport
+            //else check arrow keys
+            //the last one to be released will be used
+            if (Keyboard.current.vKey.isPressed)
+            {
+                Debug.Log("started, v held");
+                if (!direction_key_pressed)
+                {
+                    Debug.Log("no direction");
+                    key_states[0] = Keyboard.current.upArrowKey.isPressed;
+                    key_states[1] = Keyboard.current.downArrowKey.isPressed;
+                    key_states[2] = Keyboard.current.leftArrowKey.isPressed;
+                    key_states[3] = Keyboard.current.rightArrowKey.isPressed;
+
+                    if (key_states[0] || key_states[1] || key_states[2] || key_states[3]) direction_key_pressed = true;
+                }
+                else
+                {
+                    Debug.Log("direction found");
+                    //check if all arrow keys have been released
+                    //if so, use the first true key found in the array as the direction
+                    if (!Keyboard.current.upArrowKey.isPressed &&
+                        !Keyboard.current.downArrowKey.isPressed &&
+                        !Keyboard.current.leftArrowKey.isPressed &&
+                        !Keyboard.current.rightArrowKey.isPressed)
+                    {
+                        Debug.Log("all keys released");
+                        int direction_to_use = 0;
+                        foreach (bool state in key_states)
+                        {
+                            if (state)
+                            {
+                                break;
+                            }
+                            else ++direction_to_use;
+                        }
+
+                        Debug.Log("will use direction " + direction_to_use);
+                        teleport_started = false;
+                        direction_key_pressed = false;
+
+                        //teleport ready
+                        teleport_ready = true;
+                        teleport_direction = direction_to_use;
+                    }
+                }
+            }
+            else
+            {
+                teleport_started = false;
+                direction_key_pressed = false;
+                for (int i = 0; i < key_states.Length; i++) key_states[i] = false;
+                Debug.Log("teleport stopped");
+            }
         }
     }
 
@@ -262,5 +346,47 @@ public class sword : MonoBehaviour
                 launch_travelled = 0.0f;
             }
         }
+
+        //teleport
+        if (teleport_ready)
+        {
+            Debug.Log("ready");
+            
+            switch (teleport_direction)
+            {
+                case 0: //up
+                    ray_dir = new Vector3(0, 1, 0);
+                    break;
+                
+                case 1: //down
+                    ray_dir = new Vector3(0, -1, 0);
+                    break;
+                
+                case 2: //left
+                    ray_dir = new Vector3(-1, 0, 0);
+                    break;
+                
+                case 3: //right
+                    ray_dir = new Vector3(1, 0, 0);
+                    break;
+            }
+            
+            RaycastHit2D[] ray = Physics2D.RaycastAll(transform.position, ray_dir, 5.0f);
+            if (ray.Length > 1)
+            {
+                if(ray[1])
+                {
+                    Debug.Log("hit found, name was " + ray[1].collider.name);
+                    player.instance.transform.position = ray[1].collider.transform.position;
+                    Debug.Log("distance was " + ray[1].distance);
+                }
+                else Debug.Log("no hit found");
+            }
+                
+            teleport_ready = false;
+        }
+        Debug.DrawRay(transform.position, ray_dir, Color.red);
     }
+    
+    Vector3 ray_dir = new Vector3(1, 0, 0);
 }

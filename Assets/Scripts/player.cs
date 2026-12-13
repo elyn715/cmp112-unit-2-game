@@ -228,7 +228,7 @@ public class player : MonoBehaviour
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;
         }
-        if(!is_dodging && !is_ground_pounding) transform.position += move;
+        if(!is_dodging && !is_ground_pounding && !sword.teleport_started) transform.position += move;
 
         if (wall_jump_window > 0) --wall_jump_window;
         if (wall_jump_window == 0)

@@ -23,6 +23,7 @@ TagManager:
   - ground_pound
   - stab
   - launch
+  - teleport
   layers:
   - Default
   - TransparentFX

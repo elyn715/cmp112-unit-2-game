@@ -38,6 +38,8 @@ public class upgrades : MonoBehaviour
     private Button stab_button;
     //press z while up is held
     private Button launch_button;
+    //hold v then select a direction
+    private Button teleport_button;
     
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
@@ -63,6 +65,8 @@ public class upgrades : MonoBehaviour
     public int ground_pound_price = 2000;
     public int stab_price = 1000;
     public int launch_price = 1000;
+    public int teleport_price = 4000;
+
     
     void Start()
     {
@@ -132,6 +136,11 @@ public class upgrades : MonoBehaviour
             {
                 button.GetComponentInChildren<TMP_Text>().text = launch_price.ToString() + " money";
                 launch_button = button;
+            }
+            else if (button.gameObject.CompareTag("teleport"))
+            {
+                button.GetComponentInChildren<TMP_Text>().text = teleport_price.ToString() + " money";
+                teleport_button = button;
             }
         }
     }
@@ -297,6 +306,15 @@ public class upgrades : MonoBehaviour
         {
             player.instance.sword.can_launch = true;
             launch_button.gameObject.SetActive(false);
+        }
+    }
+
+    public void buy_teleport()
+    {
+        if (buy_upgrade(teleport_price))
+        {
+            player.instance.sword.can_teleport = true;
+            teleport_button.gameObject.SetActive(false);
         }
     }
 }
