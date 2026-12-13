@@ -48,6 +48,8 @@ public class sword : MonoBehaviour
     [NonSerialized] public bool is_launching = false;
     
     //teleport stuff
+    //this currently works by tapping a single directional key while holding down v
+    //could be improved by holding v, having to hold down any 1 or 2 directional keys, then releasing v
     public bool can_teleport = false;
     [NonSerialized] public bool teleport_started = false;
     public float teleport_time_limit = 3.0f;
@@ -63,6 +65,7 @@ public class sword : MonoBehaviour
     private bool direction_key_pressed = false;
     private bool teleport_ready = false;
     private int teleport_direction = 0;
+    public float teleport_range = 8.0f;
     
     void OnAttack()
     {
@@ -130,6 +133,9 @@ public class sword : MonoBehaviour
         if (can_teleport)
         {
             teleport_started = true;
+            sprite.enabled = true;
+            if (dir == FacingDir.LEFT) transform.eulerAngles = new Vector3(0, 0, 90);
+            else transform.eulerAngles = new Vector3(0, 0, -90);
         }
     }
     
@@ -188,6 +194,24 @@ public class sword : MonoBehaviour
         //teleport
         if (can_teleport && teleport_started)
         {
+            //show last entered direction with the sword
+            if (Keyboard.current.upArrowKey.wasPressedThisFrame)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 0);
+            }
+            else if (Keyboard.current.downArrowKey.wasPressedThisFrame)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 180);
+            }
+            else if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 90);
+            }
+            else if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 270);
+            }
+            
             //if v is released, cancel teleport
             //else check arrow keys
             //the last one to be released will be used
@@ -240,6 +264,7 @@ public class sword : MonoBehaviour
                 teleport_started = false;
                 direction_key_pressed = false;
                 for (int i = 0; i < key_states.Length; i++) key_states[i] = false;
+                sprite.enabled = false;
                 Debug.Log("teleport stopped");
             }
         }
@@ -371,17 +396,18 @@ public class sword : MonoBehaviour
                     break;
             }
             
-            RaycastHit2D[] ray = Physics2D.RaycastAll(transform.position, ray_dir, 5.0f);
+            RaycastHit2D[] ray = Physics2D.RaycastAll(transform.position, ray_dir, teleport_range);
             if (ray.Length > 1)
             {
                 if(ray[1])
                 {
                     Debug.Log("hit found, name was " + ray[1].collider.name);
-                    player.instance.transform.position = ray[1].collider.transform.position;
+                    player.instance.transform.position = ray[1].point;
                     Debug.Log("distance was " + ray[1].distance);
                 }
                 else Debug.Log("no hit found");
             }
+            sprite.enabled = false;
                 
             teleport_ready = false;
         }

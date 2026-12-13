@@ -680,7 +680,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6836555258222747506, guid: af22bdd1fb7c8c145ab9003c352eba4f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -758,7 +758,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 643470423587198788, guid: edd266f5cc82df749b851089552dcbe3, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1824678060655210514, guid: edd266f5cc82df749b851089552dcbe3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -996,7 +996,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8580931997368387336, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1566,7 +1566,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5137540304559522000, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: can_teleport
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5137540304559522000, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: can_sword_spin
