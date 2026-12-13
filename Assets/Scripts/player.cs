@@ -139,12 +139,12 @@ public class player : MonoBehaviour
         if(move_x < 0)
         {
             dir = FacingDir.LEFT;
-            transform.eulerAngles = new Vector3(0, 180, 0);
+            //transform.eulerAngles = new Vector3(0, 180, 0);
         }
         else if(move_x > 0)
         {
             dir = FacingDir.RIGHT;
-            transform.eulerAngles = new Vector3(0, 0, 0);
+            //transform.eulerAngles = new Vector3(0, 0, 0);
         }
     }
 
