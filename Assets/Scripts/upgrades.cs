@@ -30,7 +30,7 @@ public class upgrades : MonoBehaviour
     private Button more_potions_button;
     //press c to dodge
     private Button dodge_button;
-    //hold down attack for 2 seconds then release
+    //hold down attack for x seconds then release
     private Button sword_spin_button;
     //press down in midair
     private Button ground_pound_button;
