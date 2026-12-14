@@ -110,11 +110,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0584c80632b70b84fa64184287bde547, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 1.5
+  speed: 200
   health: 200
   max_scale: 2
   min_scale: 0.5
+  randomise_scale: 1
   money_to_drop: 5
+  type: 0
+  initial_descent_time: 1
+  descent_height: 5
+  upwards_force: 1000
+  string_speed: 2
+  move_interval: 1
+  move_force: 5
+  shot_rate: 0
+  initial_ascent_speed: 5
+  bullet: {fileID: 0}
+  push_back_force: 80
+  jump_force: 200
+  jump_cooldown: 1
 --- !u!1 &5418936133507524009
 GameObject:
   m_ObjectHideFlags: 0

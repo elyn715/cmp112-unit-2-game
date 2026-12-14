@@ -51,6 +51,13 @@ public class enemy : MonoBehaviour
     private bool shoot_wait = true;
     public float push_back_force = 80;
     
+    
+    //jump stuff
+    public float jump_force = 200.0f;
+    public float jump_cooldown = 1.0f;
+    private bool can_jump = true;
+
+    
     void Start()
     {
         //randomise scale
@@ -104,14 +111,22 @@ public class enemy : MonoBehaviour
         yield return new WaitForSeconds(move_interval);
         move_wait = false;
     }
+
+    IEnumerator jump()
+    {
+        can_jump = false;
+        rb.AddForce(new Vector2(0, jump_force));
+        yield return new WaitForSeconds(jump_cooldown);
+        can_jump = true;
+    }
     
     void Update()
     {
         switch (type)
         {
             case EnemyType.NORMAL:
-                if (player.instance.transform.position.x - transform.position.x > 0) transform.position += new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move right
-                else transform.position -= new Vector3(speed * speed_mod * Time.deltaTime, 0, 0); //move left
+                if (player.instance.transform.position.x - transform.position.x > 0) rb.AddForce(new Vector2(speed * speed_mod * Time.deltaTime, 0)); //move right
+                else rb.AddForce(new Vector2(-speed * speed_mod * Time.deltaTime, 0)); //move left
                 break;
             
             case EnemyType.SPIDER:
@@ -170,6 +185,12 @@ public class enemy : MonoBehaviour
                     }
                 }
                 break;
+        }
+        
+        //jump check
+        if (Math.Abs(rb.linearVelocityX) < 0.2f && can_jump)
+        {
+            StartCoroutine(jump());
         }
     }
 
