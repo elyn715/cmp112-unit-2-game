@@ -129,6 +129,7 @@ MonoBehaviour:
   push_back_force: 80
   jump_force: 200
   jump_cooldown: 1
+  max_x_vel: 4
 --- !u!1 &5418936133507524009
 GameObject:
   m_ObjectHideFlags: 0

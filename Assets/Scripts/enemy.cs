@@ -57,6 +57,8 @@ public class enemy : MonoBehaviour
     public float jump_cooldown = 1.0f;
     private bool can_jump = true;
 
+    public float max_x_vel = 5.0f;
+
     
     void Start()
     {
@@ -191,6 +193,13 @@ public class enemy : MonoBehaviour
         if (Math.Abs(rb.linearVelocityX) < 0.2f && can_jump)
         {
             StartCoroutine(jump());
+        }
+
+        Debug.Log(rb.linearVelocityX);
+        if (Math.Abs(rb.linearVelocityX) > max_x_vel)
+        {
+            if (rb.linearVelocityX < 0) rb.linearVelocityX = -max_x_vel;
+            else rb.linearVelocityX = max_x_vel;
         }
     }
 
