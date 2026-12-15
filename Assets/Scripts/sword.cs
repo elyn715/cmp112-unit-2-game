@@ -209,7 +209,7 @@ public class sword : MonoBehaviour
             }
             else if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
             {
-                transform.eulerAngles = new Vector3(0, 0, 270);
+                transform.eulerAngles = new Vector3(0, 0, 90);
             }
             
             //if v is released, cancel teleport

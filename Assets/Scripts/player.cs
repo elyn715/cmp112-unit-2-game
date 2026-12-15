@@ -42,6 +42,7 @@ public class player : MonoBehaviour
     public int health = 50;
     private Vector3 start_pos;
     public SpriteRenderer sprite;
+    private ParticleSystem particles;
 
     private int money = 0;
     public int max_potions = 1;
@@ -127,6 +128,7 @@ public class player : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sword = GetComponentInChildren<sword>();
+        particles = GetComponent<ParticleSystem>();
         
         start_pos = transform.position;
         
@@ -141,12 +143,12 @@ public class player : MonoBehaviour
         if(move_x < 0)
         {
             dir = FacingDir.LEFT;
-            //transform.eulerAngles = new Vector3(0, 180, 0);
+            transform.eulerAngles = new Vector3(0, 180, 0);
         }
         else if(move_x > 0)
         {
             dir = FacingDir.RIGHT;
-            //transform.eulerAngles = new Vector3(0, 0, 0);
+            transform.eulerAngles = new Vector3(0, 0, 0);
         }
     }
 
@@ -189,6 +191,7 @@ public class player : MonoBehaviour
         {
             //set speed mod
             speed_mod *= 2.0f;
+            particles.Play();
         }
     }
     
@@ -208,6 +211,7 @@ public class player : MonoBehaviour
         if (can_sprint && speed_mod != 0 && Keyboard.current.leftCtrlKey.wasReleasedThisFrame)
         {
             speed_mod = 1.0f;
+            particles.Stop();
         }
         
         //ground pound
