@@ -215,6 +215,21 @@ MonoBehaviour:
   ground_pound_speed: 15
   ground_pound_knockback: 300
   ground_pound_radius: 3
+  shake_event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1753960459935369749, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+        m_TargetAssemblyTypeName: camera, Assembly-CSharp
+        m_MethodName: shake_event
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   wall_jump_window: 0
 --- !u!61 &526719723904343203
 BoxCollider2D:

@@ -4,6 +4,7 @@ using NUnit.Framework.Constraints;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -74,7 +75,8 @@ public class player : MonoBehaviour
     [NonSerialized] public bool is_ground_pounding = false;
     public float ground_pound_knockback = 1000.0f;
     public float ground_pound_radius = 2.0f;
-    
+
+    public UnityEvent shake_event;
     
     public int get_money() {return money;}
 
@@ -228,7 +230,7 @@ public class player : MonoBehaviour
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;
         }
-        if(!is_dodging && !is_ground_pounding && !sword.teleport_started) transform.position += move;
+        if(!is_dodging && !is_ground_pounding && !sword.teleport_started && !camera.instance.is_shaking) transform.position += move;
 
         if (wall_jump_window > 0) --wall_jump_window;
         if (wall_jump_window == 0)
@@ -289,6 +291,9 @@ public class player : MonoBehaviour
             if (is_ground_pounding)
             {
                 is_ground_pounding = false;
+                
+                shake_event.Invoke();
+                
                 //add forces to all enemies in the area
 
                 foreach (enemy enemy in FindObjectsByType<enemy>())

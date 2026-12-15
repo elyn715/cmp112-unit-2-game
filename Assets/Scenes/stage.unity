@@ -130,6 +130,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &160002497 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1753960459935369749, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+  m_PrefabInstance: {fileID: 8538438442306879519}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62bf591dc4bdf1a40a6a413f7ab11b58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &273833702
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4927,6 +4938,14 @@ PrefabInstance:
       propertyPath: money_text
       value: 
       objectReference: {fileID: 142638252}
+    - target: {fileID: 2053150452051950497, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
+      propertyPath: shake_event.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 160002497}
+    - target: {fileID: 2053150452051950497, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
+      propertyPath: shake_event.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: shake_event
+      objectReference: {fileID: 0}
     - target: {fileID: 4158461450797141001, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: m_ClearFlags
       value: 2

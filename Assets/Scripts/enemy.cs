@@ -13,7 +13,7 @@ public class enemy : MonoBehaviour
     public float health = 2;
 
     private ParticleSystem particles;
-    private SpriteRenderer sprite;
+    [NonSerialized] public SpriteRenderer sprite;
     
     //scaling and speed
     public float max_scale = 2.0f;
@@ -201,7 +201,6 @@ public class enemy : MonoBehaviour
             StartCoroutine(jump());
         }
 
-        Debug.Log(rb.linearVelocityX);
         if (Math.Abs(rb.linearVelocityX) > max_x_vel)
         {
             if (rb.linearVelocityX < 0) rb.linearVelocityX = -max_x_vel;
@@ -301,6 +300,9 @@ public class enemy : MonoBehaviour
             }
             else
             {
+                particles.Play();
+                StartCoroutine(damage_feedback());
+                
                 //add force
                 if (player.instance.transform.position.x > transform.position.x)
                 {
