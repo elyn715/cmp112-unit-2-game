@@ -314,6 +314,25 @@ public class player : MonoBehaviour
         }
     }
 
+    private bool feedback_running = false;
+    public IEnumerator damage_feedback()
+    {
+        feedback_running = true;
+        
+        //Get base details
+        Color base_color = sprite.color;
+        
+        //Highlight and wait
+        sprite.color = Color.grey;
+        yield return new WaitForSeconds(0.005f);
+        
+        //Reset and wait
+        sprite.color = base_color;
+        yield return new WaitForSeconds(0.005f);
+
+        feedback_running = false;
+    }
+
     void OnCollisionStay2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("wall"))
@@ -324,8 +343,10 @@ public class player : MonoBehaviour
         else if (collision.gameObject.CompareTag("enemy"))
         {
             health -= 1;
+            
 
             if (health < 0) health = 0;
+            else if (!feedback_running) StartCoroutine(damage_feedback());
             
             in_game_ui.instance.health_text.text = "health: " + health;
             
@@ -344,6 +365,7 @@ public class player : MonoBehaviour
             health -= 10;
             
             if (health < 0) health = 0;
+            else if (!feedback_running) StartCoroutine(damage_feedback());
             
             in_game_ui.instance.health_text.text = "health: " + health;
             
