@@ -155,5 +155,5 @@ MonoBehaviour:
   x_right_limit: 20
   y_player_upper_limit: 5
   y_player_lower_limit: -1
-  shake_displacement: 0.05
+  shake_displacement: 0.1
   shake_speed: 4
