@@ -13,7 +13,7 @@ public class enemy : MonoBehaviour
     public float health = 2;
 
     private ParticleSystem particles;
-    [NonSerialized] public SpriteRenderer sprite;
+    private SpriteRenderer sprite;
     
     //scaling and speed
     public float max_scale = 2.0f;
@@ -91,6 +91,8 @@ public class enemy : MonoBehaviour
 
         particles = GetComponent<ParticleSystem>();
         sprite = GetComponentInChildren<SpriteRenderer>();
+
+        spawn_timestamp = Time.time;
     }
 
     IEnumerator shoot_player()
@@ -206,7 +208,73 @@ public class enemy : MonoBehaviour
             if (rb.linearVelocityX < 0) rb.linearVelocityX = -max_x_vel;
             else rb.linearVelocityX = max_x_vel;
         }
+
+        if (!has_been_on_screen)
+        {
+            if (transform.position.x > camera.instance.transform.position.x - camera.instance.world_width &&
+                transform.position.x < camera.instance.transform.position.x + camera.instance.world_width)
+            {
+                has_been_on_screen = true;
+            }
+            
+            //time check
+            if (Time.time >= spawn_timestamp + max_offscreen_time * 3)
+            {
+                Debug.Log("---------despawned");
+                spawner.instance.enemy_pool.Release(this);
+            }
+        }
+        else
+        {
+            //if off screen, and flag not set, set timestamp
+            if (!is_off_screen &&
+                (transform.position.x < camera.instance.transform.position.x - camera.instance.world_width ||
+                 transform.position.x > camera.instance.transform.position.x + camera.instance.world_width))
+            {
+                //gone back off screen
+                is_off_screen = true;
+                left_screen_timestamp = Time.time;
+            }
+            else if (is_off_screen)
+            {
+                Debug.Log("offscreen");
+                //if still off screen, check if it is back on screen
+                //otherwise update and compare the timestamp
+                if (transform.position.x > camera.instance.transform.position.x - camera.instance.world_width &&
+                    transform.position.x < camera.instance.transform.position.x + camera.instance.world_width)
+                {
+                    is_off_screen = false;
+                }
+                else
+                {
+                    Debug.Log("checking timestamp, is " + (Time.time - left_screen_timestamp));
+                    if (Time.time - left_screen_timestamp >= max_offscreen_time)
+                    {
+                        //despawn
+                        Debug.Log("---------despawned");
+                        spawner.instance.enemy_pool.Release(this);
+                    }
+                }
+            }
+        }
+        //if an enemy has been off screen after appearing at least once for longer than a few seconds, despawn the enemy
+        //or if an enemy has never been seen but has been on for more than 6 seconds, despawn
     }
+    //can be offscreen for 3 seconds before despawning
+    public void reset()
+    {
+        health = 2;
+        if (sprite) sprite.color = Color.red;
+        has_been_on_screen = false;
+        is_off_screen = false;
+        spawn_timestamp = Time.time;
+    }
+    
+    public float max_offscreen_time = 3.0f;
+    private bool has_been_on_screen = false;
+    private bool is_off_screen = false;
+    private float left_screen_timestamp = 0.0f;
+    private float spawn_timestamp = 0.0f;
 
     public IEnumerator damage_feedback()
     {
@@ -221,8 +289,6 @@ public class enemy : MonoBehaviour
         sprite.color = base_color;
         yield return new WaitForSeconds(0.005f);
     }
-    
-    public void reset_health() {health = 2;}
 
     //lose health on sword collision
     private void OnTriggerEnter2D(Collider2D collision)

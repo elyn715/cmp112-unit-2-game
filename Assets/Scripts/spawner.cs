@@ -73,8 +73,7 @@ public class spawner : MonoBehaviour
         }, enemy =>
         {
             enemy.gameObject.SetActive(true);
-            enemy.reset_health();
-            if (enemy.sprite) enemy.sprite.color = Color.red;
+            enemy.reset();
             
             float camera_left_spawn = camera.instance.transform.position.x - camera.instance.world_width - 1.0f;
             float spawn_to_use = camera.instance.transform.position.x + camera.instance.world_width + 1.0f; //right spawn by default
@@ -114,7 +113,7 @@ public class spawner : MonoBehaviour
         }, money =>
         {
             if(money) Destroy(money.gameObject);
-        }, false,  10, 100);
+        }, false,  10, 50);
         
         StartCoroutine(decrease_interval());
     }
