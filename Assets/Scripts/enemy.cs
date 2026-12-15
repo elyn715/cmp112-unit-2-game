@@ -221,7 +221,7 @@ public class enemy : MonoBehaviour
             if (Time.time >= spawn_timestamp + max_offscreen_time * 3)
             {
                 Debug.Log("---------despawned");
-                spawner.instance.enemy_pool.Release(this);
+                if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
             }
         }
         else
@@ -252,7 +252,7 @@ public class enemy : MonoBehaviour
                     {
                         //despawn
                         Debug.Log("---------despawned");
-                        spawner.instance.enemy_pool.Release(this);
+                        if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
                     }
                 }
             }

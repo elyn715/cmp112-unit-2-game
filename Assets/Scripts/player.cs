@@ -231,6 +231,13 @@ public class player : MonoBehaviour
         Vector3 move = new Vector3(move_x * speed * speed_mod * Time.deltaTime, 0.0f, 0.0f);
         if (jump_started)
         {
+            if (speed_mod != 1)
+            {
+                Debug.Log("stopped in update");
+                particles.Stop();
+            }
+            
+            rb.linearVelocityY = 0;
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;
         }
@@ -292,6 +299,12 @@ public class player : MonoBehaviour
             used_wall_jump = false;
             used_double_jump = false;
 
+            if (speed_mod != 1)
+            {
+                Debug.Log("played in enter");
+                particles.Play();
+            }
+
             if (is_ground_pounding)
             {
                 is_ground_pounding = false;
@@ -320,6 +333,12 @@ public class player : MonoBehaviour
                     }
                 }
             }
+        }
+        else if (collision.gameObject.CompareTag("wall"))
+        {
+            can_wall_jump = true;
+            wall_jump_window = 10;
+            used_wall_jump = false;
         }
     }
 
