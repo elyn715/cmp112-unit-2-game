@@ -11,6 +11,8 @@ public class enemy : MonoBehaviour
 {
     public float speed;
     public float health = 2;
+
+    private ParticleSystem particles;
     
     //scaling and speed
     public float max_scale = 2.0f;
@@ -85,6 +87,8 @@ public class enemy : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
 
         if (type == EnemyType.GUN) GetComponent<BoxCollider2D>().enabled = false;
+
+        particles = GetComponent<ParticleSystem>();
     }
 
     IEnumerator shoot_player()
@@ -232,6 +236,9 @@ public class enemy : MonoBehaviour
             }
             else
             {
+                //emit particles
+                particles.Play();
+                
                 //send back
                 float x_knockback = 100.0f;
                 float y_knockback = 0.0f;
