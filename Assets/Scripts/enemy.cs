@@ -108,7 +108,7 @@ public class enemy : MonoBehaviour
     IEnumerator move_spider()
     {
         move_wait = true;
-        Debug.Log("player x is " + player.instance.transform.position.x + ", x is " + transform.position.x);
+        //Debug.Log("player x is " + player.instance.transform.position.x + ", x is " + transform.position.x);
         if (player.instance.transform.position.x < transform.position.x)
         {
             //move left

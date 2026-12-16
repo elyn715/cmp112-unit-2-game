@@ -4314,6 +4314,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: player_camera
       objectReference: {fileID: 0}
+    - target: {fileID: 7968058794651376609, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.a
+      value: 0.4627451
+      objectReference: {fileID: 0}
     - target: {fileID: 8438405837309605387, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
       propertyPath: player
       value: 
