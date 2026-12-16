@@ -18,7 +18,7 @@ public class camera : MonoBehaviour
     }
     
     public player player;
-    private int CAMERA_Z = -10;
+    private float CAMERA_Z = -60.0f;
 
     public float x_left_limit = -10.0f;
     public float x_right_limit = 20.0f;
@@ -30,6 +30,7 @@ public class camera : MonoBehaviour
     void Start()
     {
         world_width = GetComponent<Camera>().orthographicSize *  GetComponent<Camera>().aspect;
+        CAMERA_Z = transform.position.z;
     }
 
     void Update()
