@@ -166,6 +166,8 @@ public class upgrades : MonoBehaviour
         GetComponent<Canvas>().enabled = false;
         Time.timeScale = 1;
         camera.instance.GetComponentInChildren<weather_machine>().next_state();
+
+        title_buttons.instance.ignore_reload = true;
     }
     
     private bool buy_upgrade(int price)

@@ -70,6 +70,7 @@ public class weather_machine : MonoBehaviour
     
     public void next_state()
     {
+        Debug.Log("next state");
         switch (weather_state)
         {
             case WeatherState.MORNING:
@@ -91,7 +92,7 @@ public class weather_machine : MonoBehaviour
                 }
                 break;
             
-            case WeatherState.SUNNY: case WeatherState.CLOUDY:
+            case WeatherState.SUNNY: case WeatherState.CLOUDY: case WeatherState.RAINY:
                 //set to night
                 weather_state = WeatherState.NIGHT;
                 camera.instance.GetComponent<Camera>().backgroundColor = Color.navyBlue;

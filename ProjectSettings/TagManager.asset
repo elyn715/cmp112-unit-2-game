@@ -24,6 +24,8 @@ TagManager:
   - stab
   - launch
   - teleport
+  - title
+  - pause
   layers:
   - Default
   - TransparentFX
