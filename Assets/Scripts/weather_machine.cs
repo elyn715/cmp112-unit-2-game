@@ -32,6 +32,7 @@ public class weather_machine : MonoBehaviour
     public WeatherState weather_state = WeatherState.SUNNY;
 
     private WeatherState last_random_state = WeatherState.SUNNY;
+    
     WeatherState get_random_state()
     {
         int state = (int)last_random_state;
@@ -51,7 +52,7 @@ public class weather_machine : MonoBehaviour
         switch (weather_state)
         {
             case WeatherState.SUNNY:
-                camera.instance.GetComponent<Camera>().backgroundColor = Color.yellow;
+                camera.instance.GetComponent<Camera>().backgroundColor = Color.softYellow;
                 break;
             
             case WeatherState.CLOUDY:
@@ -70,17 +71,30 @@ public class weather_machine : MonoBehaviour
         {
             case WeatherState.MORNING:
                 //set to one of the next three
+                camera.instance.GetComponent<Camera>().backgroundColor = Color.orange;
                 weather_state = get_random_state();
                 break;
             
-            case WeatherState.SUNNY: case WeatherState.CLOUDY: case WeatherState.RAINY:
+            case WeatherState.SUNNY:
                 //set to night
                 weather_state = WeatherState.NIGHT;
+                camera.instance.GetComponent<Camera>().backgroundColor = Color.softYellow;
+                break;
+            
+            case WeatherState.CLOUDY:
+                weather_state = WeatherState.NIGHT;
+                camera.instance.GetComponent<Camera>().backgroundColor = Color.lightGray;
+                break;
+            
+            case WeatherState.RAINY:
+                weather_state = WeatherState.NIGHT;
+                camera.instance.GetComponent<Camera>().backgroundColor = Color.darkGray;
                 break;
             
             case WeatherState.NIGHT:
                 //set to morning
                 weather_state = WeatherState.MORNING;
+                camera.instance.GetComponent<Camera>().backgroundColor = Color.navyBlue;
                 break;
         }
     }
