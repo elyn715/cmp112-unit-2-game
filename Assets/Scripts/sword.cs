@@ -69,6 +69,7 @@ public class sword : MonoBehaviour
     
     void OnAttack()
     {
+        Debug.Log("attacking");
         if (!attacking)
         {
             //check launch first

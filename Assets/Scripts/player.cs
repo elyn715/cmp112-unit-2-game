@@ -139,6 +139,7 @@ public class player : MonoBehaviour
 
     void OnMove(InputValue value)
     {
+        Debug.Log("player moving");
         move_x = value.Get<Vector2>().x;
         if(move_x < 0)
         {
