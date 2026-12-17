@@ -28,6 +28,8 @@ TagManager:
   - pause
   - health_bar
   - bar_front
+  - enemy_bar
+  - settings
   layers:
   - Default
   - TransparentFX

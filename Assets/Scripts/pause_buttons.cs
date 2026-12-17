@@ -5,6 +5,18 @@ using UnityEngine.SceneManagement;
 
 public class pause_buttons : MonoBehaviour
 {
+    public static pause_buttons instance;
+
+    void Awake()
+    {
+        if (!instance)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else Destroy(gameObject);
+    }
+    
     void Start()
     {
         GetComponent<Canvas>().enabled = false;
@@ -35,11 +47,14 @@ public class pause_buttons : MonoBehaviour
     }
     
     //use the title screen version
-    /*public void settings()
+    public void settings()
     {
         //show settings menu
         Debug.Log("settings pressed");
-    }*/
+        settings_buttons.instance.was_opened_by_title = false;
+        settings_buttons.instance.GetComponent<Canvas>().enabled = true;
+        GetComponent<Canvas>().enabled = false;
+    }
     
     void OnPause(InputValue value)
     {

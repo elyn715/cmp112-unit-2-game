@@ -67,6 +67,9 @@ public class title_buttons : MonoBehaviour
     {
         //show settings menu
         Debug.Log("settings pressed");
+        settings_buttons.instance.was_opened_by_title = true;
+        settings_buttons.instance.GetComponent<Canvas>().enabled = true;
+        GetComponent<Canvas>().enabled = false;
     }
 
     void Update()
