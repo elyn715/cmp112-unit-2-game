@@ -1,10 +1,11 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class settings_buttons : MonoBehaviour
 {
     public static settings_buttons instance;
-
+    
     void Awake()
     {
         if (!instance)
@@ -15,10 +16,13 @@ public class settings_buttons : MonoBehaviour
         else Destroy(gameObject);
         
         GetComponent<Canvas>().enabled = false;
+        volume_slider = GetComponentInChildren<Slider>();
     }
     
     //will return to the title in this state
     [NonSerialized] public bool was_opened_by_title = true;
+    
+    private Slider volume_slider;
     
     public void reset_data()
     {
@@ -37,5 +41,11 @@ public class settings_buttons : MonoBehaviour
 
         //hide self
         GetComponent<Canvas>().enabled = false;
+    }
+
+    public void change_volume()
+    {
+        camera.instance.GetComponent<AudioSource>().volume = volume_slider.value;
+        Debug.Log("volume is now " + volume_slider.value);
     }
 }
