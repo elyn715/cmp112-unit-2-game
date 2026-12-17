@@ -12,37 +12,39 @@ public class title_buttons : MonoBehaviour
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
-        else Destroy(gameObject);
-    }
-    
-    Canvas get_canvas(String tag)
-    {
-        foreach (Canvas c in FindObjectsByType<Canvas>())
+        else
         {
-            if (c.gameObject.CompareTag(tag))
+            //already exists, copy values over
+            if (!instance.ignore_reload)
             {
-                return c;
+                Debug.Log("resetting title");
+                //hide player, in game ui, pause screen
+                Time.timeScale = 0;
+                
+                player.instance.gameObject.SetActive(false);
+                in_game_ui.instance.gameObject.SetActive(false);
+
+                instance.enable_pending = true;
             }
+            else
+            {
+                instance.ignore_reload = false;
+                Debug.Log("ignoring reload");
+            }
+            
+            Destroy(gameObject);
         }
-        return null;
     }
 
     public bool ignore_reload = false;
+    private bool enable_pending = false;
     
     void Start()
     {
-        if (!ignore_reload)
-        {
-            //hide player, in game ui, pause screen
-            Time.timeScale = 0;
-            
-            player.instance.gameObject.SetActive(false);
-            in_game_ui.instance.gameObject.SetActive(false);
-        }
-        else
-        {
-            ignore_reload = false;
-        }
+        //hide player, in game ui, pause screen
+        Time.timeScale = 0;
+        player.instance.gameObject.SetActive(false);
+        in_game_ui.instance.gameObject.SetActive(false);
     }
     
     public void start_game()
@@ -50,7 +52,7 @@ public class title_buttons : MonoBehaviour
         //pass control to player, hide self
         player.instance.gameObject.SetActive(true);
         in_game_ui.instance.gameObject.SetActive(true);
-        get_canvas("title").enabled = false;
+        GetComponent<Canvas>().enabled = false;
 
         Time.timeScale = 1;
     }
@@ -65,5 +67,16 @@ public class title_buttons : MonoBehaviour
     {
         //show settings menu
         Debug.Log("settings pressed");
+    }
+
+    void Update()
+    {
+        if (enable_pending)
+        {
+            Debug.Log("enabling now");
+            gameObject.SetActive(true);
+            GetComponent<Canvas>().enabled = true;
+            enable_pending = false;
+        }
     }
 }

@@ -1,21 +1,10 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class pause_buttons : MonoBehaviour
 {
-    Canvas get_canvas(String tag)
-    {
-        foreach (Canvas c in FindObjectsByType<Canvas>())
-        {
-            if (c.gameObject.CompareTag(tag))
-            {
-                return c;
-            }
-        }
-        return null;
-    }
-    
     void Start()
     {
         GetComponent<Canvas>().enabled = false;
@@ -24,31 +13,40 @@ public class pause_buttons : MonoBehaviour
     public void exit_to_title()
     {
         //reset stuff
-        get_canvas("title").enabled = true;
+        //show title
+        //title_buttons.instance.get_canvas("title").enabled = true;
+        SceneManager.LoadScene(0);
+        
+        //reset and hide stuff
+        upgrades.instance.next_run(true);
         player.instance.gameObject.SetActive(false);
         in_game_ui.instance.gameObject.SetActive(false);
-        get_canvas("pause").enabled = false;
-        Time.timeScale = 0;
+        
+        //hide pause
+        //title_buttons.instance.get_canvas("pause").enabled = false;
+        
+        //Time.timeScale = 0;
     }
     
     public void unpause()
     {
         Time.timeScale = 1;
-        get_canvas("pause").enabled = false;
+        GetComponent<Canvas>().enabled = false;
     }
     
-    public void settings()
+    //use the title screen version
+    /*public void settings()
     {
         //show settings menu
         Debug.Log("settings pressed");
-    }
+    }*/
     
     void OnPause(InputValue value)
     {
         if (!upgrades.instance.GetComponent<Canvas>().enabled && !title_buttons.instance.GetComponent<Canvas>().enabled)
         {
             Time.timeScale = 0;
-            get_canvas("pause").enabled = true;
+            GetComponent<Canvas>().enabled = true;
         }
     }
 }

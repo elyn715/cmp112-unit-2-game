@@ -152,30 +152,61 @@ public class upgrades : MonoBehaviour
         in_game_ui.instance.GetComponent<Canvas>().enabled = false;
         GetComponent<Canvas>().enabled = true;
         
-        time_text.text = player.instance.get_time_survived();
-        money_text.text = player.instance.get_money().ToString();
+        time_text.text = in_game_ui.instance.get_time_survived();
+        money_text.text = player.instance.money.ToString();
         enemies_text.text = player.instance.enemies_defeated.ToString();
     }
     
-    //restart button function
-    public void next_run()
+    //overall reset function
+    //set player details to current max
+    //reset enemy pools
+    //this will be used for next run and return to title
+    //trigger reset for in game ui
+    public void full_reset()
     {
-        SceneManager.LoadScene(0);
-        player.instance.reset_pending = true;
-        in_game_ui.instance.GetComponent<Canvas>().enabled = true;
-        GetComponent<Canvas>().enabled = false;
-        Time.timeScale = 1;
-        camera.instance.GetComponentInChildren<weather_machine>().next_state();
+        //reset player - also resets in game ui
+        player.instance.reset();
+        
+        //reset spawner
+        spawner.instance.reset();
 
-        title_buttons.instance.ignore_reload = true;
+        //hide end of run ui
+        GetComponent<Canvas>().enabled = false;
+        
+        //next weather
+        camera.instance.GetComponentInChildren<weather_machine>().next_state();
+    }
+    
+    //restart button function
+    public void next_run(bool fullreset = false)
+    {
+        //reset the scene
+        //reset player
+        //reset in game ui
+        //hide self
+        //reset timescale
+        //next weather
+        
+        //ensure other screens do not show
+        
+        SceneManager.LoadScene(0);
+        
+        full_reset();
+
+        if (!fullreset)
+        {
+            Debug.Log("setting ignore reload");
+            Time.timeScale = 1;
+            title_buttons.instance.ignore_reload = true;
+        }
     }
     
     private bool buy_upgrade(int price)
     {
-        if (player.instance.get_money() >= price)
+        if (player.instance.money >= price)
         {
             player.instance.subtract_money(price);
-            money_text.text = player.instance.get_money().ToString();
+            money_text.text = player.instance.money.ToString();
             return true;
         }
         return false;

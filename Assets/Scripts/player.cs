@@ -23,9 +23,6 @@ public class player : MonoBehaviour
         }
         else Destroy(gameObject);
     }
-
-    private int seconds_since_start = 0;
-    private bool waiting_for_second = false;
     
     private float move_x;
     private float move_y;
@@ -44,14 +41,12 @@ public class player : MonoBehaviour
     public SpriteRenderer sprite;
     private ParticleSystem particles;
 
-    private int money = 0;
+    public int money = 0;
     public int max_potions = 1;
-    private int potions = 1;
+    public int potions = 1;
     [NonSerialized] public int enemies_defeated;
 
     [NonSerialized] public sword sword;
-
-    [NonSerialized] public bool reset_pending = false;
 
     public bool can_sprint = false;
     private float speed_mod = 1.0f;
@@ -78,50 +73,24 @@ public class player : MonoBehaviour
     public float ground_pound_radius = 2.0f;
 
     public UnityEvent shake_event;
-    
-    public int get_money() {return money;}
 
     public void subtract_money(int amount)
     {
         money -= amount;
         if (money < 0) money = 0;
     }
-
-    public String get_time_survived()
-    {
-        int minutes = seconds_since_start / 60;
-        int seconds = seconds_since_start - (minutes * 60);
-        String seconds_string = "";
-        if (seconds < 10) seconds_string += "0";
-        seconds_string += seconds.ToString();
-
-        return minutes.ToString() + ":" + seconds_string;
-    }
-
-    IEnumerator seconds_update()
-    {
-        waiting_for_second = true;
-        yield return new WaitForSeconds(1);
-        ++seconds_since_start;
-        //update text
-        in_game_ui.instance.timer_text.text = get_time_survived();
-        waiting_for_second = false;
-    }
     
-    void reset()
+    public void reset()
     {
         enemies_defeated = 0;
-        
         health = max_health;
-        in_game_ui.instance.health_text.text = "health: " + health;
-        in_game_ui.instance.money_text.text = "money: " + money;
         potions = max_potions;
-        in_game_ui.instance.potion_text.text = "potions: " + potions;
+        money = 0;
 
         dir = FacingDir.RIGHT;
         transform.position = start_pos;
-        seconds_since_start = 0;
-        seconds_update();
+        //update ui
+        in_game_ui.instance.reset();
     }
 
     void Start()
@@ -238,6 +207,7 @@ public class player : MonoBehaviour
                 particles.Stop();
             }
             
+            Debug.Log("reset y for player");
             rb.linearVelocityY = 0;
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;
@@ -249,13 +219,7 @@ public class player : MonoBehaviour
         {
             can_wall_jump = false;
         }
-        
-        if (reset_pending)
-        {
-            reset(); 
-            spawner.instance.reset();
-            reset_pending = false;
-        }
+
 
         if (is_dodging)
         {
@@ -280,8 +244,6 @@ public class player : MonoBehaviour
                 transform.position -= new Vector3(0.0f, ground_pound_speed * Time.deltaTime, 0.0f);
             }
         }
-
-        if (!waiting_for_second) StartCoroutine(seconds_update());
     }
 
     public int wall_jump_window = 0;
@@ -373,7 +335,6 @@ public class player : MonoBehaviour
         {
             health -= 1;
             
-
             if (health < 0) health = 0;
             else if (!feedback_running) StartCoroutine(damage_feedback());
             
