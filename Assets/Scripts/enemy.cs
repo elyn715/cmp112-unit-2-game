@@ -300,6 +300,7 @@ public class enemy : MonoBehaviour
             if (health <= 0)
             {
                 ++player.instance.enemies_defeated;
+                in_game_ui.instance.update_enemy_bar();
                 
                 //FIX THIS
                 if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
@@ -349,6 +350,7 @@ public class enemy : MonoBehaviour
             if (health <= 0)
             {
                 ++player.instance.enemies_defeated;
+                in_game_ui.instance.update_enemy_bar();
                 
                 //FIX THIS
                 if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
