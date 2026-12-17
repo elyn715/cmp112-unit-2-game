@@ -2473,6 +2473,11 @@ MonoBehaviour:
   stab_price: 1
   launch_price: 1
   teleport_price: 1
+--- !u!20 &549066287 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 510613434758837999, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
+  m_PrefabInstance: {fileID: 1804668450726561186}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &727250945 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6106130615803912658, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
@@ -4029,6 +4034,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 904949805963213582, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1086490082101990217, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4059,6 +4068,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1086490082101990217, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086490082101990217, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086490082101990217, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1086490082101990217, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_LocalScale.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1086490082101990217, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
@@ -4109,9 +4130,33 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2523326997675372083, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_Interactable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003642977218091536, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003642977218091536, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4228272372843267165, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 549066287}
+    - target: {fileID: 4228272372843267165, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8276886823457068222, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
       propertyPath: m_Name
       value: in_game_ui
+      objectReference: {fileID: 0}
+    - target: {fileID: 9042543742437544942, guid: 0e2b95dfc0ba6664cb197df0149ebcfe, type: 3}
+      propertyPath: health_bar
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

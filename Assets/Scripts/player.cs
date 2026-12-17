@@ -131,6 +131,7 @@ public class player : MonoBehaviour
             --potions;
             in_game_ui.instance.potion_text.text = "potions: " + potions;
             in_game_ui.instance.health_text.text = "health: " + health;
+            in_game_ui.instance.update_health_bar();
         }
     }
     
@@ -344,6 +345,7 @@ public class player : MonoBehaviour
             {
                 upgrades.instance.show_end_screen();
             }
+            else in_game_ui.instance.update_health_bar();
         }
     }
 
@@ -363,6 +365,7 @@ public class player : MonoBehaviour
             {
                 upgrades.instance.show_end_screen();
             }
+            else in_game_ui.instance.update_health_bar();
         }
     }
 }

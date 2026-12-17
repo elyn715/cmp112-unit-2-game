@@ -26,6 +26,8 @@ TagManager:
   - teleport
   - title
   - pause
+  - health_bar
+  - bar_front
   layers:
   - Default
   - TransparentFX
