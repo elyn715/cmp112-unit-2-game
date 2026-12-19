@@ -4,7 +4,7 @@ using UnityEngine;
 
 //this assumes that 50 health is added per upgrade, 1 attack and 1 potion
 
-struct PlayerSave
+[System.Serializable] struct PlayerSave
 {
     public int player_money;
     public int player_total_runs;
@@ -46,6 +46,24 @@ struct PlayerSave
         
         volume = 1.0f;
     }
+
+    public void reset_player()
+    {
+        player_money = 0;
+        player_total_runs = 0;
+        health_ups = 0;
+        attack_ups = 0;
+        potion_ups = 0;
+        sprint = false;
+        null_knockback = false;
+        ground_pound = false;
+        launch = false;
+        double_jump = false;
+        dodge = false;
+        sword_spin = false;
+        stab = false;
+        teleport = false;
+    }
 }
 
 public class save_data : MonoBehaviour
@@ -59,12 +77,12 @@ public class save_data : MonoBehaviour
             instance = this;
             DontDestroyOnLoad(gameObject);
             
-            load_data();
+            load_volume();
         }
         else Destroy(gameObject);
     }
 
-    private PlayerSave data = new PlayerSave();
+    [SerializeField] private PlayerSave data = new PlayerSave();
 
     public void save_volume()
     {
@@ -76,7 +94,7 @@ public class save_data : MonoBehaviour
 
     public float get_volume() {return data.volume;}
 
-    private void load_data()
+    public void load_player_data()
     {
         //set data and stuff
         //will be called once when the game starts
@@ -91,26 +109,19 @@ public class save_data : MonoBehaviour
         data.launch = Convert.ToBoolean(PlayerPrefs.GetInt("launch"));
         data.double_jump = Convert.ToBoolean(PlayerPrefs.GetInt("double_jump"));
         data.dodge = Convert.ToBoolean(PlayerPrefs.GetInt("dodge"));
+        data.sword_spin = Convert.ToBoolean(PlayerPrefs.GetInt("sword_spin"));
         data.stab = Convert.ToBoolean(PlayerPrefs.GetInt("stab"));
         data.teleport = Convert.ToBoolean(PlayerPrefs.GetInt("teleport"));
         data.volume = PlayerPrefs.GetFloat("volume");
         
         //set stuff
-        player.instance.money = data.player_money;
-        player.instance.deaths = data.player_total_runs;
-        player.instance.max_health +=  data.health_ups * 50;
-        player.instance.attack += data.attack_ups;
-        player.instance.max_potions += data.potion_ups;
-        player.instance.can_sprint = data.sprint;
-        player.instance.knockback_immune = data.null_knockback;
-        player.instance.can_ground_pound = data.ground_pound;
-        player.instance.sword.can_launch = data.launch;
-        player.instance.can_double_jump = data.double_jump;
-        player.instance.can_dodge = data.dodge;
-        player.instance.sword.can_stab = data.stab;
-        player.instance.sword.can_teleport = data.teleport;
+        sync_player();
+        
+        Debug.Log("data loaded.");
+    }
 
-        //set volume slider to new value
+    private void load_volume()
+    {
         camera.instance.GetComponent<AudioSource>().volume = data.volume;
     }
     
@@ -128,8 +139,9 @@ public class save_data : MonoBehaviour
         data.null_knockback = player.instance.knockback_immune;
         data.ground_pound = player.instance.can_ground_pound;
         data.launch = player.instance.sword.can_launch;
-        data.double_jump = player.instance.sword.can_sword_spin;
+        data.double_jump = player.instance.can_double_jump;
         data.dodge = player.instance.can_dodge;
+        data.sword_spin = player.instance.sword.can_sword_spin;
         data.stab = player.instance.sword.can_stab;
         data.teleport = player.instance.sword.can_teleport;
         
@@ -145,13 +157,49 @@ public class save_data : MonoBehaviour
         PlayerPrefs.SetInt("launch", Convert.ToInt16(data.launch));
         PlayerPrefs.SetInt("double_jump", Convert.ToInt16(data.double_jump));
         PlayerPrefs.SetInt("dodge", Convert.ToInt16(data.dodge));
+        PlayerPrefs.SetInt("sword_spin", Convert.ToInt16(data.sword_spin));
         PlayerPrefs.SetInt("stab", Convert.ToInt16(data.stab));
         PlayerPrefs.SetInt("teleport", Convert.ToInt16(data.teleport));
+        
+        Debug.Log("player data saved.");
     }
 
     public void reset_player_data()
     {
+        data.reset_player();
+        sync_player(true);
         PlayerPrefs.DeleteAll();
         PlayerPrefs.SetFloat("volume", data.volume);
+        Debug.Log("player data reset.");
+    }
+
+    private void sync_player(bool fullreset = false)
+    {
+        player.instance.money = data.player_money;
+        player.instance.deaths = data.player_total_runs;
+
+        if (fullreset)
+        {
+            player.instance.max_health = 50;
+            player.instance.attack = 1;
+            player.instance.max_potions = 1;
+        }
+        player.instance.max_health += data.health_ups * 50;
+        player.instance.attack += data.attack_ups;
+        player.instance.max_potions += data.potion_ups;
+        
+        player.instance.health = player.instance.max_health;
+        
+        player.instance.can_sprint = data.sprint;
+        player.instance.knockback_immune = data.null_knockback;
+        player.instance.can_ground_pound = data.ground_pound;
+        player.instance.sword.can_launch = data.launch;
+        player.instance.can_double_jump = data.double_jump;
+        player.instance.can_dodge = data.dodge;
+        player.instance.sword.can_sword_spin = data.sword_spin;
+        player.instance.sword.can_stab = data.stab;
+        player.instance.sword.can_teleport = data.teleport;
+        
+        in_game_ui.instance.reset();
     }
 }

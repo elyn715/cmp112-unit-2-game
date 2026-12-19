@@ -41,7 +41,7 @@ public class player : MonoBehaviour
     public SpriteRenderer sprite;
     private ParticleSystem particles;
 
-    [NonSerialized] public int deaths = 0;
+    public int deaths = 0;
 
     public int money = 0;
     public int max_potions = 1;
@@ -87,7 +87,6 @@ public class player : MonoBehaviour
         enemies_defeated = 0;
         health = max_health;
         potions = max_potions;
-        money = 0;
 
         dir = FacingDir.RIGHT;
         transform.position = start_pos;
@@ -101,11 +100,15 @@ public class player : MonoBehaviour
         sword = GetComponentInChildren<sword>();
         particles = GetComponent<ParticleSystem>();
         
+        save_data.instance.load_player_data();
+        
         start_pos = transform.position;
         
         in_game_ui.instance.health_text.text = "health: " + health;
         in_game_ui.instance.money_text.text = "money: " + money;
         in_game_ui.instance.potion_text.text = "potions: " + potions;
+
+        health = max_health;
     }
 
     void OnMove(InputValue value)
