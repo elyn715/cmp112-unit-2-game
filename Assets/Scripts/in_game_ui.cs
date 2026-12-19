@@ -135,14 +135,14 @@ public class in_game_ui : MonoBehaviour
     {
         float percentage = ((float)player.instance.health / player.instance.max_health) * 100.0f;
         health_bar_front.transform.localScale = new Vector2((percentage / 100.0f) * health_bar_max_width, health_bar_front.transform.localScale.y);
-        health_bar_front.transform.position = new Vector2(health_bar_initial_x - (100 - percentage), health_bar_front.transform.position.y);
+        health_bar_front.transform.position = new Vector2(health_bar_initial_x - (200 - percentage), health_bar_front.transform.position.y);
     }
 
     public void update_enemy_bar()
     {
         float percentage = ((float)player.instance.enemies_defeated / 10.0f) * 100.0f;
         enemy_bar_front.transform.localScale = new Vector2((percentage / 100.0f) * enemy_bar_max_width, enemy_bar_front.transform.localScale.y); 
-        enemy_bar_front.transform.position = new Vector2(enemy_bar_initial_x + (100 - percentage), enemy_bar_front.transform.position.y);
+        enemy_bar_front.transform.position = new Vector2(enemy_bar_initial_x + (200 - percentage), enemy_bar_front.transform.position.y);
     }
 
     IEnumerator show_saved_text()
