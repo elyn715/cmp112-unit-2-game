@@ -41,6 +41,8 @@ public class player : MonoBehaviour
     public SpriteRenderer sprite;
     private ParticleSystem particles;
 
+    [NonSerialized] public int deaths = 0;
+
     public int money = 0;
     public int max_potions = 1;
     public int potions = 1;
@@ -344,6 +346,7 @@ public class player : MonoBehaviour
             if (health <= 0)
             {
                 upgrades.instance.show_end_screen();
+                ++deaths;
             }
             else in_game_ui.instance.update_health_bar();
         }
@@ -364,6 +367,7 @@ public class player : MonoBehaviour
             if (health <= 0)
             {
                 upgrades.instance.show_end_screen();
+                ++deaths;
             }
             else in_game_ui.instance.update_health_bar();
         }

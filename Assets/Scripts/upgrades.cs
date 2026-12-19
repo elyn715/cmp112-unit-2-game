@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -44,17 +45,17 @@ public class upgrades : MonoBehaviour
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
     public int total_health_upgrades = 5;
-    private int health_upgrades_used = 0;
+    [NonSerialized] public int health_upgrades_used = 0;
     
     //attack up stuff - increases by 1 each time
     public int attack_up_price = 200;
     public int total_attack_upgrades = 5;
-    private int attack_upgrades_used = 0;
+    [NonSerialized] public int attack_upgrades_used = 0;
     
     //up to 3 potions - does not increase
     public int potion_up_price = 1000;
     public int total_potion_upgrades = 2;
-    private int potion_upgrades_used = 0;
+    [NonSerialized] public int potion_upgrades_used = 0;
     
     //1 time
     public int sprint_price = 500;

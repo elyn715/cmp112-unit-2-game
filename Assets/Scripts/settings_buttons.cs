@@ -17,6 +17,7 @@ public class settings_buttons : MonoBehaviour
         
         GetComponent<Canvas>().enabled = false;
         volume_slider = GetComponentInChildren<Slider>();
+        volume_slider.value = save_data.instance.get_volume();
     }
     
     //will return to the title in this state
