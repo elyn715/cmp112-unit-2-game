@@ -36,7 +36,8 @@ public class pause_buttons : MonoBehaviour
         
         //hide pause
         //title_buttons.instance.get_canvas("pause").enabled = false;
-        
+        GetComponent<Canvas>().enabled = false;
+
         //Time.timeScale = 0;
     }
     
