@@ -8,6 +8,9 @@ using UnityEngine;
 {
     public int player_money;
     public int player_total_runs;
+    public int player_total_time;
+
+    public int upgrades_bought;
     
     //get attack and health from upgrades
     //the number of health upgrades bought
@@ -32,6 +35,9 @@ using UnityEngine;
     {
         player_money = 0;
         player_total_runs = 0;
+        player_total_time = 0;
+
+        upgrades_bought = 0;
         
         health_ups = 0;
         attack_ups = 0;
@@ -55,6 +61,10 @@ using UnityEngine;
     {
         player_money = 0;
         player_total_runs = 0;
+        player_total_time = 0;
+
+        upgrades_bought = 0;
+        
         health_ups = 0;
         attack_ups = 0;
         potion_ups = 0;
@@ -100,6 +110,10 @@ public class save_data : MonoBehaviour
 
     public float get_volume() {return data.volume;}
     public bool get_data_saved_state() {return data.data_saved;}
+    public int get_deaths() {return data.player_total_runs;}
+    public int get_upgrades_bought() {return data.upgrades_bought;}
+
+    public int get_time() {return data.player_total_time;}
 
     public void load_player_data()
     {
@@ -107,6 +121,10 @@ public class save_data : MonoBehaviour
         //will be called once when the game starts
         data.player_money = PlayerPrefs.GetInt("player_money");
         data.player_total_runs = PlayerPrefs.GetInt("player_total_runs");
+        data.player_total_time = PlayerPrefs.GetInt("player_total_time");
+
+        data.upgrades_bought = PlayerPrefs.GetInt("upgrades_bought");
+        
         data.health_ups = PlayerPrefs.GetInt("health_ups");
         data.attack_ups = PlayerPrefs.GetInt("attack_ups");
         data.potion_ups = PlayerPrefs.GetInt("potion_ups");
@@ -125,17 +143,7 @@ public class save_data : MonoBehaviour
         //set stuff
         sync_player();
         
-        //update run end ui
-        upgrades.instance.update_multiple_upgrade_buttons(data.health_ups, data.attack_ups, data.potion_ups);
-        upgrades.instance.sprint_button.gameObject.SetActive(!data.sprint);
-        upgrades.instance.null_knockback_button.gameObject.SetActive(!data.null_knockback);
-        upgrades.instance.ground_pound_button.gameObject.SetActive(!data.ground_pound);
-        upgrades.instance.launch_button.gameObject.SetActive(!data.launch);
-        upgrades.instance.double_jump_button.gameObject.SetActive(!data.double_jump);
-        upgrades.instance.dodge_button.gameObject.SetActive(!data.dodge);
-        upgrades.instance.sword_spin_button.gameObject.SetActive(!data.sword_spin);
-        upgrades.instance.stab_button.gameObject.SetActive(!data.stab);
-        upgrades.instance.teleport_button.gameObject.SetActive(!data.teleport);
+        sync_ui();
         
         Debug.Log("data loaded.");
     }
@@ -151,7 +159,10 @@ public class save_data : MonoBehaviour
         //update stuff
         data.player_money = player.instance.money;
         data.player_total_runs = player.instance.deaths;
+        data.player_total_time += in_game_ui.instance.seconds_since_start;
 
+        data.upgrades_bought = upgrades.instance.upgrades_bought;
+        
         data.health_ups = upgrades.instance.health_upgrades_used;
         data.attack_ups = upgrades.instance.attack_upgrades_used;
         data.potion_ups = upgrades.instance.potion_upgrades_used;
@@ -169,6 +180,10 @@ public class save_data : MonoBehaviour
         //save stuff
         PlayerPrefs.SetInt("player_money", data.player_money);
         PlayerPrefs.SetInt("player_total_runs", data.player_total_runs);
+        PlayerPrefs.SetInt("player_total_time", data.player_total_time);
+        
+        PlayerPrefs.SetInt("upgrades_bought",  data.upgrades_bought);
+        
         PlayerPrefs.SetInt("health_ups", data.health_ups);
         PlayerPrefs.SetInt("attack_ups", data.attack_ups);
         PlayerPrefs.SetInt("potion_ups", data.potion_ups);
@@ -190,15 +205,32 @@ public class save_data : MonoBehaviour
     {
         data.reset_player();
         sync_player(true);
+        sync_ui();
         PlayerPrefs.DeleteAll();
         PlayerPrefs.SetFloat("volume", data.volume);
         Debug.Log("player data reset.");
+    }
+
+    private void sync_ui()
+    {
+        upgrades.instance.update_multiple_upgrade_buttons(data.health_ups, data.attack_ups, data.potion_ups);
+        upgrades.instance.sprint_button.gameObject.SetActive(!data.sprint);
+        upgrades.instance.null_knockback_button.gameObject.SetActive(!data.null_knockback);
+        upgrades.instance.ground_pound_button.gameObject.SetActive(!data.ground_pound);
+        upgrades.instance.launch_button.gameObject.SetActive(!data.launch);
+        upgrades.instance.double_jump_button.gameObject.SetActive(!data.double_jump);
+        upgrades.instance.dodge_button.gameObject.SetActive(!data.dodge);
+        upgrades.instance.sword_spin_button.gameObject.SetActive(!data.sword_spin);
+        upgrades.instance.stab_button.gameObject.SetActive(!data.stab);
+        upgrades.instance.teleport_button.gameObject.SetActive(!data.teleport);
     }
 
     private void sync_player(bool fullreset = false)
     {
         player.instance.money = data.player_money;
         player.instance.deaths = data.player_total_runs;
+        
+        upgrades.instance.upgrades_bought = data.upgrades_bought;
 
         if (fullreset)
         {
@@ -222,7 +254,5 @@ public class save_data : MonoBehaviour
         player.instance.sword.can_sword_spin = data.sword_spin;
         player.instance.sword.can_stab = data.stab;
         player.instance.sword.can_teleport = data.teleport;
-        
-        //in_game_ui.instance.reset();
     }
 }

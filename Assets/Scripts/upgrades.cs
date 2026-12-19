@@ -68,6 +68,7 @@ public class upgrades : MonoBehaviour
     public int launch_price = 1000;
     public int teleport_price = 4000;
 
+    [NonSerialized] public int upgrades_bought = 0;
     
     void Start()
     {
@@ -153,7 +154,7 @@ public class upgrades : MonoBehaviour
         in_game_ui.instance.GetComponent<Canvas>().enabled = false;
         GetComponent<Canvas>().enabled = true;
         
-        time_text.text = in_game_ui.instance.get_time_survived();
+        time_text.text = in_game_ui.instance.get_time_survived(in_game_ui.instance.seconds_since_start);
         money_text.text = player.instance.money.ToString();
         enemies_text.text = player.instance.enemies_defeated.ToString();
     }
@@ -211,6 +212,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.subtract_money(price);
             money_text.text = player.instance.money.ToString();
+            ++upgrades_bought;
             return true;
         }
         return false;

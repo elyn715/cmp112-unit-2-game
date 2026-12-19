@@ -299,7 +299,7 @@ public class enemy : MonoBehaviour
             health -= player.instance.attack;
             if (health <= 0)
             {
-                ++player.instance.enemies_defeated;
+                player.instance.defeat_enemy();
                 in_game_ui.instance.update_enemy_bar();
                 
                 //FIX THIS
@@ -349,7 +349,7 @@ public class enemy : MonoBehaviour
             health -= 1;
             if (health <= 0)
             {
-                ++player.instance.enemies_defeated;
+                player.instance.defeat_enemy();
                 in_game_ui.instance.update_enemy_bar();
                 
                 //FIX THIS

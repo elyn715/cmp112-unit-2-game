@@ -76,6 +76,29 @@ public class player : MonoBehaviour
 
     public UnityEvent shake_event;
 
+    public int enemy_target_count = 100;
+    
+    public void defeat_enemy()
+    {
+        ++enemies_defeated;
+        if (enemies_defeated >= enemy_target_count)
+        {
+            //end game
+            //lower time scale
+            //hide in game ui
+            //show win screen
+            //save game
+            Debug.Log("target met");
+            Time.timeScale = 0;
+            in_game_ui.instance.GetComponent<Canvas>().enabled = false;
+
+            ending_buttons.instance.update_details();
+            ending_buttons.instance.GetComponent<Canvas>().enabled = true;
+            
+            save_data.instance.save_player_data();
+        }
+    }
+    
     public void subtract_money(int amount)
     {
         money -= amount;
