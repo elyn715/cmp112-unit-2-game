@@ -71,6 +71,8 @@ public class title_buttons : MonoBehaviour
 
         //if no data has been saved, show the controls explanation screen
         Time.timeScale = 1;
+        
+        in_game_ui.instance.reset();
     }
 
     public void exit()

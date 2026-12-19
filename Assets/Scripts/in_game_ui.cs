@@ -106,15 +106,15 @@ public class in_game_ui : MonoBehaviour
     
     public void reset()
     {
-        health_text.text = "health: " + player.instance.health;
+        health_text.text = player.instance.health.ToString();
         health_bar_front.transform.localScale = new Vector2(health_bar_max_width, health_bar_front.transform.localScale.y);
         health_bar_front.transform.position = new Vector2(health_bar_initial_x, health_bar_front.transform.position.y);
 
         enemy_bar_front.transform.localScale = new Vector2(0, enemy_bar_front.transform.localScale.y);
         enemy_bar_front.transform.position = new Vector2(enemy_bar_initial_x, enemy_bar_front.transform.position.y);
         
-        money_text.text = "money: " + player.instance.money;
-        potion_text.text = "potions: " + player.instance.potions;
+        money_text.text = player.instance.money + " money";
+        potion_text.text = player.instance.potions + " potions";
         timer_text.text = "0:00";
         seconds_since_start = 0;
         
@@ -122,7 +122,6 @@ public class in_game_ui : MonoBehaviour
         StartCoroutine(seconds_update());
 
         GetComponent<Canvas>().enabled = true;
-        /////////////////////////////////GameObject.FindWithTag("tutorial").GetComponent<Canvas>().enabled = false;
     }
 
     void Update()

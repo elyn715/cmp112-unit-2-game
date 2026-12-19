@@ -107,9 +107,9 @@ public class player : MonoBehaviour
         health = max_health;
         potions = max_potions;
         
-        in_game_ui.instance.health_text.text = "health: " + health;
-        in_game_ui.instance.money_text.text = "money: " + money;
-        in_game_ui.instance.potion_text.text = "potions: " + potions;
+        in_game_ui.instance.health_text.text = health.ToString();
+        in_game_ui.instance.money_text.text = money + " money";
+        in_game_ui.instance.potion_text.text = potions + " potions";
     }
 
     void OnMove(InputValue value)
@@ -135,8 +135,8 @@ public class player : MonoBehaviour
             health += 50;
             if (health > max_health) health = max_health;
             --potions;
-            in_game_ui.instance.potion_text.text = "potions: " + potions;
-            in_game_ui.instance.health_text.text = "health: " + health;
+            in_game_ui.instance.potion_text.text = potions + " potions";
+            in_game_ui.instance.health_text.text = health.ToString();
             in_game_ui.instance.update_health_bar();
         }
     }
@@ -258,7 +258,7 @@ public class player : MonoBehaviour
     public void increase_money()
     {
         ++money;
-        in_game_ui.instance.money_text.text = "money: " + money;
+        in_game_ui.instance.money_text.text = money + " money";
     }
     
     void OnCollisionEnter2D(Collision2D collision)
@@ -345,7 +345,7 @@ public class player : MonoBehaviour
             if (health < 0) health = 0;
             else if (!feedback_running) StartCoroutine(damage_feedback());
             
-            in_game_ui.instance.health_text.text = "health: " + health;
+            in_game_ui.instance.health_text.text = health.ToString();
             
             if (health <= 0)
             {
@@ -366,7 +366,7 @@ public class player : MonoBehaviour
             if (health < 0) health = 0;
             else if (!feedback_running) StartCoroutine(damage_feedback());
             
-            in_game_ui.instance.health_text.text = "health: " + health;
+            in_game_ui.instance.health_text.text = health.ToString();
             
             if (health <= 0)
             {
