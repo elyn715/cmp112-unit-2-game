@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,17 +19,15 @@ public class settings_buttons : MonoBehaviour
         GetComponent<Canvas>().enabled = false;
         volume_slider = GetComponentInChildren<Slider>();
         volume_slider.value = save_data.instance.get_volume();
+
+        reset_prompt.SetActive(false);
     }
     
     //will return to the title in this state
     [NonSerialized] public bool was_opened_by_title = true;
     
     private Slider volume_slider;
-    
-    public void reset_data()
-    {
-        Debug.Log("reset data stuff");
-    }
+    public GameObject reset_prompt;
 
     public void return_button()
     {

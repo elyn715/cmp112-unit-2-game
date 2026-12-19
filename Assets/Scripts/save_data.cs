@@ -213,6 +213,6 @@ public class save_data : MonoBehaviour
         player.instance.sword.can_stab = data.stab;
         player.instance.sword.can_teleport = data.teleport;
         
-        in_game_ui.instance.reset();
+        //in_game_ui.instance.reset();
     }
 }
