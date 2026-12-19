@@ -117,6 +117,18 @@ public class save_data : MonoBehaviour
         //set stuff
         sync_player();
         
+        //update run end ui
+        upgrades.instance.update_multiple_upgrade_buttons(data.health_ups, data.attack_ups, data.potion_ups);
+        upgrades.instance.sprint_button.gameObject.SetActive(!data.sprint);
+        upgrades.instance.null_knockback_button.gameObject.SetActive(!data.null_knockback);
+        upgrades.instance.ground_pound_button.gameObject.SetActive(!data.ground_pound);
+        upgrades.instance.launch_button.gameObject.SetActive(!data.launch);
+        upgrades.instance.double_jump_button.gameObject.SetActive(!data.double_jump);
+        upgrades.instance.dodge_button.gameObject.SetActive(!data.dodge);
+        upgrades.instance.sword_spin_button.gameObject.SetActive(!data.sword_spin);
+        upgrades.instance.stab_button.gameObject.SetActive(!data.stab);
+        upgrades.instance.teleport_button.gameObject.SetActive(!data.teleport);
+        
         Debug.Log("data loaded.");
     }
 

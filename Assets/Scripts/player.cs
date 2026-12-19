@@ -104,11 +104,12 @@ public class player : MonoBehaviour
         
         start_pos = transform.position;
         
+        health = max_health;
+        potions = max_potions;
+        
         in_game_ui.instance.health_text.text = "health: " + health;
         in_game_ui.instance.money_text.text = "money: " + money;
         in_game_ui.instance.potion_text.text = "potions: " + potions;
-
-        health = max_health;
     }
 
     void OnMove(InputValue value)

@@ -22,25 +22,25 @@ public class upgrades : MonoBehaviour
     private TMP_Text money_text;
     private TMP_Text enemies_text;
 
-    private Button health_button;
-    private Button attack_button;
+    [NonSerialized] public Button health_button;
+    [NonSerialized] public Button attack_button;
     //hold control to sprint
-    private Button sprint_button;
-    private Button null_knockback_button;
-    private Button double_jump_button;
-    private Button more_potions_button;
+    [NonSerialized] public Button sprint_button;
+    [NonSerialized] public Button null_knockback_button;
+    [NonSerialized] public Button double_jump_button;
+    [NonSerialized] public Button more_potions_button;
     //press c to dodge
-    private Button dodge_button;
+    [NonSerialized] public Button dodge_button;
     //hold down attack for x seconds then release
-    private Button sword_spin_button;
+    [NonSerialized] public Button sword_spin_button;
     //press down in midair
-    private Button ground_pound_button;
+    [NonSerialized] public Button ground_pound_button;
     //press z while a directional button is pressed
-    private Button stab_button;
+    [NonSerialized] public Button stab_button;
     //press z while up is held
-    private Button launch_button;
+    [NonSerialized] public Button launch_button;
     //hold v then select a direction
-    private Button teleport_button;
+    [NonSerialized] public Button teleport_button;
     
     //health up stuff - increases by 50 each time
     public int health_up_price = 100;
@@ -351,5 +351,42 @@ public class upgrades : MonoBehaviour
             player.instance.sword.can_teleport = true;
             teleport_button.gameObject.SetActive(false);
         }
+    }
+
+    public void update_multiple_upgrade_buttons(int health, int attack, int potion)
+    {
+        //health
+        health_upgrades_used = health;
+        if (health_upgrades_used >= total_health_upgrades) health_button.gameObject.SetActive(false);
+        else
+        {
+            //calculate what the current price should be
+            for (int i = 0; i < health_upgrades_used; ++i)
+            {
+                health_up_price *= 2;
+            }
+            Debug.Log("updated health cost was " + health_up_price);
+            
+            //update text
+            health_button.GetComponentInChildren<TMP_Text>().text = health_up_price.ToString() + " money";
+        }
+        
+        //attack
+        attack_upgrades_used = attack;
+        if (attack_upgrades_used >= total_attack_upgrades) attack_button.gameObject.SetActive(false);
+        else
+        {
+            for (int i = 0; i < attack_upgrades_used; ++i)
+            {
+                attack_up_price *= 2;
+            }
+            Debug.Log("updated attack price was " + attack_up_price);
+            
+            attack_button.GetComponentInChildren<TMP_Text>().text = attack_up_price.ToString() + " money";
+        }
+        
+        //potions
+        potion_upgrades_used = potion;
+        if(potion_upgrades_used >= total_potion_upgrades) more_potions_button.gameObject.SetActive(false);
     }
 }
