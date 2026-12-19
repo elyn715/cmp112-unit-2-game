@@ -201,6 +201,7 @@ public class save_data : MonoBehaviour
         player.instance.max_potions += data.potion_ups;
         
         player.instance.health = player.instance.max_health;
+        player.instance.potions = player.instance.max_potions;
         
         player.instance.can_sprint = data.sprint;
         player.instance.knockback_immune = data.null_knockback;

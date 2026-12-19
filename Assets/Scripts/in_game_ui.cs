@@ -21,10 +21,13 @@ public class in_game_ui : MonoBehaviour
         foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>())
         {
             if(text.name == "health_text") health_text = text;
-            if (text.name == "money_text") money_text = text;
+            else if (text.name == "money_text") money_text = text;
             else if (text.name == "potion_text") potion_text = text;
             else if (text.name == "timer_text") timer_text = text;
+            else if (text.name == "saved_text") saved_text = text;
         }
+
+        saved_text.enabled = false;
 
         foreach (GameObject bar in FindObjectsByType<GameObject>())
         {
@@ -76,6 +79,9 @@ public class in_game_ui : MonoBehaviour
 
     private bool waiting_for_second = false;
     private int seconds_since_start = 0;
+
+    private TMP_Text saved_text;
+    [NonSerialized] public bool saved_text_pending = false;
     
     IEnumerator seconds_update()
     {
@@ -121,6 +127,7 @@ public class in_game_ui : MonoBehaviour
     void Update()
     {
         if (!waiting_for_second) StartCoroutine(seconds_update());
+        if(saved_text_pending) StartCoroutine(show_saved_text());
     }
 
     //only works if width is 100
@@ -136,5 +143,13 @@ public class in_game_ui : MonoBehaviour
         float percentage = ((float)player.instance.enemies_defeated / 1000.0f) * 100.0f;
         enemy_bar_front.transform.localScale = new Vector2((percentage / 100.0f) * enemy_bar_max_width, enemy_bar_front.transform.localScale.y);
         enemy_bar_front.transform.position = new Vector2(enemy_bar_initial_x - (100 - percentage), enemy_bar_front.transform.position.y);
+    }
+
+    IEnumerator show_saved_text()
+    {
+        saved_text.enabled = true;
+        yield return new WaitForSeconds(1);
+        saved_text.enabled = false;
+        saved_text_pending = false;
     }
 }

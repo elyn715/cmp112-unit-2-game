@@ -199,6 +199,9 @@ public class upgrades : MonoBehaviour
             Debug.Log("setting ignore reload");
             Time.timeScale = 1;
             title_buttons.instance.ignore_reload = true;
+            
+            //assuming data saved here
+            in_game_ui.instance.saved_text_pending = true;
         }
     }
     
