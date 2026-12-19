@@ -30,6 +30,7 @@ TagManager:
   - bar_front
   - enemy_bar
   - settings
+  - tutorial
   layers:
   - Default
   - TransparentFX

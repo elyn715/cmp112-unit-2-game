@@ -122,6 +122,7 @@ public class in_game_ui : MonoBehaviour
         StartCoroutine(seconds_update());
 
         GetComponent<Canvas>().enabled = true;
+        /////////////////////////////////GameObject.FindWithTag("tutorial").GetComponent<Canvas>().enabled = false;
     }
 
     void Update()

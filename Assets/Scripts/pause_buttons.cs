@@ -32,10 +32,9 @@ public class pause_buttons : MonoBehaviour
         //reset and hide stuff
         upgrades.instance.next_run(true);
         player.instance.gameObject.SetActive(false);
-        in_game_ui.instance.gameObject.SetActive(false);
+        in_game_ui.instance.GetComponent<Canvas>().enabled = false;
         
         //hide pause
-        //title_buttons.instance.get_canvas("pause").enabled = false;
         GetComponent<Canvas>().enabled = false;
 
         //Time.timeScale = 0;

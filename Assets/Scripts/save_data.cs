@@ -26,6 +26,8 @@ using UnityEngine;
 
     public float volume;
 
+    public bool data_saved;
+
     PlayerSave(int ignore = 0)
     {
         player_money = 0;
@@ -45,6 +47,8 @@ using UnityEngine;
         teleport = false;
         
         volume = 1.0f;
+
+        data_saved = false;
     }
 
     public void reset_player()
@@ -63,6 +67,8 @@ using UnityEngine;
         sword_spin = false;
         stab = false;
         teleport = false;
+
+        data_saved = false;
     }
 }
 
@@ -93,6 +99,7 @@ public class save_data : MonoBehaviour
     }
 
     public float get_volume() {return data.volume;}
+    public bool get_data_saved_state() {return data.data_saved;}
 
     public void load_player_data()
     {
@@ -113,6 +120,7 @@ public class save_data : MonoBehaviour
         data.stab = Convert.ToBoolean(PlayerPrefs.GetInt("stab"));
         data.teleport = Convert.ToBoolean(PlayerPrefs.GetInt("teleport"));
         data.volume = PlayerPrefs.GetFloat("volume");
+        data.data_saved = Convert.ToBoolean(PlayerPrefs.GetInt("data_saved"));
         
         //set stuff
         sync_player();
@@ -156,6 +164,7 @@ public class save_data : MonoBehaviour
         data.sword_spin = player.instance.sword.can_sword_spin;
         data.stab = player.instance.sword.can_stab;
         data.teleport = player.instance.sword.can_teleport;
+        data.data_saved = true;
         
         //save stuff
         PlayerPrefs.SetInt("player_money", data.player_money);
@@ -172,6 +181,7 @@ public class save_data : MonoBehaviour
         PlayerPrefs.SetInt("sword_spin", Convert.ToInt16(data.sword_spin));
         PlayerPrefs.SetInt("stab", Convert.ToInt16(data.stab));
         PlayerPrefs.SetInt("teleport", Convert.ToInt16(data.teleport));
+        PlayerPrefs.SetInt("data_saved", Convert.ToInt16(data.data_saved));
         
         Debug.Log("player data saved.");
     }

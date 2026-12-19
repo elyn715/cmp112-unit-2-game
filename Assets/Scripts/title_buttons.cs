@@ -22,7 +22,7 @@ public class title_buttons : MonoBehaviour
                 Time.timeScale = 0;
                 
                 player.instance.gameObject.SetActive(false);
-                in_game_ui.instance.gameObject.SetActive(false);
+                in_game_ui.instance.GetComponent<Canvas>().enabled = false;
 
                 instance.enable_pending = true;
             }
@@ -44,16 +44,32 @@ public class title_buttons : MonoBehaviour
         //hide player, in game ui, pause screen
         Time.timeScale = 0;
         player.instance.gameObject.SetActive(false);
-        in_game_ui.instance.gameObject.SetActive(false);
+        in_game_ui.instance.GetComponent<Canvas>().enabled = false;
+    }
+
+    public void start_button()
+    {
+        if (!save_data.instance.get_data_saved_state())
+        {
+            tutorial_buttons.instance.GetComponent<Canvas>().enabled = true;
+        }
+        else
+        {
+            //start game
+            start_game();
+        }
+        
+        GetComponent<Canvas>().enabled = false;
     }
     
     public void start_game()
     {
         //pass control to player, hide self
         player.instance.gameObject.SetActive(true);
-        in_game_ui.instance.gameObject.SetActive(true);
+        in_game_ui.instance.GetComponent<Canvas>().enabled = true;
         GetComponent<Canvas>().enabled = false;
 
+        //if no data has been saved, show the controls explanation screen
         Time.timeScale = 1;
     }
 

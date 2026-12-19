@@ -48,4 +48,17 @@ public class settings_buttons : MonoBehaviour
         camera.instance.GetComponent<AudioSource>().volume = volume_slider.value;
         Debug.Log("volume is now " + volume_slider.value);
     }
+
+    public void reset_player_data()
+    {
+        //call reset function
+        //if on settings, return to title
+        save_data.instance.reset_player_data();
+        if (!was_opened_by_title)
+        {
+            Debug.Log("returning to title");
+            GetComponent<Canvas>().enabled = false;
+            pause_buttons.instance.exit_to_title();
+        }
+    }
 }
