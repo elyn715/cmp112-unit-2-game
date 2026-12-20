@@ -319,9 +319,13 @@ public class enemy : MonoBehaviour
                     new_money.GetComponent<Rigidbody2D>().AddForce(new Vector2(Random.Range(-1000.0f, 1000.0f), Random.Range(0.0f, 500.0f)));
                     new_money.start_delay();
                 }
+                
+                camera.instance.play_enemy_die();
             }
             else
             {
+                camera.instance.play_enemy_damage();
+                
                 //emit particles
                 particles.Play();
                 StartCoroutine(damage_feedback());
@@ -369,9 +373,13 @@ public class enemy : MonoBehaviour
                     new_money.GetComponent<Rigidbody2D>().AddForce(new Vector2(Random.Range(-1000.0f, 1000.0f), Random.Range(0.0f, 500.0f)));
                     new_money.start_delay();
                 }
+                
+                camera.instance.play_enemy_die();
             }
             else
             {
+                camera.instance.play_enemy_damage();
+                
                 particles.Play();
                 StartCoroutine(damage_feedback());
                 

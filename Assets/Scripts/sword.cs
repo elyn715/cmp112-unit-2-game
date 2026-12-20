@@ -126,6 +126,8 @@ public class sword : MonoBehaviour
                     spin_waiting = true;
                 }
             }
+            
+            camera.instance.play_sword();
         }
     }
 

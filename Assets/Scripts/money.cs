@@ -36,6 +36,8 @@ public class money : MonoBehaviour
         {
             player.instance.increase_money();
             spawner.instance.money_pool.Release(this);
+            
+            camera.instance.play_money();
         }
     }
 }

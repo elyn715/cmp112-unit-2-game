@@ -241,7 +241,12 @@ public class player : MonoBehaviour
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;
         }
-        if(!is_dodging && !is_ground_pounding && !sword.teleport_started && !camera.instance.is_shaking) transform.position += move;
+        if(!is_dodging && !is_ground_pounding && !sword.teleport_started && !camera.instance.is_shaking)
+        {
+            transform.position += move;
+            
+            if(move.x != 0) camera.instance.play_footstep();
+        }
 
         if (wall_jump_window > 0) --wall_jump_window;
         if (wall_jump_window == 0)
@@ -373,8 +378,14 @@ public class player : MonoBehaviour
             {
                 upgrades.instance.show_end_screen();
                 ++deaths;
+                
+                camera.instance.play_player_die();
             }
-            else in_game_ui.instance.update_health_bar();
+            else
+            {
+                camera.instance.play_player_damage();
+                in_game_ui.instance.update_health_bar();
+            }
         }
         //else if (collision.gameObject.CompareTag("floor")) airbourne = false;
     }
@@ -398,10 +409,16 @@ public class player : MonoBehaviour
             
             if (health <= 0)
             {
+                camera.instance.play_player_die();
+                
                 upgrades.instance.show_end_screen();
                 ++deaths;
             }
-            else in_game_ui.instance.update_health_bar();
+            else
+            {
+                camera.instance.play_player_damage();
+                in_game_ui.instance.update_health_bar();
+            }
         }
     }
 }

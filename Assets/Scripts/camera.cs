@@ -27,10 +27,21 @@ public class camera : MonoBehaviour
     
     [NonSerialized] public float world_width;
 
+    //-----------------------------------------------audio stuff
+    private AudioSource audio;
+    public AudioClip footstep;
+    public AudioClip sword;
+    public AudioClip money;
+    public AudioClip player_damage;
+    public AudioClip player_die;
+    public AudioClip enemy_damage;
+    public AudioClip enemy_die;
+
     void Start()
     {
         world_width = GetComponent<Camera>().orthographicSize * GetComponent<Camera>().aspect;
         CAMERA_Z = transform.position.z;
+        audio = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -106,4 +117,47 @@ public class camera : MonoBehaviour
     private bool moving_left = true;
     private bool moving_right = false;
     public float shake_speed = 5.0f;
+    
+    //audio stuff
+    public void play_footstep()
+    {
+        audio.clip = footstep;
+        audio.Play();
+    }
+
+    public void play_sword()
+    {
+        audio.clip = sword;
+        audio.Play();
+    }
+
+    public void play_money()
+    {
+        audio.clip = money;
+        audio.Play();
+    }
+
+    public void play_player_damage()
+    {
+        audio.clip = player_damage;
+        audio.Play();
+    }
+
+    public void play_player_die()
+    {
+        audio.clip = player_die;
+        audio.Play();
+    }
+
+    public void play_enemy_damage()
+    {
+        audio.clip = enemy_damage;
+        audio.Play();
+    }
+
+    public void play_enemy_die()
+    {
+        audio.clip = enemy_die;
+        audio.Play();
+    }
 }
