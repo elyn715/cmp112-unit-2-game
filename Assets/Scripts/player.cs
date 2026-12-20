@@ -376,7 +376,12 @@ public class player : MonoBehaviour
             }
             else in_game_ui.instance.update_health_bar();
         }
-        else if (collision.gameObject.CompareTag("floor")) airbourne = false;
+        //else if (collision.gameObject.CompareTag("floor")) airbourne = false;
+    }
+
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("floor")) airbourne = true;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

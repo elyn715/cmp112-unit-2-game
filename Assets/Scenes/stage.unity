@@ -4504,7 +4504,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
       propertyPath: interval_increase_rate
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
       propertyPath: spawn_points.Array.size
