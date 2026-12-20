@@ -113,7 +113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 200
-  health: 200
+  health: 2
   max_scale: 2
   min_scale: 0.5
   randomise_scale: 1

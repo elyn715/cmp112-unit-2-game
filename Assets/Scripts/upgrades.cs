@@ -365,6 +365,7 @@ public class upgrades : MonoBehaviour
         if (health_upgrades_used >= total_health_upgrades) health_button.gameObject.SetActive(false);
         else
         {
+            health_button.gameObject.SetActive(true);
             //calculate what the current price should be
             for (int i = 0; i < health_upgrades_used; ++i)
             {
@@ -381,6 +382,7 @@ public class upgrades : MonoBehaviour
         if (attack_upgrades_used >= total_attack_upgrades) attack_button.gameObject.SetActive(false);
         else
         {
+            attack_button.gameObject.SetActive(true);
             for (int i = 0; i < attack_upgrades_used; ++i)
             {
                 attack_up_price *= 2;
@@ -393,5 +395,6 @@ public class upgrades : MonoBehaviour
         //potions
         potion_upgrades_used = potion;
         if(potion_upgrades_used >= total_potion_upgrades) more_potions_button.gameObject.SetActive(false);
+        else more_potions_button.gameObject.SetActive(true);
     }
 }

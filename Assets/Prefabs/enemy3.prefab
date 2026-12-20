@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemy
   speed: 0
-  health: 10
+  health: 12
   max_scale: 2
   min_scale: 0.5
   randomise_scale: 0
@@ -138,7 +138,7 @@ MonoBehaviour:
   shot_rate: 2
   initial_ascent_speed: 5
   bullet: {fileID: 4285862913553482175, guid: 02190c61558581e4682d46a81da45476, type: 3}
-  push_back_force: 100
+  push_back_force: 400
   jump_force: 200
   jump_cooldown: 1
   max_x_vel: 5

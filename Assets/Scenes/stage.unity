@@ -2174,21 +2174,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df5b9d949db7bd44b6f2290a4dc3330, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  health_up_price: 1
+  health_up_price: 5
   total_health_upgrades: 5
-  attack_up_price: 1
+  attack_up_price: 10
   total_attack_upgrades: 5
-  potion_up_price: 1
+  potion_up_price: 50
   total_potion_upgrades: 2
-  sprint_price: 1
-  null_knockback_price: 1
-  double_jump_price: 1
-  dodge_price: 1
-  sword_spin_price: 1
-  ground_pound_price: 1
-  stab_price: 1
-  launch_price: 1
-  teleport_price: 1
+  sprint_price: 50
+  null_knockback_price: 50
+  double_jump_price: 50
+  dodge_price: 50
+  sword_spin_price: 50
+  ground_pound_price: 50
+  stab_price: 50
+  launch_price: 50
+  teleport_price: 50
 --- !u!20 &549066287 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 510613434758837999, guid: 25df46fdbf0317547adaa7197105ea2d, type: 3}
@@ -3150,6 +3150,7 @@ GameObject:
   - component: {fileID: 2011095469}
   - component: {fileID: 2011095473}
   - component: {fileID: 2011095472}
+  - component: {fileID: 2011095474}
   m_Layer: 0
   m_Name: walls
   m_TagString: wall
@@ -4049,12 +4050,155 @@ TilemapCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_CompositeOperation: 0
+  m_CompositeOperation: 1
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!66 &2011095474
+CompositeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011095467}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_GeometryType: 0
+  m_GenerationType: 0
+  m_EdgeRadius: 0
+  m_ColliderPaths:
+  - m_Collider: {fileID: 2011095473}
+    m_ColliderPaths:
+    - - X: 560000000
+        Y: 140000000
+      - X: 550000000
+        Y: 140000000
+      - X: 550000000
+        Y: 0
+      - X: 560000000
+        Y: 0
+    - - X: 520000000
+        Y: 130000000
+      - X: 510000000
+        Y: 130000000
+      - X: 510000000
+        Y: -20000000
+      - X: 520000000
+        Y: -20000000
+    - - X: 100000000
+        Y: 100000000
+      - X: 90000000
+        Y: 100000000
+      - X: 90000000
+        Y: 20000000
+      - X: 100000000
+        Y: 20000000
+    - - X: -80000000
+        Y: 70000000
+      - X: -90000000
+        Y: 70000000
+      - X: -90000000
+        Y: 0
+      - X: -80000000
+        Y: 0
+    - - X: 870000000
+        Y: 60000000
+      - X: 860000000
+        Y: 60000000
+      - X: 860000000
+        Y: -40000000
+      - X: 870000000
+        Y: -40000000
+    - - X: 480000000
+        Y: 20000000
+      - X: 470000000
+        Y: 20000000
+      - X: 470000000
+        Y: -30000000
+      - X: 480000000
+        Y: -30000000
+    - - X: 290000000
+        Y: 10000000
+      - X: 280000000
+        Y: 10000000
+      - X: 280000000
+        Y: -40000000
+      - X: 290000000
+        Y: -40000000
+    - - X: 440000000
+        Y: -30000000
+      - X: 430000000
+        Y: -30000000
+      - X: 430000000
+        Y: -80000000
+      - X: 440000000
+        Y: -80000000
+  m_CompositePaths:
+    m_Paths:
+    - - {x: 55.99997, y: 0}
+      - {x: 55.99997, y: 14}
+      - {x: 55, y: 13.999971}
+      - {x: 55.000034, y: 0}
+    - - {x: 51.999973, y: -2}
+      - {x: 51.999973, y: 13}
+      - {x: 51, y: 12.99997}
+      - {x: 51.00003, y: -2}
+    - - {x: 9.99997, y: 2}
+      - {x: 9.99997, y: 10}
+      - {x: 9, y: 9.99997}
+      - {x: 9.00003, y: 2}
+    - - {x: -8.00003, y: 0}
+      - {x: -8.00003, y: 7}
+      - {x: -9, y: 6.9999704}
+      - {x: -8.99997, y: 0}
+    - - {x: 86.99997, y: -4}
+      - {x: 86.99997, y: 6}
+      - {x: 86, y: 5.999971}
+      - {x: 86.00003, y: -4}
+    - - {x: 47.999973, y: -3}
+      - {x: 47.999973, y: 2}
+      - {x: 47, y: 1.9999708}
+      - {x: 47.00003, y: -3}
+    - - {x: 28.999971, y: -4}
+      - {x: 28.999971, y: 1}
+      - {x: 28, y: 0.99997073}
+      - {x: 28.000029, y: -4}
+    - - {x: 43.999973, y: -8}
+      - {x: 43.999973, y: -3}
+      - {x: 43, y: -3.0000293}
+      - {x: 43.00003, y: -8}
+  m_VertexDistance: 0.0005
+  m_OffsetDistance: 0.00005
+  m_UseDelaunayMesh: 0
+  m_CompositeGameObject: {fileID: 2011095467}
 --- !u!223 &2137898736 stripped
 Canvas:
   m_CorrespondingSourceObject: {fileID: 1057807470894550076, guid: 45ec94e3cd6dd994c9e49f640a79b7c1, type: 3}
@@ -4353,6 +4497,14 @@ PrefabInstance:
     - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
       propertyPath: stage_right_x_limit
       value: 85
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
+      propertyPath: enemy3_spawn_interval
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
+      propertyPath: interval_increase_rate
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6734050823265771288, guid: 09da9f770b5341d4dbfde9d80093afd1, type: 3}
       propertyPath: spawn_points.Array.size

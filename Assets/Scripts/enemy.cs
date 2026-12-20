@@ -145,7 +145,6 @@ public class enemy : MonoBehaviour
             case EnemyType.SPIDER:
                 //if on string, calculate the new y based on time and x
                 //if x > t, off string
-                Debug.Log("SPIDER UPDATE, POS IS " + transform.position);
                 float time_passed = Time.time - start_time;
                 
                 if (on_string)
@@ -158,6 +157,7 @@ public class enemy : MonoBehaviour
                         on_string = false;
                         rb.bodyType = RigidbodyType2D.Dynamic;
                         rb.AddForce(new Vector2(0, upwards_force));
+                        string_sprite.enabled = false;
                     }
                 }
                 else
@@ -174,7 +174,7 @@ public class enemy : MonoBehaviour
                 if (is_ascending)
                 {
                     transform.position += new Vector3(0, initial_ascent_speed * Time.deltaTime, 0);
-                    if (transform.position.y >= player.instance.transform.position.y + 1)
+                    if (transform.position.y >= player.instance.transform.position.y + 3)
                     {
                         is_ascending = false;
                         rb.bodyType = RigidbodyType2D.Dynamic;
