@@ -245,11 +245,11 @@ public class player : MonoBehaviour
         {
             if (speed_mod != 1)
             {
-                Debug.Log("stopped in update");
+                //Debug.Log("stopped in update");
                 particles.Stop();
             }
             
-            Debug.Log("reset y for player");
+            //Debug.Log("reset y for player");
             rb.linearVelocityY = 0;
             rb.AddForce(new Vector2(0.0f, jump), ForceMode2D.Impulse);
             jump_started = false;

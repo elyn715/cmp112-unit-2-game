@@ -17,7 +17,7 @@ public class title_buttons : MonoBehaviour
             //already exists, copy values over
             if (!instance.ignore_reload)
             {
-                Debug.Log("resetting title");
+                //Debug.Log("resetting title");
                 //hide player, in game ui, pause screen
                 Time.timeScale = 0;
                 
@@ -29,7 +29,7 @@ public class title_buttons : MonoBehaviour
             else
             {
                 instance.ignore_reload = false;
-                Debug.Log("ignoring reload");
+                //Debug.Log("ignoring reload");
             }
             
             Destroy(gameObject);

@@ -28,8 +28,8 @@ public class spawner : MonoBehaviour
 
     public float enemy2_spawn_interval = 4.0f;
     public float enemy3_spawn_interval = 9.0f;
-    private bool enemy2_waiting = false;
-    private bool enemy3_waiting = false;
+    [SerializeField] private bool enemy2_waiting = false;
+    [SerializeField] private bool enemy3_waiting = false;
 
     public float stage_left_x_limit = 0.0f;
     public float stage_right_x_limit = 0.0f;
@@ -77,6 +77,8 @@ public class spawner : MonoBehaviour
     {
         spawn_interval = starting_spawn_interval;
         waiting = false;
+        enemy2_waiting = false;
+        enemy3_waiting = false;
         last_used_right = false;
         interval_increase_waiting = true;
         
@@ -166,9 +168,17 @@ public class spawner : MonoBehaviour
         //spawn enemy every interval
         if (!waiting) StartCoroutine(spawn_enemy());
 
-        if (!enemy2_waiting) StartCoroutine(spawn_enemy2());
+        if (!enemy2_waiting)
+        {
+            Debug.Log("starting enemy2 coroutine");
+            StartCoroutine(spawn_enemy2());
+        }
 
-        if (!enemy3_waiting) StartCoroutine(spawn_enemy3());
+        if (!enemy3_waiting)
+        {
+            Debug.Log("starting enemy3 coroutine");
+            StartCoroutine(spawn_enemy3());
+        }
         
         //every 2 seconds, the spawn interval decreases by 20%
         if (!interval_increase_waiting) StartCoroutine(decrease_interval());

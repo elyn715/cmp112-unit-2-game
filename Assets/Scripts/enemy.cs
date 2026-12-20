@@ -83,7 +83,7 @@ public class enemy : MonoBehaviour
             {
                 if (sprite.gameObject.CompareTag("enemy2_string")) string_sprite = sprite;
             }
-            Debug.Log("SPIDER SPAWN POS IS " + transform.position);
+            //Debug.Log("SPIDER SPAWN POS IS " + transform.position);
         }
 
         rb = GetComponent<Rigidbody2D>();
@@ -95,7 +95,7 @@ public class enemy : MonoBehaviour
 
         spawn_timestamp = Time.time;
         
-        Debug.Log("enemy created with health " + health + " and type " + type);
+        //Debug.Log("enemy created with health " + health + " and type " + type);
     }
 
     IEnumerator shoot_player()
@@ -299,7 +299,7 @@ public class enemy : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("sword"))
         {
-            Debug.Log("hit, taken " + player.instance.attack + " damage, type was " + type);
+            //Debug.Log("hit, taken " + player.instance.attack + " damage, type was " + type);
             health -= player.instance.attack;
             if (health <= 0)
             {

@@ -199,7 +199,7 @@ public class upgrades : MonoBehaviour
 
         if (!fullreset)
         {
-            Debug.Log("setting ignore reload");
+            //Debug.Log("setting ignore reload");
             Time.timeScale = 1;
             title_buttons.instance.ignore_reload = true;
             
@@ -375,7 +375,7 @@ public class upgrades : MonoBehaviour
             {
                 health_up_price *= 2;
             }
-            Debug.Log("updated health cost was " + health_up_price);
+            //Debug.Log("updated health cost was " + health_up_price);
             
             //update text
             health_button.GetComponentInChildren<TMP_Text>().text = health_up_price.ToString() + " money";
@@ -391,7 +391,7 @@ public class upgrades : MonoBehaviour
             {
                 attack_up_price *= 2;
             }
-            Debug.Log("updated attack price was " + attack_up_price);
+            //Debug.Log("updated attack price was " + attack_up_price);
             
             attack_button.GetComponentInChildren<TMP_Text>().text = attack_up_price.ToString() + " money";
         }
