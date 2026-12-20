@@ -192,4 +192,14 @@ public class camera : MonoBehaviour
     {
         music.Stop();
     }
+
+    public void pause_music()
+    {
+        music.Pause();
+    }
+
+    public void unpause_music()
+    {
+        music.UnPause();
+    }
 }

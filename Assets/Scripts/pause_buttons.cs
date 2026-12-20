@@ -44,6 +44,8 @@ public class pause_buttons : MonoBehaviour
     {
         Time.timeScale = 1;
         GetComponent<Canvas>().enabled = false;
+
+        camera.instance.unpause_music();
     }
     
     //use the title screen version
@@ -57,6 +59,8 @@ public class pause_buttons : MonoBehaviour
     
     void OnPause(InputValue value)
     {
+        camera.instance.pause_music();
+        
         if (!upgrades.instance.GetComponent<Canvas>().enabled && !title_buttons.instance.GetComponent<Canvas>().enabled)
         {
             Time.timeScale = 0;
