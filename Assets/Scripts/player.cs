@@ -220,6 +220,16 @@ public class player : MonoBehaviour
         }
     }
 
+    public float footstep_interval = 0.2f;
+    private bool footstep_wait = false;
+    IEnumerator play_footstep()
+    {
+        footstep_wait = true;
+        yield return new WaitForSeconds(footstep_interval / speed_mod);
+        camera.instance.play_footstep();
+        footstep_wait = false;
+    }
+
     void FixedUpdate()
     {
         if (knockback_immune)
@@ -244,8 +254,11 @@ public class player : MonoBehaviour
         if(!is_dodging && !is_ground_pounding && !sword.teleport_started && !camera.instance.is_shaking)
         {
             transform.position += move;
-            
-            if(move.x != 0) camera.instance.play_footstep();
+
+            if (move.x != 0 && !airbourne)
+            {
+                if(!footstep_wait) StartCoroutine(play_footstep());
+            }
         }
 
         if (wall_jump_window > 0) --wall_jump_window;
@@ -387,7 +400,6 @@ public class player : MonoBehaviour
                 in_game_ui.instance.update_health_bar();
             }
         }
-        //else if (collision.gameObject.CompareTag("floor")) airbourne = false;
     }
 
     void OnCollisionExit2D(Collision2D collision)
