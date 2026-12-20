@@ -48,11 +48,19 @@ public class spawner : MonoBehaviour
     public float interval_increase_rate = 2.0f;
     private int times_increased = 0;
 
+    private Vector3 validate_spawn_position(Vector3 position)
+    {
+        if (position.x < stage_left_x_limit) position.x = stage_left_x_limit;
+        if (position.x > stage_right_x_limit) position.x = stage_right_x_limit;
+        return position;
+    }
+    
     IEnumerator spawn_enemy2()
     {
         enemy2_waiting = true;
         yield return new WaitForSeconds(enemy2_spawn_interval);
-        Instantiate(enemy2_type, new Vector3(player.instance.transform.position.x + Random.Range(-1.0f, 1.0f), player.instance.transform.position.y + camera.instance.GetComponent<Camera>().orthographicSize, 0.0f), transform.rotation);
+        Instantiate(enemy2_type, validate_spawn_position(new Vector3(player.instance.transform.position.x + Random.Range(-1.0f, 1.0f),
+                player.instance.transform.position.y + camera.instance.GetComponent<Camera>().orthographicSize, 0.0f)), transform.rotation);
         enemy2_waiting = false;
     }
 
@@ -60,7 +68,7 @@ public class spawner : MonoBehaviour
     {
         enemy3_waiting = true;
         yield return new WaitForSeconds(enemy3_spawn_interval);
-        Instantiate(enemy3_type, new Vector3(player.instance.transform.position.x + Random.Range(-3.0f, 3.0f), -8.0f, 0.0f), transform.rotation);
+        Instantiate(enemy3_type, validate_spawn_position(new Vector3(player.instance.transform.position.x + Random.Range(-3.0f, 3.0f), -8.0f, 0.0f)), transform.rotation);
         enemy3_waiting = false;
     }
 
