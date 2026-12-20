@@ -29,7 +29,8 @@ public class camera : MonoBehaviour
 
     //-----------------------------------------------audio stuff
     private AudioSource music;
-    private AudioSource sound_effects;
+    private AudioSource player_sfx;
+    private AudioSource enemy_sfx;
     public AudioClip footstep;
     public AudioClip sword;
     public AudioClip money;
@@ -48,8 +49,9 @@ public class camera : MonoBehaviour
 
         foreach (AudioSource source in GetComponentsInChildren<AudioSource>())
         {
-            if(source.name == "music") music = source;
-            else if(source.name == "sound_effects") sound_effects = source;
+            if(source.CompareTag("music")) music = source;
+            else if(source.CompareTag("player_sfx")) player_sfx = source;
+            else if (source.CompareTag("enemy_sfx")) enemy_sfx = source;
         }
     }
 
@@ -128,48 +130,51 @@ public class camera : MonoBehaviour
     public float shake_speed = 5.0f;
     
     //audio stuff
+    //player
     public void play_footstep()
     {
-        sound_effects.clip = footstep;
-        sound_effects.Play();
+        player_sfx.clip = footstep;
+        player_sfx.Play();
     }
-
-    public void play_sword()
-    {
-        sound_effects.clip = sword;
-        sound_effects.Play();
-    }
-
-    public void play_money()
-    {
-        sound_effects.clip = money;
-        sound_effects.Play();
-    }
-
+    
     public void play_player_damage()
     {
-        sound_effects.clip = player_damage;
-        sound_effects.Play();
+        player_sfx.clip = player_damage;
+        player_sfx.Play();
     }
 
     public void play_player_die()
     {
-        sound_effects.clip = player_die;
-        sound_effects.Play();
+        player_sfx.clip = player_die;
+        player_sfx.Play();
     }
-
+    
+    public void play_money()
+    {
+        player_sfx.clip = money;
+        player_sfx.Play();
+    }
+    
+    //enemy
     public void play_enemy_damage()
     {
-        sound_effects.clip = enemy_damage;
-        sound_effects.Play();
+        enemy_sfx.clip = enemy_damage;
+        enemy_sfx.Play();
     }
 
     public void play_enemy_die()
     {
-        sound_effects.clip = enemy_die;
-        sound_effects.Play();
+        enemy_sfx.clip = enemy_die;
+        enemy_sfx.Play();
     }
-
+    
+    public void play_sword()
+    {
+        enemy_sfx.clip = sword;
+        enemy_sfx.Play();
+    }
+    
+    //music
     public void play_level_music()
     {
         music.clip = level_music;

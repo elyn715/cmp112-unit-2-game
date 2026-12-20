@@ -354,9 +354,11 @@ public class player : MonoBehaviour
     }
 
     private bool feedback_running = false;
-    public IEnumerator damage_feedback()
+    IEnumerator damage_feedback()
     {
         feedback_running = true;
+        
+        camera.instance.play_player_damage();
         
         //Get base details
         Color base_color = sprite.color;
@@ -397,7 +399,6 @@ public class player : MonoBehaviour
             }
             else
             {
-                camera.instance.play_player_damage();
                 in_game_ui.instance.update_health_bar();
             }
         }
@@ -429,7 +430,6 @@ public class player : MonoBehaviour
             }
             else
             {
-                camera.instance.play_player_damage();
                 in_game_ui.instance.update_health_bar();
             }
         }

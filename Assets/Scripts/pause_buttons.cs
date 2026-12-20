@@ -38,6 +38,7 @@ public class pause_buttons : MonoBehaviour
         GetComponent<Canvas>().enabled = false;
 
         //Time.timeScale = 0;
+        camera.instance.stop_music();
     }
     
     public void unpause()
