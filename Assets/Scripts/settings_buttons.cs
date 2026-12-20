@@ -27,7 +27,7 @@ public class settings_buttons : MonoBehaviour
     //will return to the title in this state
     [NonSerialized] public bool was_opened_by_title = true;
     
-    private Slider volume_slider;
+    [NonSerialized] public Slider volume_slider;
     public GameObject reset_prompt;
 
     public void return_button()
@@ -46,7 +46,13 @@ public class settings_buttons : MonoBehaviour
 
     public void change_volume()
     {
-        camera.instance.GetComponent<AudioSource>().volume = volume_slider.value;
+        Debug.Log("in change volume");
+        foreach (AudioSource audio in camera.instance.GetComponentsInChildren<AudioSource>())
+        {
+            Debug.Log(audio.name);
+            audio.volume = volume_slider.value;
+        }
+        //camera.instance.GetComponent<AudioSource>().volume = volume_slider.value;
         //Debug.Log("volume is now " + volume_slider.value);
     }
 

@@ -157,6 +157,8 @@ public class upgrades : MonoBehaviour
         time_text.text = in_game_ui.instance.get_time_survived(in_game_ui.instance.seconds_since_start);
         money_text.text = player.instance.money.ToString();
         enemies_text.text = player.instance.enemies_defeated.ToString();
+
+        camera.instance.play_end_music();
     }
     
     //overall reset function
@@ -204,6 +206,8 @@ public class upgrades : MonoBehaviour
             //assuming data saved here
             in_game_ui.instance.saved_text_pending = true;
         }
+        
+        camera.instance.play_level_music();
     }
     
     private bool buy_upgrade(int price)

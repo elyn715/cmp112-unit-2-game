@@ -94,6 +94,7 @@ public class player : MonoBehaviour
 
             ending_buttons.instance.update_details();
             ending_buttons.instance.GetComponent<Canvas>().enabled = true;
+            camera.instance.play_win_music();
             
             save_data.instance.save_player_data();
         }

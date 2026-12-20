@@ -103,9 +103,9 @@ public class save_data : MonoBehaviour
     public void save_volume()
     {
         //save current volume level
-        data.volume = camera.instance.GetComponent<AudioSource>().volume;
+        data.volume = camera.instance.GetComponentInChildren<AudioSource>().volume;
         PlayerPrefs.SetFloat("volume", data.volume);
-        //Debug.Log("volume saved, set to " + data.volume);
+        Debug.Log("volume saved, set to " + data.volume);
     }
 
     public float get_volume() {return data.volume;}

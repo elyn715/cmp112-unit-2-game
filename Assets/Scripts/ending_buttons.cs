@@ -44,5 +44,6 @@ public class ending_buttons : MonoBehaviour
     {
         GetComponent<Canvas>().enabled = false;
         pause_buttons.instance.exit_to_title();
+        camera.instance.stop_music();
     }
 }

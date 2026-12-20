@@ -28,7 +28,8 @@ public class camera : MonoBehaviour
     [NonSerialized] public float world_width;
 
     //-----------------------------------------------audio stuff
-    private AudioSource audio;
+    private AudioSource music;
+    private AudioSource sound_effects;
     public AudioClip footstep;
     public AudioClip sword;
     public AudioClip money;
@@ -36,12 +37,20 @@ public class camera : MonoBehaviour
     public AudioClip player_die;
     public AudioClip enemy_damage;
     public AudioClip enemy_die;
+    public AudioClip level_music;
+    public AudioClip end_music;
+    public AudioClip win_music;
 
     void Start()
     {
         world_width = GetComponent<Camera>().orthographicSize * GetComponent<Camera>().aspect;
         CAMERA_Z = transform.position.z;
-        audio = GetComponent<AudioSource>();
+
+        foreach (AudioSource source in GetComponentsInChildren<AudioSource>())
+        {
+            if(source.name == "music") music = source;
+            else if(source.name == "sound_effects") sound_effects = source;
+        }
     }
 
     void Update()
@@ -121,43 +130,66 @@ public class camera : MonoBehaviour
     //audio stuff
     public void play_footstep()
     {
-        audio.clip = footstep;
-        audio.Play();
+        sound_effects.clip = footstep;
+        sound_effects.Play();
     }
 
     public void play_sword()
     {
-        audio.clip = sword;
-        audio.Play();
+        sound_effects.clip = sword;
+        sound_effects.Play();
     }
 
     public void play_money()
     {
-        audio.clip = money;
-        audio.Play();
+        sound_effects.clip = money;
+        sound_effects.Play();
     }
 
     public void play_player_damage()
     {
-        audio.clip = player_damage;
-        audio.Play();
+        sound_effects.clip = player_damage;
+        sound_effects.Play();
     }
 
     public void play_player_die()
     {
-        audio.clip = player_die;
-        audio.Play();
+        sound_effects.clip = player_die;
+        sound_effects.Play();
     }
 
     public void play_enemy_damage()
     {
-        audio.clip = enemy_damage;
-        audio.Play();
+        sound_effects.clip = enemy_damage;
+        sound_effects.Play();
     }
 
     public void play_enemy_die()
     {
-        audio.clip = enemy_die;
-        audio.Play();
+        sound_effects.clip = enemy_die;
+        sound_effects.Play();
+    }
+
+    public void play_level_music()
+    {
+        music.clip = level_music;
+        music.Play();
+    }
+
+    public void play_end_music()
+    {
+        music.clip = end_music;
+        music.Play();
+    }
+
+    public void play_win_music()
+    {
+        music.clip = win_music;
+        music.Play();
+    }
+
+    public void stop_music()
+    {
+        music.Stop();
     }
 }

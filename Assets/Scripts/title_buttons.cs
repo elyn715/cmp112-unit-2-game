@@ -34,6 +34,8 @@ public class title_buttons : MonoBehaviour
             
             Destroy(gameObject);
         }
+        
+        pause_buttons.instance.GetComponent<Canvas>().enabled = false;
     }
 
     public bool ignore_reload = false;
@@ -73,6 +75,8 @@ public class title_buttons : MonoBehaviour
         Time.timeScale = 1;
         
         in_game_ui.instance.reset();
+        
+        camera.instance.play_level_music();
     }
 
     public void exit()
