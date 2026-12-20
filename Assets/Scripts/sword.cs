@@ -422,4 +422,10 @@ public class sword : MonoBehaviour
     }
     
     Vector3 ray_dir = new Vector3(1, 0, 0);
+
+    public void cancel_attack()
+    {
+        sprite.enabled = false;
+        GetComponentInChildren<BoxCollider2D>().enabled = false;
+    }
 }

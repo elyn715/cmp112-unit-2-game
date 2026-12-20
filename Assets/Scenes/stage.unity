@@ -3126,6 +3126,7 @@ GameObject:
   - component: {fileID: 2011095473}
   - component: {fileID: 2011095472}
   - component: {fileID: 2011095474}
+  - component: {fileID: 2011095475}
   m_Layer: 0
   m_Name: walls
   m_TagString: wall
@@ -4174,6 +4175,18 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 2011095467}
+--- !u!114 &2011095475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011095467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd2cb79a65a90f149a268dcacbc7f1ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!223 &2137898736 stripped
 Canvas:
   m_CorrespondingSourceObject: {fileID: 1057807470894550076, guid: 45ec94e3cd6dd994c9e49f640a79b7c1, type: 3}

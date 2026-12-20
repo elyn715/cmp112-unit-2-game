@@ -153,7 +153,7 @@ public class player : MonoBehaviour
 
     void OnItem(InputValue value)
     {
-        if (potions > 0)
+        if (potions > 0 && health > 0)
         {
             health += 50;
             if (health > max_health) health = max_health;
