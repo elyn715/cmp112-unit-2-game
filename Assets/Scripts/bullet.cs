@@ -9,4 +9,9 @@ public class bullet : MonoBehaviour
     {
         transform.position += new Vector3(target.x * speed * Time.deltaTime, target.y * speed * Time.deltaTime, 0);
     }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.CompareTag("sword")) Destroy(gameObject);
+    }
 }

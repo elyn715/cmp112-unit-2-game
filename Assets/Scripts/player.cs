@@ -413,22 +413,23 @@ public class player : MonoBehaviour
         if (collision.gameObject.CompareTag("floor")) airbourne = true;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("bullet"))
         {
+            Debug.Log("bullet collision");
             Destroy(collision.gameObject);
             health -= 10;
-            
+
             if (health < 0) health = 0;
             else if (!feedback_running) StartCoroutine(damage_feedback());
-            
+
             in_game_ui.instance.health_text.text = health.ToString();
-            
+
             if (health <= 0)
             {
                 camera.instance.play_player_die();
-                
+
                 upgrades.instance.show_end_screen();
                 ++deaths;
             }
@@ -436,6 +437,8 @@ public class player : MonoBehaviour
             {
                 in_game_ui.instance.update_health_bar();
             }
+
+            bullet_ignore_available = true;
         }
     }
 }
