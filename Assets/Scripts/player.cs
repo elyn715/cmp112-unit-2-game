@@ -161,6 +161,8 @@ public class player : MonoBehaviour
             in_game_ui.instance.potion_text.text = potions + " potions";
             in_game_ui.instance.health_text.text = health.ToString();
             in_game_ui.instance.update_health_bar();
+            
+            camera.instance.play_potion();
         }
     }
     
@@ -343,6 +345,8 @@ public class player : MonoBehaviour
                         }
                     }
                 }
+                
+                camera.instance.play_ground_pound();
             }
         }
         else if (collision.gameObject.CompareTag("wall"))

@@ -38,6 +38,11 @@ public class camera : MonoBehaviour
     public AudioClip player_die;
     public AudioClip enemy_damage;
     public AudioClip enemy_die;
+    public AudioClip teleport;
+    public AudioClip ground_pound;
+    public AudioClip sword_spin;
+    public AudioClip potion;
+    
     public AudioClip level_music;
     public AudioClip end_music;
     public AudioClip win_music;
@@ -154,8 +159,32 @@ public class camera : MonoBehaviour
         player_sfx.clip = money;
         player_sfx.Play();
     }
+
+    public void play_teleport()
+    {
+        player_sfx.clip = teleport;
+        player_sfx.Play();
+    }
+    
+    public void play_sword_spin()
+    {
+        player_sfx.clip = sword_spin;
+        player_sfx.Play();
+    }
     
     //enemy
+    public void play_ground_pound()
+    {
+        enemy_sfx.clip = ground_pound;
+        enemy_sfx.Play();
+    }
+    
+    public void play_potion()
+    {
+        enemy_sfx.clip = potion;
+        enemy_sfx.Play();
+    }
+    
     public void play_enemy_damage()
     {
         enemy_sfx.clip = enemy_damage;

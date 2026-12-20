@@ -31,6 +31,9 @@ TagManager:
   - enemy_bar
   - settings
   - tutorial
+  - player_sfx
+  - enemy_sfx
+  - music
   layers:
   - Default
   - TransparentFX

@@ -190,6 +190,8 @@ public class sword : MonoBehaviour
 
                 //increase scale
                 transform.localScale += new Vector3(0.0f, length_increase, 0.0f);
+                
+                camera.instance.play_sword_spin();
             }
             else if(!flash_wait) StartCoroutine(ready_flash());
         }
@@ -407,6 +409,8 @@ public class sword : MonoBehaviour
                     Debug.Log("hit found, name was " + ray[1].collider.name);
                     player.instance.transform.position = ray[1].point;
                     Debug.Log("distance was " + ray[1].distance);
+                    
+                    camera.instance.play_teleport();
                 }
                 else Debug.Log("no hit found");
             }

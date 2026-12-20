@@ -128,7 +128,7 @@ public class spawner : MonoBehaviour
         }, enemy =>
         {
             if(enemy) Destroy(enemy.gameObject);
-        }, false,  10, 100);
+        }, false,  10, 50);
         
         money_pool = new ObjectPool<money>(() =>
         {
