@@ -280,18 +280,23 @@ public class enemy : MonoBehaviour
     private float left_screen_timestamp = 0.0f;
     private float spawn_timestamp = 0.0f;
 
+    private bool feedback_running = false;
+    
     public IEnumerator damage_feedback()
     {
+        feedback_running = true;
         //Get base details
         Color base_color = sprite.color;
         
         //Highlight and wait
         sprite.color = Color.grey;
-        yield return new WaitForSeconds(0.005f);
+        yield return new WaitForSeconds(0.1f);
         
         //Reset and wait
         sprite.color = base_color;
-        yield return new WaitForSeconds(0.005f);
+        yield return new WaitForSeconds(0.1f);
+
+        feedback_running = false;
     }
 
     //lose health on sword collision
@@ -328,7 +333,7 @@ public class enemy : MonoBehaviour
                 
                 //emit particles
                 particles.Play();
-                StartCoroutine(damage_feedback());
+                if(!feedback_running) StartCoroutine(damage_feedback());
                 
                 //send back
                 float x_knockback = 100.0f;
@@ -381,7 +386,7 @@ public class enemy : MonoBehaviour
                 camera.instance.play_enemy_damage();
                 
                 particles.Play();
-                StartCoroutine(damage_feedback());
+                if(!feedback_running) StartCoroutine(damage_feedback());
                 
                 //add force
                 if (player.instance.transform.position.x > transform.position.x)

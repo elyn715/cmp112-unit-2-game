@@ -168,17 +168,9 @@ public class spawner : MonoBehaviour
         //spawn enemy every interval
         if (!waiting) StartCoroutine(spawn_enemy());
 
-        if (!enemy2_waiting)
-        {
-            Debug.Log("starting enemy2 coroutine");
-            StartCoroutine(spawn_enemy2());
-        }
+        if (!enemy2_waiting) StartCoroutine(spawn_enemy2());
 
-        if (!enemy3_waiting)
-        {
-            Debug.Log("starting enemy3 coroutine");
-            StartCoroutine(spawn_enemy3());
-        }
+        if (!enemy3_waiting) StartCoroutine(spawn_enemy3());
         
         //every 2 seconds, the spawn interval decreases by 20%
         if (!interval_increase_waiting) StartCoroutine(decrease_interval());
