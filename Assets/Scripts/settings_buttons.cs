@@ -19,6 +19,7 @@ public class settings_buttons : MonoBehaviour
         GetComponent<Canvas>().enabled = false;
         volume_slider = GetComponentInChildren<Slider>();
         volume_slider.value = save_data.instance.get_volume();
+        //Debug.Log("volume slider set to " + volume_slider.value);
 
         reset_prompt.SetActive(false);
     }
@@ -46,7 +47,7 @@ public class settings_buttons : MonoBehaviour
     public void change_volume()
     {
         camera.instance.GetComponent<AudioSource>().volume = volume_slider.value;
-        Debug.Log("volume is now " + volume_slider.value);
+        //Debug.Log("volume is now " + volume_slider.value);
     }
 
     public void reset_player_data()

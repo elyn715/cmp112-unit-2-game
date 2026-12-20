@@ -83,6 +83,7 @@ public class enemy : MonoBehaviour
             {
                 if (sprite.gameObject.CompareTag("enemy2_string")) string_sprite = sprite;
             }
+            Debug.Log("SPIDER SPAWN POS IS " + transform.position);
         }
 
         rb = GetComponent<Rigidbody2D>();
@@ -93,6 +94,8 @@ public class enemy : MonoBehaviour
         sprite = GetComponentInChildren<SpriteRenderer>();
 
         spawn_timestamp = Time.time;
+        
+        Debug.Log("enemy created with health " + health + " and type " + type);
     }
 
     IEnumerator shoot_player()
@@ -142,6 +145,7 @@ public class enemy : MonoBehaviour
             case EnemyType.SPIDER:
                 //if on string, calculate the new y based on time and x
                 //if x > t, off string
+                Debug.Log("SPIDER UPDATE, POS IS " + transform.position);
                 float time_passed = Time.time - start_time;
                 
                 if (on_string)
@@ -247,7 +251,7 @@ public class enemy : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("checking timestamp, is " + (Time.time - left_screen_timestamp));
+                    //Debug.Log("checking timestamp, is " + (Time.time - left_screen_timestamp));
                     if (Time.time - left_screen_timestamp >= max_offscreen_time)
                     {
                         //despawn
@@ -295,7 +299,7 @@ public class enemy : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("sword"))
         {
-            Debug.Log("hit");
+            Debug.Log("hit, taken " + player.instance.attack + " damage, type was " + type);
             health -= player.instance.attack;
             if (health <= 0)
             {

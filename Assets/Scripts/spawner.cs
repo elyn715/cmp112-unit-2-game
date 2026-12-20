@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using System.Collections.Generic;
 using UnityEngine.Pool;
+using Random = UnityEngine.Random;
 
 public class spawner : MonoBehaviour
 {
@@ -26,19 +26,43 @@ public class spawner : MonoBehaviour
     [SerializeField] private float spawn_interval = 2.0f;
     private bool waiting = false;
 
+    public float enemy2_spawn_interval = 4.0f;
+    public float enemy3_spawn_interval = 9.0f;
+    private bool enemy2_waiting = false;
+    private bool enemy3_waiting = false;
+
     public float stage_left_x_limit = 0.0f;
     public float stage_right_x_limit = 0.0f;
     private bool last_used_right = false;
     
     public enemy enemy_type;
+    public enemy enemy2_type;
+    public enemy enemy3_type;
     public money money_type;
 
+    //enemy 2 and 3 are not spawned as often, so they will be instantiated normally.
     [NonSerialized] public IObjectPool<enemy> enemy_pool;
     [NonSerialized] public IObjectPool<money> money_pool;
     
     private bool interval_increase_waiting = true;
     public float interval_increase_rate = 2.0f;
     private int times_increased = 0;
+
+    IEnumerator spawn_enemy2()
+    {
+        enemy2_waiting = true;
+        yield return new WaitForSeconds(enemy2_spawn_interval);
+        Instantiate(enemy2_type, new Vector3(player.instance.transform.position.x + Random.Range(-1.0f, 1.0f), player.instance.transform.position.y + camera.instance.GetComponent<Camera>().orthographicSize, 0.0f), transform.rotation);
+        enemy2_waiting = false;
+    }
+
+    IEnumerator spawn_enemy3()
+    {
+        enemy3_waiting = true;
+        yield return new WaitForSeconds(enemy3_spawn_interval);
+        Instantiate(enemy3_type, new Vector3(player.instance.transform.position.x + Random.Range(-3.0f, 3.0f), -8.0f, 0.0f), transform.rotation);
+        enemy3_waiting = false;
+    }
 
     private IEnumerator decrease_interval()
     {
@@ -62,6 +86,27 @@ public class spawner : MonoBehaviour
         
         StartCoroutine(decrease_interval());
     }
+
+    Vector3 get_spawn_position()
+    {
+        float camera_left_spawn = camera.instance.transform.position.x - camera.instance.world_width - 1.0f;
+        float spawn_to_use = camera.instance.transform.position.x + camera.instance.world_width + 1.0f; //right spawn by default
+        
+        if (last_used_right)
+        {
+            if (camera_left_spawn > stage_left_x_limit) //use left
+            {
+                spawn_to_use = camera_left_spawn;
+                last_used_right = false;
+            }
+        }
+        else
+        {
+            if (spawn_to_use < stage_right_x_limit) last_used_right = true; //use right
+            else spawn_to_use = camera_left_spawn; //use left
+        }
+        return new Vector3(spawn_to_use, 2, 0);
+    }
     
     void Start()
     {
@@ -74,25 +119,9 @@ public class spawner : MonoBehaviour
         {
             enemy.gameObject.SetActive(true);
             enemy.reset();
-            
-            float camera_left_spawn = camera.instance.transform.position.x - camera.instance.world_width - 1.0f;
-            float spawn_to_use = camera.instance.transform.position.x + camera.instance.world_width + 1.0f; //right spawn by default
-        
-            if (last_used_right)
-            {
-                if (camera_left_spawn > stage_left_x_limit) //use left
-                {
-                    spawn_to_use = camera_left_spawn;
-                    last_used_right = false;
-                }
-            }
-            else
-            {
-                if (spawn_to_use < stage_right_x_limit) last_used_right = true; //use right
-                else spawn_to_use = camera_left_spawn; //use left
-            }
-            enemy.transform.position = new Vector3(spawn_to_use, 2, 0);
-            
+
+            enemy.transform.position = get_spawn_position();
+
         }, enemy =>
         {
             enemy.gameObject.SetActive(false);
@@ -124,7 +153,6 @@ public class spawner : MonoBehaviour
         //get stronger every 4 increases
         if (times_increased % 4 == 0 && times_increased != 0)
         {
-            Debug.Log("health increase");
             new_enemy.health *= 2;
         }
         
@@ -137,6 +165,10 @@ public class spawner : MonoBehaviour
     {
         //spawn enemy every interval
         if (!waiting) StartCoroutine(spawn_enemy());
+
+        if (!enemy2_waiting) StartCoroutine(spawn_enemy2());
+
+        if (!enemy3_waiting) StartCoroutine(spawn_enemy3());
         
         //every 2 seconds, the spawn interval decreases by 20%
         if (!interval_increase_waiting) StartCoroutine(decrease_interval());

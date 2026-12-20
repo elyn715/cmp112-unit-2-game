@@ -132,6 +132,7 @@ MonoBehaviour:
   jump_force: 200
   jump_cooldown: 1
   max_x_vel: 4
+  max_offscreen_time: 3
 --- !u!198 &5536741012702537872
 ParticleSystem:
   m_ObjectHideFlags: 0

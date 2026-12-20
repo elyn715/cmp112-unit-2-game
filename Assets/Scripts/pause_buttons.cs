@@ -50,7 +50,6 @@ public class pause_buttons : MonoBehaviour
     public void settings()
     {
         //show settings menu
-        Debug.Log("settings pressed");
         settings_buttons.instance.was_opened_by_title = false;
         settings_buttons.instance.GetComponent<Canvas>().enabled = true;
         GetComponent<Canvas>().enabled = false;

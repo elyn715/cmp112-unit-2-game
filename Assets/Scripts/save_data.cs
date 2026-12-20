@@ -105,7 +105,7 @@ public class save_data : MonoBehaviour
         //save current volume level
         data.volume = camera.instance.GetComponent<AudioSource>().volume;
         PlayerPrefs.SetFloat("volume", data.volume);
-        Debug.Log("volume saved.");
+        //Debug.Log("volume saved, set to " + data.volume);
     }
 
     public float get_volume() {return data.volume;}
@@ -137,7 +137,6 @@ public class save_data : MonoBehaviour
         data.sword_spin = Convert.ToBoolean(PlayerPrefs.GetInt("sword_spin"));
         data.stab = Convert.ToBoolean(PlayerPrefs.GetInt("stab"));
         data.teleport = Convert.ToBoolean(PlayerPrefs.GetInt("teleport"));
-        data.volume = PlayerPrefs.GetFloat("volume");
         data.data_saved = Convert.ToBoolean(PlayerPrefs.GetInt("data_saved"));
         
         //set stuff
@@ -150,6 +149,7 @@ public class save_data : MonoBehaviour
 
     private void load_volume()
     {
+        data.volume = PlayerPrefs.GetFloat("volume");
         camera.instance.GetComponent<AudioSource>().volume = data.volume;
     }
     

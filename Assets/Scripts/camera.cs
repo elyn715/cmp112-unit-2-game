@@ -29,7 +29,7 @@ public class camera : MonoBehaviour
 
     void Start()
     {
-        world_width = GetComponent<Camera>().orthographicSize *  GetComponent<Camera>().aspect;
+        world_width = GetComponent<Camera>().orthographicSize * GetComponent<Camera>().aspect;
         CAMERA_Z = transform.position.z;
     }
 

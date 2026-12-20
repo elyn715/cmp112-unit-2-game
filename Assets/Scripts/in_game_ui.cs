@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using TMPro;
-using UnityEditor.Toolbars;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -134,7 +133,6 @@ public class in_game_ui : MonoBehaviour
     public void update_health_bar()
     {
         float percentage = ((float)player.instance.health / player.instance.max_health) * 100.0f;
-        Debug.Log("percentage is " + percentage);
         health_bar_front.transform.localScale = new Vector2((percentage / 100.0f) * health_bar_max_width, health_bar_front.transform.localScale.y);
         health_bar_front.transform.position = new Vector2(health_bar_initial_x - (200 - (percentage * 2)), health_bar_front.transform.position.y);
     }

@@ -84,7 +84,6 @@ public class title_buttons : MonoBehaviour
     public void settings()
     {
         //show settings menu
-        Debug.Log("settings pressed");
         settings_buttons.instance.was_opened_by_title = true;
         settings_buttons.instance.GetComponent<Canvas>().enabled = true;
         GetComponent<Canvas>().enabled = false;
@@ -94,7 +93,6 @@ public class title_buttons : MonoBehaviour
     {
         if (enable_pending)
         {
-            Debug.Log("enabling now");
             gameObject.SetActive(true);
             GetComponent<Canvas>().enabled = true;
             enable_pending = false;
