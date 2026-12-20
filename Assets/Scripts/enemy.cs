@@ -157,13 +157,13 @@ public class enemy : MonoBehaviour
                         on_string = false;
                         rb.bodyType = RigidbodyType2D.Dynamic;
                         rb.AddForce(new Vector2(0, upwards_force));
-                        string_sprite.enabled = false;
                     }
                 }
                 else
                 {
                     //move string up
                     if (string_sprite.transform.position.y < 8) string_sprite.transform.position += new Vector3(0.0f, string_speed * Time.deltaTime, 0.0f);
+                    else if (string_sprite.enabled) string_sprite.enabled = false;
                     
                     //move towards player
                     if (!move_wait) StartCoroutine(move_spider());
