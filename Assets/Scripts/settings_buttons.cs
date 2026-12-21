@@ -16,7 +16,7 @@ public class settings_buttons : MonoBehaviour
         }
         else Destroy(gameObject);
         
-        GetComponent<Canvas>().enabled = false;
+        //GetComponent<Canvas>().enabled = false;
         volume_slider = GetComponentInChildren<Slider>();
         volume_slider.value = save_data.instance.get_volume();
         //Debug.Log("volume slider set to " + volume_slider.value);
@@ -36,12 +36,16 @@ public class settings_buttons : MonoBehaviour
         if (was_opened_by_title)
         {
             //show title
-            title_buttons.instance.GetComponent<Canvas>().enabled = true;
+            //title_buttons.instance.GetComponent<Canvas>().enabled = true;
+            canvas_control.instance.settings_to_title();
         }
-        else pause_buttons.instance.GetComponent<Canvas>().enabled = true;
+        else canvas_control.instance.settings_to_pause();
+        //else pause_buttons.instance.GetComponent<Canvas>().enabled = true;
 
         //hide self
-        GetComponent<Canvas>().enabled = false;
+        //GetComponent<Canvas>().enabled = false;
+        
+        
     }
 
     public void change_volume()
@@ -64,7 +68,7 @@ public class settings_buttons : MonoBehaviour
         if (!was_opened_by_title)
         {
             Debug.Log("returning to title");
-            GetComponent<Canvas>().enabled = false;
+            //GetComponent<Canvas>().enabled = false;
             pause_buttons.instance.exit_to_title();
         }
     }

@@ -43,7 +43,7 @@ public class weather_machine : MonoBehaviour
         }
 
         last_random_state = (WeatherState)state;
-        Debug.Log("state was " + state);
+        //Debug.Log("state was " + state);
         return (WeatherState)state;
     }
     
@@ -70,7 +70,7 @@ public class weather_machine : MonoBehaviour
     
     public void next_state()
     {
-        Debug.Log("next state");
+        //Debug.Log("next state");
         switch (weather_state)
         {
             case WeatherState.MORNING:

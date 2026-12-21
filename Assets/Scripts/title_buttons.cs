@@ -22,7 +22,7 @@ public class title_buttons : MonoBehaviour
                 Time.timeScale = 0;
                 
                 player.instance.gameObject.SetActive(false);
-                in_game_ui.instance.GetComponent<Canvas>().enabled = false;
+                //in_game_ui.instance.GetComponent<Canvas>().enabled = false;
 
                 instance.enable_pending = true;
             }
@@ -35,7 +35,7 @@ public class title_buttons : MonoBehaviour
             Destroy(gameObject);
         }
         
-        pause_buttons.instance.GetComponent<Canvas>().enabled = false;
+        //pause_buttons.instance.GetComponent<Canvas>().enabled = false;
     }
 
     public bool ignore_reload = false;
@@ -46,30 +46,33 @@ public class title_buttons : MonoBehaviour
         //hide player, in game ui, pause screen
         Time.timeScale = 0;
         player.instance.gameObject.SetActive(false);
-        in_game_ui.instance.GetComponent<Canvas>().enabled = false;
+        //in_game_ui.instance.GetComponent<Canvas>().enabled = false;
     }
 
     public void start_button()
     {
         if (!save_data.instance.get_data_saved_state())
         {
-            tutorial_buttons.instance.GetComponent<Canvas>().enabled = true;
+            //show tutorial
+            canvas_control.instance.title_to_tutorial();
+            //tutorial_buttons.instance.GetComponent<Canvas>().enabled = true;
         }
         else
         {
-            //start game
+            //go straight to game
+            canvas_control.instance.title_to_game();
             start_game();
         }
         
-        GetComponent<Canvas>().enabled = false;
+        //GetComponent<Canvas>().enabled = false;
     }
     
     public void start_game()
     {
         //pass control to player, hide self
         player.instance.gameObject.SetActive(true);
-        in_game_ui.instance.GetComponent<Canvas>().enabled = true;
-        GetComponent<Canvas>().enabled = false;
+        //in_game_ui.instance.GetComponent<Canvas>().enabled = true;
+        //GetComponent<Canvas>().enabled = false;
 
         //if no data has been saved, show the controls explanation screen
         Time.timeScale = 1;
@@ -89,16 +92,18 @@ public class title_buttons : MonoBehaviour
     {
         //show settings menu
         settings_buttons.instance.was_opened_by_title = true;
-        settings_buttons.instance.GetComponent<Canvas>().enabled = true;
-        GetComponent<Canvas>().enabled = false;
+        //settings_buttons.instance.GetComponent<Canvas>().enabled = true;
+        //GetComponent<Canvas>().enabled = false;
+        
+        canvas_control.instance.title_to_settings();
     }
 
     void Update()
     {
         if (enable_pending)
         {
-            gameObject.SetActive(true);
-            GetComponent<Canvas>().enabled = true;
+            //gameObject.SetActive(true);
+            //GetComponent<Canvas>().enabled = true;
             enable_pending = false;
         }
     }

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ending_buttons : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class ending_buttons : MonoBehaviour
             else if(text.name == "time_text") time_text = text;
         }
         
-        GetComponent<Canvas>().enabled = false;
+        //GetComponent<Canvas>().enabled = false;
     }
 
     private TMP_Text deaths_text;
@@ -42,8 +43,18 @@ public class ending_buttons : MonoBehaviour
     //return button does the same as exit to title from pause
     public void return_button()
     {
-        GetComponent<Canvas>().enabled = false;
-        pause_buttons.instance.exit_to_title();
+        canvas_control.instance.awake_init_pending = true;
+        //reset stuff
+        //show title
+        //title_buttons.instance.get_canvas("title").enabled = true;
+        SceneManager.LoadScene(0);
+
+        //reset and hide stuff
+        upgrades.instance.next_run(true);
+        player.instance.gameObject.SetActive(false);
+
         camera.instance.stop_music();
+        
+        canvas_control.instance.end_to_title();
     }
 }

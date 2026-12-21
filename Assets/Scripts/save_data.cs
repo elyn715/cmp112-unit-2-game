@@ -150,7 +150,11 @@ public class save_data : MonoBehaviour
     private void load_volume()
     {
         data.volume = PlayerPrefs.GetFloat("volume");
-        camera.instance.GetComponent<AudioSource>().volume = data.volume;
+        //camera.instance.GetComponent<AudioSource>().volume = data.volume;
+        foreach (AudioSource source in camera.instance.GetComponentsInChildren<AudioSource>())
+        {
+            source.volume = data.volume;
+        }
     }
     
     //data will only be saved at the end of each run where it is likely that a few parameters need to be changed, so i will use a single method to update all data.

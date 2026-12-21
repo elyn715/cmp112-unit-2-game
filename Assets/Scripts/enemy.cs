@@ -222,10 +222,11 @@ public class enemy : MonoBehaviour
             }
             
             //time check
-            if (Time.time >= spawn_timestamp + max_offscreen_time * 3)
+            if (Time.time >= spawn_timestamp + max_offscreen_time / 2)
             {
                 Debug.Log("---------despawned");
                 if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
+                else Destroy(gameObject);
             }
         }
         else
@@ -257,6 +258,7 @@ public class enemy : MonoBehaviour
                         //despawn
                         Debug.Log("---------despawned");
                         if(type == EnemyType.NORMAL) spawner.instance.enemy_pool.Release(this);
+                        else Destroy(gameObject);
                     }
                 }
             }
@@ -267,6 +269,7 @@ public class enemy : MonoBehaviour
     //can be offscreen for 3 seconds before despawning
     public void reset()
     {
+        //FIX THIS
         health = 2;
         if (sprite) sprite.color = Color.red;
         has_been_on_screen = false;

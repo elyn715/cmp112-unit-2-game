@@ -90,13 +90,15 @@ public class player : MonoBehaviour
             //save game
             Debug.Log("target met");
             Time.timeScale = 0;
-            in_game_ui.instance.GetComponent<Canvas>().enabled = false;
+            //in_game_ui.instance.GetComponent<Canvas>().enabled = false;
 
             ending_buttons.instance.update_details();
-            ending_buttons.instance.GetComponent<Canvas>().enabled = true;
+            //ending_buttons.instance.GetComponent<Canvas>().enabled = true;
             camera.instance.play_win_music();
             
             save_data.instance.save_player_data();
+
+            canvas_control.instance.game_to_end();
         }
     }
     
@@ -138,6 +140,7 @@ public class player : MonoBehaviour
 
     void OnMove(InputValue value)
     {
+        //Debug.Log("player move");
         move_x = value.Get<Vector2>().x;
         if(move_x < 0)
         {
@@ -417,7 +420,7 @@ public class player : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("bullet"))
         {
-            Debug.Log("bullet collision");
+            //Debug.Log("bullet collision");
             Destroy(collision.gameObject);
             health -= 10;
 
@@ -437,8 +440,6 @@ public class player : MonoBehaviour
             {
                 in_game_ui.instance.update_health_bar();
             }
-
-            bullet_ignore_available = true;
         }
     }
 }

@@ -10,6 +10,8 @@ public class in_game_ui : MonoBehaviour
 
     void Awake()
     {
+        Debug.Log("in game ui awake");
+        
         if (!instance)
         {
             instance = this;
@@ -32,7 +34,7 @@ public class in_game_ui : MonoBehaviour
         {
             if (bar.CompareTag("health_bar"))
             {
-                Debug.Log("health bar found");
+                //Debug.Log("health bar found");
                 health_bar = bar;
                 foreach (Image img in bar.GetComponentsInChildren<Image>())
                 {
@@ -46,7 +48,7 @@ public class in_game_ui : MonoBehaviour
             }
             else if (bar.CompareTag("enemy_bar"))
             {
-                Debug.Log("enemy bar found");
+                //Debug.Log("enemy bar found");
                 foreach (Image img in bar.GetComponentsInChildren<Image>())
                 {
                     if (img.CompareTag("bar_front"))
@@ -102,6 +104,8 @@ public class in_game_ui : MonoBehaviour
 
         return minutes.ToString() + ":" + seconds_string;
     }
+
+    [NonSerialized] public bool timer_start_pending = false;
     
     public void reset()
     {
@@ -118,15 +122,20 @@ public class in_game_ui : MonoBehaviour
         seconds_since_start = 0;
         
         StopAllCoroutines();
-        StartCoroutine(seconds_update());
-
-        GetComponent<Canvas>().enabled = true;
+        //StartCoroutine(seconds_update());
+        timer_start_pending = true;
     }
 
     void Update()
     {
         if (!waiting_for_second) StartCoroutine(seconds_update());
         if(saved_text_pending) StartCoroutine(show_saved_text());
+
+        if (timer_start_pending)
+        {
+            timer_start_pending = false;
+            StartCoroutine(seconds_update());
+        }
     }
 
     //only works if width is 100

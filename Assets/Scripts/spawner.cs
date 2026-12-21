@@ -68,7 +68,7 @@ public class spawner : MonoBehaviour
     {
         enemy3_waiting = true;
         yield return new WaitForSeconds(enemy3_spawn_interval);
-        Instantiate(enemy3_type, validate_spawn_position(new Vector3(player.instance.transform.position.x + Random.Range(-3.0f, 3.0f), -8.0f, 0.0f)), transform.rotation);
+        Instantiate(enemy3_type, validate_spawn_position(new Vector3(player.instance.transform.position.x + Random.Range(-3.0f, 3.0f), -10.0f, 0.0f)), transform.rotation);
         enemy3_waiting = false;
     }
 
@@ -152,7 +152,7 @@ public class spawner : MonoBehaviour
         }, money =>
         {
             if(money) Destroy(money.gameObject);
-        }, false,  10, 50);
+        }, false,  10, 10);
         
         StartCoroutine(decrease_interval());
     }
@@ -174,7 +174,7 @@ public class spawner : MonoBehaviour
     void Update()
     {
         //spawn enemy every interval
-        if (!waiting) StartCoroutine(spawn_enemy());
+        //if (!waiting) StartCoroutine(spawn_enemy());
 
         if (!enemy2_waiting) StartCoroutine(spawn_enemy2());
 

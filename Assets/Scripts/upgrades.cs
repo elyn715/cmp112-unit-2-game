@@ -16,64 +16,7 @@ public class upgrades : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
         else Destroy(gameObject);
-    }
-    
-    private TMP_Text time_text;
-    private TMP_Text money_text;
-    private TMP_Text enemies_text;
-
-    [NonSerialized] public Button health_button;
-    [NonSerialized] public Button attack_button;
-    //hold control to sprint
-    [NonSerialized] public Button sprint_button;
-    [NonSerialized] public Button null_knockback_button;
-    [NonSerialized] public Button double_jump_button;
-    [NonSerialized] public Button more_potions_button;
-    //press c to dodge
-    [NonSerialized] public Button dodge_button;
-    //hold down attack for x seconds then release
-    [NonSerialized] public Button sword_spin_button;
-    //press down in midair
-    [NonSerialized] public Button ground_pound_button;
-    //press z while a directional button is pressed
-    [NonSerialized] public Button stab_button;
-    //press z while up is held
-    [NonSerialized] public Button launch_button;
-    //hold v then select a direction
-    [NonSerialized] public Button teleport_button;
-    
-    //health up stuff - increases by 50 each time
-    public int health_up_price = 100;
-    public int total_health_upgrades = 5;
-    [NonSerialized] public int health_upgrades_used = 0;
-    
-    //attack up stuff - increases by 1 each time
-    public int attack_up_price = 200;
-    public int total_attack_upgrades = 5;
-    [NonSerialized] public int attack_upgrades_used = 0;
-    
-    //up to 3 potions - does not increase
-    public int potion_up_price = 1000;
-    public int total_potion_upgrades = 2;
-    [NonSerialized] public int potion_upgrades_used = 0;
-    
-    //1 time
-    public int sprint_price = 500;
-    public int null_knockback_price = 500;
-    public int double_jump_price = 300;
-    public int dodge_price = 600;
-    public int sword_spin_price = 3000;
-    public int ground_pound_price = 2000;
-    public int stab_price = 1000;
-    public int launch_price = 1000;
-    public int teleport_price = 4000;
-
-    [NonSerialized] public int upgrades_bought = 0;
-    
-    void Start()
-    {
-        //hide
-        GetComponent<Canvas>().enabled = false;
+        
         foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>())
         {
             if (text.name == "time_num_text") time_text = text;
@@ -146,20 +89,84 @@ public class upgrades : MonoBehaviour
             }
         }
     }
+    
+    private TMP_Text time_text;
+    private TMP_Text money_text;
+    private TMP_Text enemies_text;
+
+    [NonSerialized] public Button health_button;
+    [NonSerialized] public Button attack_button;
+    //hold control to sprint
+    [NonSerialized] public Button sprint_button;
+    [NonSerialized] public Button null_knockback_button;
+    [NonSerialized] public Button double_jump_button;
+    [NonSerialized] public Button more_potions_button;
+    //press c to dodge
+    [NonSerialized] public Button dodge_button;
+    //hold down attack for x seconds then release
+    [NonSerialized] public Button sword_spin_button;
+    //press down in midair
+    [NonSerialized] public Button ground_pound_button;
+    //press z while a directional button is pressed
+    [NonSerialized] public Button stab_button;
+    //press z while up is held
+    [NonSerialized] public Button launch_button;
+    //hold v then select a direction
+    [NonSerialized] public Button teleport_button;
+    
+    //health up stuff - increases by 50 each time
+    public int health_up_price = 100;
+    public int total_health_upgrades = 5;
+    [NonSerialized] public int health_upgrades_used = 0;
+    
+    //attack up stuff - increases by 1 each time
+    public int attack_up_price = 200;
+    public int total_attack_upgrades = 5;
+    [NonSerialized] public int attack_upgrades_used = 0;
+    
+    //up to 3 potions - does not increase
+    public int potion_up_price = 1000;
+    public int total_potion_upgrades = 2;
+    [NonSerialized] public int potion_upgrades_used = 0;
+    
+    //1 time
+    public int sprint_price = 500;
+    public int null_knockback_price = 500;
+    public int double_jump_price = 300;
+    public int dodge_price = 600;
+    public int sword_spin_price = 3000;
+    public int ground_pound_price = 2000;
+    public int stab_price = 1000;
+    public int launch_price = 1000;
+    public int teleport_price = 4000;
+
+    [NonSerialized] public int upgrades_bought = 0;
+    
+    //MAY NEED TO MOVE THIS TO AWAKE
+    void Start()
+    {
+        //hide
+        //GetComponent<Canvas>().enabled = false;
+        
+    }
 
     public void show_end_screen()
     {
         Time.timeScale = 0;
 
-        in_game_ui.instance.GetComponent<Canvas>().enabled = false;
-        GetComponent<Canvas>().enabled = true;
+        //in_game_ui.instance.GetComponent<Canvas>().enabled = false;
+        //GetComponent<Canvas>().enabled = true;
         
         time_text.text = in_game_ui.instance.get_time_survived(in_game_ui.instance.seconds_since_start);
         money_text.text = player.instance.money.ToString();
         enemies_text.text = player.instance.enemies_defeated.ToString();
 
         camera.instance.play_end_music();
+        
+        canvas_control.instance.game_to_upgrades();
     }
+    
+    //THIS MAKES NO SENSE
     
     //overall reset function
     //set player details to current max
@@ -174,8 +181,9 @@ public class upgrades : MonoBehaviour
         //reset spawner
         spawner.instance.reset();
 
+        canvas_control.instance.upgrades_to_game();
         //hide end of run ui
-        GetComponent<Canvas>().enabled = false;
+        //GetComponent<Canvas>().enabled = false;
         
         //next weather
         camera.instance.GetComponentInChildren<weather_machine>().next_state();
