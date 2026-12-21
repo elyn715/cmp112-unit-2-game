@@ -208,7 +208,7 @@ public class sword : MonoBehaviour
                     case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -90); break;
                 }
             }
-            else
+            else if (!is_stabbing && !is_launching)
             {
                 attacking = true;
                 sprite.enabled = true;

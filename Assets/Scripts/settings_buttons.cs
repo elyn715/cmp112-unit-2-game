@@ -55,7 +55,7 @@ public class settings_buttons : MonoBehaviour
         reset_button.interactable = false;
         return_button.interactable = false;
         
-        EventSystem.current.SetSelectedGameObject(yes_button.gameObject);
+        if(canvas_control.instance.use_controller) EventSystem.current.SetSelectedGameObject(yes_button.gameObject);
     }
 
     public void no()
@@ -68,7 +68,7 @@ public class settings_buttons : MonoBehaviour
         reset_button.interactable = true;
         return_button.interactable = true;
         
-        EventSystem.current.SetSelectedGameObject(reset_button.gameObject);
+        if(canvas_control.instance.use_controller) EventSystem.current.SetSelectedGameObject(reset_button.gameObject);
     }
     
     public void return_from_settings()
@@ -109,12 +109,6 @@ public class settings_buttons : MonoBehaviour
         if (!was_opened_by_title)
         {
             Debug.Log("returning to title");
-            /*SceneManager.LoadScene(0);
-
-            //reset and hide stuff
-            upgrades.instance.next_run(true);
-            player.instance.gameObject.SetActive(false);
-            camera.instance.stop_music();*/
 
             //reset and title
             
@@ -125,7 +119,7 @@ public class settings_buttons : MonoBehaviour
         {
             //reset
             player.instance.reset();
-            EventSystem.current.SetSelectedGameObject(reset_button.gameObject);
+            if(canvas_control.instance.use_controller) EventSystem.current.SetSelectedGameObject(reset_button.gameObject);
         }
     }
 }

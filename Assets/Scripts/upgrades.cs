@@ -232,6 +232,8 @@ public class upgrades : MonoBehaviour
     
     private bool buy_upgrade(int price)
     {
+        if(!canvas_control.instance.use_controller) EventSystem.current.SetSelectedGameObject(null);
+        
         if (player.instance.money >= price)
         {
             player.instance.subtract_money(price);
@@ -246,20 +248,23 @@ public class upgrades : MonoBehaviour
 
     private void set_next_selected_button()
     {
-        GameObject current_selected = EventSystem.current.currentSelectedGameObject;
-        foreach (Button button in GetComponentsInChildren<Button>())
+        if (canvas_control.instance.use_controller)
         {
-            if (button.gameObject.activeSelf && button.name != "next_button")
+            GameObject current_selected = EventSystem.current.currentSelectedGameObject;
+            foreach (Button button in GetComponentsInChildren<Button>())
             {
-                EventSystem.current.SetSelectedGameObject(button.gameObject);
-                break;
+                if (button.gameObject.activeSelf && button.name != "next_button")
+                {
+                    EventSystem.current.SetSelectedGameObject(button.gameObject);
+                    break;
+                }
             }
-        }
 
-        //revert to next if no others available
-        if (EventSystem.current.currentSelectedGameObject == current_selected)
-        {
-            EventSystem.current.SetSelectedGameObject(next_button.gameObject);
+            //revert to next if no others available
+            if (EventSystem.current.currentSelectedGameObject == current_selected)
+            {
+                EventSystem.current.SetSelectedGameObject(next_button.gameObject);
+            }
         }
     }
     
@@ -417,12 +422,16 @@ public class upgrades : MonoBehaviour
 
     public void update_multiple_upgrade_buttons(int health, int attack, int potion)
     {
+        Debug.Log("updating multiple upgrade buttons");
         //health
         health_upgrades_used = health;
         if (health_upgrades_used >= total_health_upgrades) health_button.gameObject.SetActive(false);
         else
         {
             health_button.gameObject.SetActive(true);
+            
+            //------------------------------------------------------FIX THIS
+            health_up_price = 5;
             //calculate what the current price should be
             for (int i = 0; i < health_upgrades_used; ++i)
             {
@@ -440,6 +449,8 @@ public class upgrades : MonoBehaviour
         else
         {
             attack_button.gameObject.SetActive(true);
+
+            attack_up_price = 10;
             for (int i = 0; i < attack_upgrades_used; ++i)
             {
                 attack_up_price *= 2;

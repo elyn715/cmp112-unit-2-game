@@ -63,6 +63,11 @@ public class enemy : MonoBehaviour
     public float max_x_vel = 5.0f;
 
     
+    //for spider enemies, start hidden
+    //show once the first position is calculated
+    //to prevent them from briefly appearing in the wrong location
+    private bool spider_enable_pending = false;
+    
     void Start()
     {
         //randomise scale
@@ -75,6 +80,8 @@ public class enemy : MonoBehaviour
             if (random_scale > 1.2f) health *= 2;
         }
 
+        sprite = GetComponentInChildren<SpriteRenderer>();
+        
         start_time = Time.time;
         starting_y = transform.position.y;
         if (type == EnemyType.SPIDER)
@@ -83,7 +90,11 @@ public class enemy : MonoBehaviour
             {
                 if (sprite.gameObject.CompareTag("enemy2_string")) string_sprite = sprite;
             }
-            //Debug.Log("SPIDER SPAWN POS IS " + transform.position);
+
+
+            string_sprite.enabled = false;
+            sprite.enabled = false;
+            spider_enable_pending = true;
         }
 
         rb = GetComponent<Rigidbody2D>();
@@ -91,7 +102,7 @@ public class enemy : MonoBehaviour
         if (type == EnemyType.GUN) GetComponent<BoxCollider2D>().enabled = false;
 
         particles = GetComponent<ParticleSystem>();
-        sprite = GetComponentInChildren<SpriteRenderer>();
+        
 
         spawn_timestamp = Time.time;
         
@@ -168,6 +179,15 @@ public class enemy : MonoBehaviour
                     //move towards player
                     if (!move_wait) StartCoroutine(move_spider());
                 }
+
+
+                if (spider_enable_pending)
+                {
+                    string_sprite.enabled = true;
+                    sprite.enabled = true;
+                    spider_enable_pending = false;
+                }
+                
                 break;
             
             case EnemyType.GUN:

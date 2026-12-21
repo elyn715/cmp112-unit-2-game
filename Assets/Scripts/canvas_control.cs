@@ -1,5 +1,6 @@
 using System;
 using NUnit.Framework;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -59,12 +60,10 @@ public class canvas_control : MonoBehaviour
         pause_buttons.instance.gameObject.SetActive(false);
         upgrades.instance.gameObject.SetActive(false);
         ending_buttons.instance.gameObject.SetActive(false);
-        
-        //in_game_ui.instance.GetComponent<Canvas>().enabled = false;
         in_game_ui.instance.gameObject.SetActive(false);
 
         Debug.Log("selected set to title from init");
-        EventSystem.current.SetSelectedGameObject(title_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
 
         can_pause = false;
         player.instance.input.enabled = false;
@@ -80,11 +79,6 @@ public class canvas_control : MonoBehaviour
 
     [SerializeField] private bool can_pause = false;
 
-    private void Update()
-    {
-        //Debug.Log("selected is " + EventSystem.current.currentSelectedGameObject.name);
-    }
-
     void OnPause(InputValue value)
     {
         if (can_pause)
@@ -99,7 +93,7 @@ public class canvas_control : MonoBehaviour
         tutorial_buttons.instance.gameObject.SetActive(true);
         
         Debug.Log("selected set to tutorial from title to tutorial");
-        EventSystem.current.SetSelectedGameObject(tutorial_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(tutorial_start_button);
     }
 
     public void title_to_game()
@@ -123,7 +117,7 @@ public class canvas_control : MonoBehaviour
         player.instance.input.enabled = true;
         
         Debug.Log("selected set to null from title to game");
-        EventSystem.current.SetSelectedGameObject(null);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void tutorial_to_game()
@@ -148,7 +142,7 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set to null from tutorial to game");
-        EventSystem.current.SetSelectedGameObject(null);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void title_to_settings()
@@ -158,7 +152,7 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set to settings from title to settings");
-        EventSystem.current.SetSelectedGameObject(settings_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(settings_start_button);
     }
 
     public void settings_to_title()
@@ -167,7 +161,7 @@ public class canvas_control : MonoBehaviour
         title_buttons.instance.gameObject.SetActive(true);
         
         Debug.Log("selected set to title from settings to title");
-        EventSystem.current.SetSelectedGameObject(title_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
 
         //awake_init_pending = true;
         in_game_ui.instance.gameObject.SetActive(false);
@@ -203,7 +197,7 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set to pause from game to pause");
-        EventSystem.current.SetSelectedGameObject(pause_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(pause_start_button);
     }
 
     public void pause_to_settings()
@@ -212,7 +206,7 @@ public class canvas_control : MonoBehaviour
         settings_buttons.instance.gameObject.SetActive(true);
         
         Debug.Log("selected set to settings from pause to settings");
-        EventSystem.current.SetSelectedGameObject(settings_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(settings_start_button);
     }
 
     public void settings_to_pause()
@@ -221,7 +215,7 @@ public class canvas_control : MonoBehaviour
         pause_buttons.instance.gameObject.SetActive(true);
         
         Debug.Log("selected set to pause from settings to pause");
-        EventSystem.current.SetSelectedGameObject(pause_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(pause_start_button);
     }
 
     public void pause_to_title()
@@ -252,7 +246,7 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set to start from pause to title");
-        EventSystem.current.SetSelectedGameObject(title_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
 
         //awake_init_pending = true;
     }
@@ -268,7 +262,7 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set to null from pause to game");
-        EventSystem.current.SetSelectedGameObject(null);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void game_to_upgrades()
@@ -282,7 +276,8 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set to upgrade from game to upgrade");
-        EventSystem.current.SetSelectedGameObject(upgrade_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(upgrade_start_button);
+        else EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void upgrades_to_game()
@@ -312,7 +307,7 @@ public class canvas_control : MonoBehaviour
 
         
         Debug.Log("selected set to null from upgrades to game");
-        EventSystem.current.SetSelectedGameObject(null);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void game_to_end()
@@ -326,7 +321,7 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set to end from game to end");
-        EventSystem.current.SetSelectedGameObject(end_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(end_start_button);
     }
 
     public void end_to_title()
@@ -354,6 +349,6 @@ public class canvas_control : MonoBehaviour
         
         
         Debug.Log("selected set title from end to title");
-        EventSystem.current.SetSelectedGameObject(title_start_button);
+        if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
     }
 }
