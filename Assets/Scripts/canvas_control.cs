@@ -26,9 +26,16 @@ public class canvas_control : MonoBehaviour
             
             Destroy(gameObject);
         }
-    }
 
+        if (Gamepad.all.Count > 0)
+        {
+            Debug.Log("controller found");
+            use_controller = true;
+        }
+    }
+    
     [NonSerialized] public bool awake_init_pending = false;
+    [NonSerialized] public bool use_controller = false;
     
     //on start, show title, deactivate all others, disable in game
 

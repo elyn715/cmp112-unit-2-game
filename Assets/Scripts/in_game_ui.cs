@@ -34,7 +34,6 @@ public class in_game_ui : MonoBehaviour
         {
             if (bar.CompareTag("health_bar"))
             {
-                //Debug.Log("health bar found");
                 health_bar = bar;
                 foreach (Image img in bar.GetComponentsInChildren<Image>())
                 {
@@ -48,7 +47,6 @@ public class in_game_ui : MonoBehaviour
             }
             else if (bar.CompareTag("enemy_bar"))
             {
-                //Debug.Log("enemy bar found");
                 foreach (Image img in bar.GetComponentsInChildren<Image>())
                 {
                     if (img.CompareTag("bar_front"))
@@ -122,7 +120,6 @@ public class in_game_ui : MonoBehaviour
         seconds_since_start = 0;
         
         StopAllCoroutines();
-        //StartCoroutine(seconds_update());
         timer_start_pending = true;
     }
 

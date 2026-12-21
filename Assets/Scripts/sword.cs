@@ -52,7 +52,7 @@ public class sword : MonoBehaviour
     //could be improved by holding v, having to hold down any 1 or 2 directional keys, then releasing v
     public bool can_teleport = false;
     [NonSerialized] public bool teleport_started = false;
-    public float teleport_time_limit = 3.0f;
+    //public float teleport_time_limit = 3.0f;
     //add a cooldown
     private bool[] key_states =
     {
@@ -66,14 +66,114 @@ public class sword : MonoBehaviour
     private bool teleport_ready = false;
     private int teleport_direction = 0;
     public float teleport_range = 8.0f;
-    
-    void OnAttack()
+
+    private bool check_controller_for_launch()
     {
-        //Debug.Log("attacking");
+        if (canvas_control.instance.use_controller) return Gamepad.current.leftStick.up.isPressed || Gamepad.current.dpad.up.isPressed;
+        return false;
+    }
+
+    private bool check_controller_for_stab()
+    {
+        if (canvas_control.instance.use_controller)
+            return Gamepad.current.leftStick.left.isPressed ||
+                   Gamepad.current.dpad.left.isPressed ||
+                   Gamepad.current.leftStick.right.isPressed ||
+                   Gamepad.current.dpad.right.isPressed;
+        return false;
+    }
+
+    private bool check_controller_for_spinstart()
+    {
+        if (canvas_control.instance.use_controller) return Gamepad.current.buttonWest.wasReleasedThisFrame;
+        return false;
+    }
+
+    private void check_controller_for_teleport_dir()
+    {
+        if (canvas_control.instance.use_controller)
+        {
+            if (Gamepad.current.leftStick.up.wasPressedThisFrame ||
+                Gamepad.current.dpad.up.wasPressedThisFrame)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 0);
+                teleport_selection_horizontal_change_pending = true;
+            }
+            else if (Gamepad.current.leftStick.down.wasPressedThisFrame ||
+                     Gamepad.current.dpad.down.wasPressedThisFrame)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 180);
+                teleport_selection_horizontal_change_pending = true;
+            }
+            else if ((Gamepad.current.leftStick.left.wasPressedThisFrame ||
+                     Gamepad.current.dpad.left.wasPressedThisFrame) && teleport_selection_horizontal_change_pending)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 90);
+                teleport_selection_horizontal_change_pending = false;
+            }
+            else if ((Gamepad.current.leftStick.right.wasPressedThisFrame ||
+                      Gamepad.current.dpad.right.wasPressedThisFrame) && teleport_selection_horizontal_change_pending)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 270);
+                teleport_selection_horizontal_change_pending = false;
+            }
+        }
+    }
+
+    private bool check_controller_for_teleport_start()
+    {
+        if (canvas_control.instance.use_controller) return Gamepad.current.rightShoulder.isPressed;
+        return false;
+    }
+    
+    private void check_controller_for_teleport_keystate()
+    {
+        if (canvas_control.instance.use_controller)
+        {
+            key_states[0] = (Gamepad.current.leftStick.up.isPressed || Gamepad.current.dpad.up.isPressed);
+            key_states[1] = (Gamepad.current.leftStick.down.isPressed || Gamepad.current.dpad.down.isPressed);
+            key_states[2] = (Gamepad.current.leftStick.left.isPressed || Gamepad.current.dpad.left.isPressed);
+            key_states[3] = (Gamepad.current.leftStick.right.isPressed || Gamepad.current.dpad.right.isPressed);
+        }
+    }
+
+    private bool check_controller_for_teleport_keyup()
+    {
+        if (canvas_control.instance.use_controller)
+        {
+            return !Gamepad.current.leftStick.up.isPressed &&
+                    !Gamepad.current.dpad.up.isPressed &&
+                    !Gamepad.current.leftStick.down.isPressed &&
+                    !Gamepad.current.dpad.down.isPressed &&
+                    !Gamepad.current.leftStick.left.isPressed &&
+                    !Gamepad.current.dpad.left.isPressed &&
+                    !Gamepad.current.leftStick.right.isPressed &&
+                    !Gamepad.current.dpad.right.isPressed;
+        }
+        return false;
+    }
+
+    private bool check_controller_for_spinwait_down()
+    {
+        if (canvas_control.instance.use_controller) return Gamepad.current.buttonWest.isPressed;
+        return false;
+    }
+
+    private bool check_controller_for_spinwait_up()
+    {
+        if (canvas_control.instance.use_controller) return !Gamepad.current.buttonWest.isPressed;
+        return false;
+    }
+    
+    
+    
+    public void attack()
+    {
+        Debug.Log("attacking");
         if (!attacking)
         {
             //check launch first
-            if (can_launch && !is_launching && Keyboard.current.upArrowKey.isPressed)
+            if (can_launch && !is_launching && (Keyboard.current.upArrowKey.isPressed || check_controller_for_launch()))
             {
                 player.instance.airbourne = true;
                 is_launching = true;
@@ -88,7 +188,10 @@ public class sword : MonoBehaviour
                     case FacingDir.RIGHT: transform.eulerAngles = new Vector3(0, 0, -90); break;
                 }
             }
-            else if (can_stab && !is_stabbing && (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.rightArrowKey.isPressed))
+            else if (can_stab && !is_stabbing &&
+                     (Keyboard.current.leftArrowKey.isPressed ||
+                      Keyboard.current.rightArrowKey.isPressed ||
+                      check_controller_for_stab()))
             {
                 is_stabbing = true;
                 stab_start_time = Time.time;
@@ -131,8 +234,9 @@ public class sword : MonoBehaviour
         }
     }
 
-    void OnTeleport(InputValue value)
+    public void teleport()
     {
+        Debug.Log("teleport pressed");
         if (can_teleport)
         {
             teleport_started = true;
@@ -168,11 +272,13 @@ public class sword : MonoBehaviour
         flash_wait = false;
     }
 
+    private bool teleport_selection_horizontal_change_pending = false;
+    
     void Update()
     {
         if (spin_ready)
         {
-            if (Keyboard.current.zKey.wasReleasedThisFrame)
+            if (Keyboard.current.zKey.wasReleasedThisFrame || check_controller_for_spinstart())
             {
                 spin_ready = false;
                 is_sword_spinning = true;
@@ -203,24 +309,30 @@ public class sword : MonoBehaviour
             if (Keyboard.current.upArrowKey.wasPressedThisFrame)
             {
                 transform.eulerAngles = new Vector3(0, 0, 0);
+                teleport_selection_horizontal_change_pending = true;
             }
             else if (Keyboard.current.downArrowKey.wasPressedThisFrame)
             {
                 transform.eulerAngles = new Vector3(0, 0, 180);
+                teleport_selection_horizontal_change_pending = true;
             }
-            else if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
+            else if (Keyboard.current.leftArrowKey.wasPressedThisFrame && teleport_selection_horizontal_change_pending)
             {
                 transform.eulerAngles = new Vector3(0, 0, 90);
+                teleport_selection_horizontal_change_pending = false;
             }
-            else if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
+            else if (Keyboard.current.rightArrowKey.wasPressedThisFrame && teleport_selection_horizontal_change_pending)
             {
-                transform.eulerAngles = new Vector3(0, 0, 90);
+                transform.eulerAngles = new Vector3(0, 0, 270);
+                teleport_selection_horizontal_change_pending = false;
             }
+            
+            check_controller_for_teleport_dir();
             
             //if v is released, cancel teleport
             //else check arrow keys
             //the last one to be released will be used
-            if (Keyboard.current.vKey.isPressed)
+            if (Keyboard.current.vKey.isPressed || check_controller_for_teleport_start())
             {
                 Debug.Log("started, v held");
                 if (!direction_key_pressed)
@@ -230,6 +342,7 @@ public class sword : MonoBehaviour
                     key_states[1] = Keyboard.current.downArrowKey.isPressed;
                     key_states[2] = Keyboard.current.leftArrowKey.isPressed;
                     key_states[3] = Keyboard.current.rightArrowKey.isPressed;
+                    check_controller_for_teleport_keystate();
 
                     if (key_states[0] || key_states[1] || key_states[2] || key_states[3]) direction_key_pressed = true;
                 }
@@ -241,7 +354,8 @@ public class sword : MonoBehaviour
                     if (!Keyboard.current.upArrowKey.isPressed &&
                         !Keyboard.current.downArrowKey.isPressed &&
                         !Keyboard.current.leftArrowKey.isPressed &&
-                        !Keyboard.current.rightArrowKey.isPressed)
+                        !Keyboard.current.rightArrowKey.isPressed &&
+                        !check_controller_for_teleport_keyup())
                     {
                         Debug.Log("all keys released");
                         int direction_to_use = 0;
@@ -307,12 +421,12 @@ public class sword : MonoBehaviour
 
         if (can_sword_spin && spin_waiting)
         {
-            if (Keyboard.current.zKey.isPressed && Time.time >= spin_hold_start_time + sword_spin_wait)
+            if ((Keyboard.current.zKey.isPressed || check_controller_for_spinwait_down()) && Time.time >= spin_hold_start_time + sword_spin_wait)
             {
                 spin_ready = true;
                 spin_waiting = false;
             }
-            else if(!Keyboard.current.zKey.isPressed) spin_waiting = false;
+            else if(!Keyboard.current.zKey.isPressed && check_controller_for_spinwait_up()) spin_waiting = false;
         }
 
         if (is_sword_spinning)
@@ -332,6 +446,9 @@ public class sword : MonoBehaviour
                 
                 //reset scale
                 transform.localScale -= new Vector3(0.0f, length_increase, 0.0f);
+                
+                //reset colour
+                player.instance.sprite.color = original_player_colour;
             }
         }
         

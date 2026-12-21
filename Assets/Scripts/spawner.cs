@@ -174,7 +174,7 @@ public class spawner : MonoBehaviour
     void Update()
     {
         //spawn enemy every interval
-        //if (!waiting) StartCoroutine(spawn_enemy());
+        if (!waiting) StartCoroutine(spawn_enemy());
 
         if (!enemy2_waiting) StartCoroutine(spawn_enemy2());
 

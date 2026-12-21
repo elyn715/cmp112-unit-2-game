@@ -154,7 +154,7 @@ MonoBehaviour:
   upwards_force: 400
   string_speed: 25
   move_interval: 1
-  move_force: 400
+  move_force: 600
   shot_rate: 0
   initial_ascent_speed: 5
   bullet: {fileID: 0}

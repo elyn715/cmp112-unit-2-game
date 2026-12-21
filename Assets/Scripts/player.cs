@@ -90,10 +90,8 @@ public class player : MonoBehaviour
             //save game
             Debug.Log("target met");
             Time.timeScale = 0;
-            //in_game_ui.instance.GetComponent<Canvas>().enabled = false;
 
             ending_buttons.instance.update_details();
-            //ending_buttons.instance.GetComponent<Canvas>().enabled = true;
             camera.instance.play_win_music();
             
             save_data.instance.save_player_data();
@@ -140,7 +138,6 @@ public class player : MonoBehaviour
 
     void OnMove(InputValue value)
     {
-        //Debug.Log("player move");
         move_x = value.Get<Vector2>().x;
         if(move_x < 0)
         {
@@ -209,18 +206,46 @@ public class player : MonoBehaviour
             dodge_start_x = transform.position.x;
         }
     }
+    
+    void OnAttack()
+    {
+        sword.attack();
+    }
+    
+    void OnTeleport(InputValue value)
+    {
+        sword.teleport();
+    }
 
+
+    private bool check_controller_for_unspeed()
+    {
+        if (canvas_control.instance.use_controller) return Gamepad.current.leftTrigger.wasReleasedThisFrame;
+        return false;
+    }
+
+    private bool check_controller_for_ground_pound()
+    {
+        if (canvas_control.instance.use_controller) return Gamepad.current.leftStick.down.wasPressedThisFrame ||
+                                                           Gamepad.current.dpad.down.wasPressedThisFrame;
+        return false;
+    }
+    
+    
+    
     void Update()
     {
         //unspeed
-        if (can_sprint && speed_mod != 0 && Keyboard.current.leftCtrlKey.wasReleasedThisFrame)
+        if (can_sprint && speed_mod != 0 &&
+            (Keyboard.current.leftCtrlKey.wasReleasedThisFrame || check_controller_for_unspeed()))
         {
             speed_mod = 1.0f;
             particles.Stop();
         }
         
         //ground pound
-        if (can_ground_pound && airbourne && Keyboard.current.downArrowKey.wasPressedThisFrame && !is_ground_pounding)
+        if (can_ground_pound && airbourne &&
+            (Keyboard.current.downArrowKey.wasPressedThisFrame || check_controller_for_ground_pound()) && !is_ground_pounding)
         {
             is_ground_pounding = true;
         }

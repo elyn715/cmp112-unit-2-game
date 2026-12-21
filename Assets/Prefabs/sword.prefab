@@ -359,6 +359,9 @@ MonoBehaviour:
   launch_speed: 20
   launch_knockback: 400
   launch_height: 3
+  can_teleport: 0
+  teleport_time_limit: 3
+  teleport_range: 8
 --- !u!114 &-8187673046201404776
 MonoBehaviour:
   m_ObjectHideFlags: 0

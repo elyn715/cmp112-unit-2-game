@@ -45,6 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f47a503522a3c047a3afdde4ae52075, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  input: {fileID: -944628639613478452, guid: 2dc53ef6e3057a64591177350faa38de, type: 3}
+  can_pause: 0
 --- !u!114 &-3718968013754147703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72,6 +74,6 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: 359f443f-a665-4afb-91b0-4b44592cfab5
+  m_DefaultActionMap: UI
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}

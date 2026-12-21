@@ -15,7 +15,5 @@ public class tutorial_buttons : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        
-        //GetComponent<Canvas>().enabled = false;
     }
 }

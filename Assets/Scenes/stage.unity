@@ -4389,7 +4389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1695240236}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &1173210142
@@ -5115,6 +5115,11 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &1695240236 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 178846067241496826, guid: 89506cff7e6d4d74eb2592b03890fb2c, type: 3}
+  m_PrefabInstance: {fileID: 850872649}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1704424857
 GameObject:
   m_ObjectHideFlags: 0
