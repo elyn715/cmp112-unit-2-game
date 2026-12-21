@@ -51,7 +51,7 @@ public class title_buttons : MonoBehaviour
         {
             //go straight to game
             canvas_control.instance.title_to_game();
-            start_game();
+            //start_game();
         }
     }
     

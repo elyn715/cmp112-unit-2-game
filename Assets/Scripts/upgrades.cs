@@ -1,6 +1,8 @@
 using System;
 using TMPro;
+using UnityEditor.PackageManager;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -27,7 +29,11 @@ public class upgrades : MonoBehaviour
         //set button values
         foreach (Button button in GetComponentsInChildren<Button>())
         {
-            if (button.gameObject.CompareTag("health_up"))
+            if (button.name == "next_button")
+            {
+                next_button = button;
+            }
+            else if (button.gameObject.CompareTag("health_up"))
             {
                 button.GetComponentInChildren<TMP_Text>().text = health_up_price.ToString() + " money";
                 health_button = button;
@@ -199,9 +205,11 @@ public class upgrades : MonoBehaviour
         //reset timescale
         //next weather
         
-        //ensure other screens do not show
+        //if full reset is true, this is being used to move from pause to title
+        //otherwise, this is being used from upgrades to game
         
-        SceneManager.LoadScene(0);
+        
+        //SceneManager.LoadScene(0);
         
         full_reset();
 
@@ -213,6 +221,10 @@ public class upgrades : MonoBehaviour
             
             //assuming data saved here
             in_game_ui.instance.saved_text_pending = true;
+        }
+        else
+        {
+            
         }
         
         camera.instance.play_level_music();
@@ -229,6 +241,27 @@ public class upgrades : MonoBehaviour
         }
         return false;
     }
+
+    private Button next_button;
+
+    private void set_next_selected_button()
+    {
+        GameObject current_selected = EventSystem.current.currentSelectedGameObject;
+        foreach (Button button in GetComponentsInChildren<Button>())
+        {
+            if (button.gameObject.activeSelf && button.name != "next_button")
+            {
+                EventSystem.current.SetSelectedGameObject(button.gameObject);
+                break;
+            }
+        }
+
+        //revert to next if no others available
+        if (EventSystem.current.currentSelectedGameObject == current_selected)
+        {
+            EventSystem.current.SetSelectedGameObject(next_button.gameObject);
+        }
+    }
     
 
     //prices will double after purchase if there are further upgrades
@@ -244,6 +277,7 @@ public class upgrades : MonoBehaviour
             {
                 //hide button
                 health_button.gameObject.SetActive(false);
+                set_next_selected_button();
             }
             else
             {
@@ -264,6 +298,7 @@ public class upgrades : MonoBehaviour
             if (attack_upgrades_used >= total_attack_upgrades)
             {
                 attack_button.gameObject.SetActive(false);
+                set_next_selected_button();
             }
             else
             {
@@ -280,6 +315,7 @@ public class upgrades : MonoBehaviour
             //sprint
             player.instance.can_sprint = true;
             sprint_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -289,6 +325,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.knockback_immune = true;
             null_knockback_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -299,6 +336,7 @@ public class upgrades : MonoBehaviour
             //double jump
             player.instance.can_double_jump = true;
             double_jump_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -312,6 +350,7 @@ public class upgrades : MonoBehaviour
             if (potion_upgrades_used >= total_potion_upgrades)
             {
                 more_potions_button.gameObject.SetActive(false);
+                set_next_selected_button();
             }
         }
     }
@@ -322,6 +361,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.can_dodge = true;
             dodge_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -331,6 +371,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.sword.can_sword_spin = true;
             sword_spin_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -340,6 +381,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.can_ground_pound = true;
             ground_pound_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -349,6 +391,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.sword.can_stab = true;
             stab_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -358,6 +401,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.sword.can_launch = true;
             launch_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 
@@ -367,6 +411,7 @@ public class upgrades : MonoBehaviour
         {
             player.instance.sword.can_teleport = true;
             teleport_button.gameObject.SetActive(false);
+            set_next_selected_button();
         }
     }
 

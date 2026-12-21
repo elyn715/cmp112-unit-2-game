@@ -90,8 +90,34 @@ public class spawner : MonoBehaviour
         last_used_right = false;
         interval_increase_waiting = true;
         
+        Debug.Log("before enemy pool reset");
+        foreach (enemy e in FindObjectsByType<enemy>())
+        {
+            if(e.gameObject.activeSelf && e.type == EnemyType.NORMAL) enemy_pool.Release(e);
+        }
         enemy_pool.Clear();
+        foreach (money m in FindObjectsByType<money>())
+        {
+            if(m.gameObject.activeSelf) money_pool.Release(m);
+        }
         money_pool.Clear();
+        
+        //reset bullets
+        foreach (bullet b in FindObjectsByType<bullet>())
+        {
+            Destroy(b.gameObject);
+        }
+        
+        
+        //remove all enemy 2 and 3
+        foreach (enemy enemy in FindObjectsByType<enemy>())
+        {
+            if (enemy.type != EnemyType.NORMAL)
+            {
+                Destroy(enemy.gameObject);
+            }
+        }
+        
         StopAllCoroutines();
         
         StartCoroutine(decrease_interval());

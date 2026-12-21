@@ -21,8 +21,15 @@ public class player : MonoBehaviour
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
-        else Destroy(gameObject);
+        else
+        {
+            Destroy(gameObject);
+        }
+
+        input = GetComponent<PlayerInput>();
     }
+
+    [NonSerialized] public PlayerInput input;
     
     private float move_x;
     private float move_y;
@@ -77,6 +84,9 @@ public class player : MonoBehaviour
     public UnityEvent shake_event;
 
     public int enemy_target_count = 100;
+
+    private Color original_colour;
+    
     
     public void defeat_enemy()
     {
@@ -116,6 +126,8 @@ public class player : MonoBehaviour
         transform.position = start_pos;
         //update ui
         in_game_ui.instance.reset();
+
+        sprite.color = original_colour;
     }
 
     void Start()
@@ -134,6 +146,9 @@ public class player : MonoBehaviour
         in_game_ui.instance.health_text.text = health.ToString();
         in_game_ui.instance.money_text.text = money + " money";
         in_game_ui.instance.potion_text.text = potions + " potions";
+        
+        original_colour = sprite.color;
+        Debug.Log("original colour is " + original_colour);
     }
 
     void OnMove(InputValue value)

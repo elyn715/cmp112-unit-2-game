@@ -19,16 +19,17 @@ public class pause_buttons : MonoBehaviour
 
     public void exit_to_title()
     {
+        canvas_control.instance.pause_to_title();
         //reset stuff
         //show title
-        SceneManager.LoadScene(0);
+        //SceneManager.LoadScene(0);
 
         //reset and hide stuff
         upgrades.instance.next_run(true);
         player.instance.gameObject.SetActive(false);
         camera.instance.stop_music();
 
-        canvas_control.instance.pause_to_title();
+        
     }
 
     public void unpause()

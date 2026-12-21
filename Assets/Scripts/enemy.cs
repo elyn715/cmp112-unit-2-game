@@ -138,7 +138,7 @@ public class enemy : MonoBehaviour
         switch (type)
         {
             case EnemyType.NORMAL:
-                if (player.instance.transform.position.x - transform.position.x > 0) rb.AddForce(new Vector2(speed * speed_mod * Time.deltaTime, 0)); //move right
+                if (player.instance.transform.position.x - transform.position.x >= 0) rb.AddForce(new Vector2(speed * speed_mod * Time.deltaTime, 0)); //move right
                 else rb.AddForce(new Vector2(-speed * speed_mod * Time.deltaTime, 0)); //move left
                 break;
             
