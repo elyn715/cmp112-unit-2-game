@@ -3,24 +3,28 @@ using UnityEngine;
 
 public class bullet : MonoBehaviour
 {
+    //general
     public float speed = 5.0f;
-    [NonSerialized] public Vector2 target;
     public float lifetime = 10.0f;
-    private float spawn_time = 0.0f;
-
+    
+    //direction to move in
+    [NonSerialized] public Vector2 target;
+    
     void Start()
     {
-        spawn_time = Time.time;
+        //destroy if it lives too long, as it likely missed the player
+        Destroy(gameObject, lifetime);
     }
     
     void FixedUpdate()
     {
+        //move towards target
         transform.position += new Vector3(target.x * speed * Time.deltaTime, target.y * speed * Time.deltaTime, 0);
-        if(Time.time > spawn_time + lifetime) Destroy(gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        //delete if it collides with player sword
         if(collision.CompareTag("sword")) Destroy(gameObject);
     }
 }

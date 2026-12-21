@@ -77,6 +77,9 @@ public class enemy : MonoBehaviour
             transform.localScale = new Vector3(random_scale, random_scale, 1);
             speed_mod = max_scale - random_scale + min_scale;
             
+            //check this
+            if (speed_mod < 0.5f) speed_mod = 0.5f;
+            
             if (random_scale > 1.2f) health *= 2;
         }
 
