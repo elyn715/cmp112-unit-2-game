@@ -1,12 +1,7 @@
 using System;
-using NUnit.Framework;
-using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
-using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 
 public class canvas_control : MonoBehaviour
 {

@@ -154,7 +154,7 @@ public class spawner : MonoBehaviour
         }, enemy =>
         {
             enemy.gameObject.SetActive(true);
-            enemy.reset();
+            enemy.reset(enemy_type.health);
 
             enemy.transform.position = get_spawn_position();
 

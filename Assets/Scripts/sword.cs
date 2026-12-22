@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class sword : MonoBehaviour
 {
@@ -23,7 +24,7 @@ public class sword : MonoBehaviour
     private float total_spin_amount = 0.0f;
     private float amount_spun = 0.0f;
     public float length_increase = 0.2f;
-    public float extra_knockback = 200.0f;
+    public float spin_knockback = 300.0f;
     private bool spin_ready = false;
     
     private bool flash_wait = false;
