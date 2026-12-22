@@ -237,6 +237,12 @@ public class canvas_control : MonoBehaviour
 
         //disable player input
         player.instance.input.enabled = false;
+        
+        //play music
+        camera.instance.play_end_music();
+        
+        //stop level
+        Time.timeScale = 0;
     }
 
     public void upgrades_to_game()
