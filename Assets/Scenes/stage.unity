@@ -2450,17 +2450,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6710163481124134815, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
   m_PrefabInstance: {fileID: 5912349892804320600}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &458357852 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 262762845358781048, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
-  m_PrefabInstance: {fileID: 1775845735}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6b571695a45fc045ae6b512641d4fd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1001 &487589482
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4169,6 +4158,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5353316063911773538, guid: 95073ad57011376438e5bb43180b85c0, type: 3}
   m_PrefabInstance: {fileID: 1453719542}
   m_PrefabAsset: {fileID: 0}
+--- !u!223 &1488031410 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 1867631706392237493, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
+  m_PrefabInstance: {fileID: 1775845735}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1488270156 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2988096041982857112, guid: 483a2932b20a9754788a4482915ab7ad, type: 3}
@@ -4656,10 +4650,26 @@ PrefabInstance:
     - target: {fileID: 7823472616458610929, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 458357852}
+      objectReference: {fileID: 311485578}
     - target: {fileID: 7823472616458610929, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: settings
+      value: pause_to_settings
+      objectReference: {fileID: 0}
+    - target: {fileID: 7823472616458610929, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: canvas_control, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8042826961098151332, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 311485578}
+    - target: {fileID: 8042826961098151332, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: pause_to_game
+      objectReference: {fileID: 0}
+    - target: {fileID: 8042826961098151332, guid: a05f4c012b6a2864dbf5a07e62eb16c9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: canvas_control, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6280,6 +6290,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8922307455138246715, guid: 857c163027397c04396b231bfd621dd8, type: 3}
+      propertyPath: pause_screen
+      value: 
+      objectReference: {fileID: 1488031410}
     - target: {fileID: 8922307455138246715, guid: 857c163027397c04396b231bfd621dd8, type: 3}
       propertyPath: end_start_button
       value: 

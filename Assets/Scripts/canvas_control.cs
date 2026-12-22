@@ -32,6 +32,9 @@ public class canvas_control : MonoBehaviour
     public GameObject pause_start_button;
     public GameObject end_start_button;
     
+    //canvases
+    public Canvas pause_screen;
+    
     //pause
     private bool can_pause = false;
     
@@ -40,7 +43,7 @@ public class canvas_control : MonoBehaviour
         //deactivate all canvases other than title
         tutorial_buttons.instance.gameObject.SetActive(false);
         settings_buttons.instance.gameObject.SetActive(false);
-        pause_buttons.instance.gameObject.SetActive(false);
+        pause_screen.gameObject.SetActive(false);
         upgrades.instance.gameObject.SetActive(false);
         ending_buttons.instance.gameObject.SetActive(false);
         in_game_ui.instance.gameObject.SetActive(false);
@@ -151,10 +154,11 @@ public class canvas_control : MonoBehaviour
     public void game_to_pause()
     {
         //show pause, hide game, disable pausing, set selected
-        pause_buttons.instance.gameObject.SetActive(true);
+        pause_screen.gameObject.SetActive(true);
         in_game_ui.instance.gameObject.SetActive(false);
         can_pause = false;
         if(use_controller) EventSystem.current.SetSelectedGameObject(pause_start_button);
+        else EventSystem.current.SetSelectedGameObject(null);
         
         //disable player input and music
         player.instance.input.enabled = false;
@@ -167,23 +171,27 @@ public class canvas_control : MonoBehaviour
     public void pause_to_settings()
     {
         //hide pause, show settings, set selected
-        pause_buttons.instance.gameObject.SetActive(false);
+        pause_screen.gameObject.SetActive(false);
         settings_buttons.instance.gameObject.SetActive(true);
         if(use_controller) EventSystem.current.SetSelectedGameObject(settings_start_button);
+        
+        //set previous screen
+        settings_buttons.instance.was_opened_by_title = false;
     }
 
     public void settings_to_pause()
     {
         //hide settings, show pause, set selected
         settings_buttons.instance.gameObject.SetActive(false);
-        pause_buttons.instance.gameObject.SetActive(true);
+        pause_screen.gameObject.SetActive(true);
         if(use_controller) EventSystem.current.SetSelectedGameObject(pause_start_button);
+        else EventSystem.current.SetSelectedGameObject(null);
     }
 
     public void pause_to_title()
     {
         //hide pause, show title, set selected
-        pause_buttons.instance.gameObject.SetActive(false);
+        pause_screen.gameObject.SetActive(false);
         title_buttons.instance.gameObject.SetActive(true);
         if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
         
@@ -194,13 +202,19 @@ public class canvas_control : MonoBehaviour
     public void pause_to_game()
     {
         //hide pause, show game, enable pausing, set selected
-        pause_buttons.instance.gameObject.SetActive(false);
+        pause_screen.gameObject.SetActive(false);
         in_game_ui.instance.gameObject.SetActive(true);
         can_pause = true;
         if(use_controller) EventSystem.current.SetSelectedGameObject(null);
 
         //enable player input
         player.instance.input.enabled = true;
+        
+        //play music
+        camera.instance.unpause_music();
+        
+        //move level
+        Time.timeScale = 1;
     }
 
     public void game_to_upgrades()
