@@ -7185,6 +7185,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 142638252}
     - target: {fileID: 2053150452051950497, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
+      propertyPath: original_colour.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2053150452051950497, guid: ae8ebfad3381db146bb54ceaad80d13e, type: 3}
       propertyPath: shake_event.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 160002497}

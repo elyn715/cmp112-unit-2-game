@@ -228,13 +228,20 @@ public class upgrades : MonoBehaviour
         camera.instance.play_level_music();
     }
     
+    private void subtract_money(int amount)
+    {
+        //decrease and validate money
+        player.instance.money -= amount;
+        if (player.instance.money < 0) player.instance.money = 0;
+    }
+    
     private bool buy_upgrade(int price)
     {
         if(!canvas_control.instance.use_controller) EventSystem.current.SetSelectedGameObject(null);
         
         if (player.instance.money >= price)
         {
-            player.instance.subtract_money(price);
+            subtract_money(price);
             money_text.text = player.instance.money.ToString();
             ++upgrades_bought;
             return true;

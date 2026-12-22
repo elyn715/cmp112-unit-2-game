@@ -83,6 +83,9 @@ public class canvas_control : MonoBehaviour
         player.instance.reset();
         player.instance.gameObject.SetActive(false);
         
+        //reset ui
+        in_game_ui.instance.reset();
+        
         //reset spawner
         spawner.instance.reset();
         
@@ -143,6 +146,9 @@ public class canvas_control : MonoBehaviour
         //reset player
         player.instance.reset();
         player.instance.gameObject.SetActive(false);
+        
+        //reset ui
+        in_game_ui.instance.reset();
         
         //reset spawner
         spawner.instance.reset();
@@ -243,6 +249,9 @@ public class canvas_control : MonoBehaviour
         player.instance.reset();
         player.instance.input.enabled = true;
         
+        //reset ui
+        in_game_ui.instance.reset();
+        
         //reset spawner
         spawner.instance.reset();
         
@@ -267,6 +276,18 @@ public class canvas_control : MonoBehaviour
         
         //disable player input
         player.instance.input.enabled = false;
+        
+        //save data
+        save_data.instance.save_player_data();
+        
+        //play music
+        camera.instance.play_win_music();
+        
+        //update end screen
+        ending_buttons.instance.update_details();
+        
+        //stop level
+        Time.timeScale = 0;
     }
 
     public void end_to_title()

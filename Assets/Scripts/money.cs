@@ -38,8 +38,9 @@ public class money : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("player"))
         {
-            //give player the money
-            player.instance.increase_money();
+            //give player the money, update ui
+            ++player.instance.money;
+            in_game_ui.instance.update_money_potions();
             
             //delete
             spawner.instance.money_pool.Release(this);

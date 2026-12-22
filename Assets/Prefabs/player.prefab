@@ -202,24 +202,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   speed: 5
   jump: 6
+  wall_jump_window: 0
   attack: 1
   max_health: 50
   health: 50
-  sprite: {fileID: 1566973169461660534}
-  deaths: 0
   money: 0
   max_potions: 1
   potions: 1
-  can_sprint: 0
-  knockback_immune: 0
-  can_double_jump: 0
-  can_dodge: 0
-  dodge_cooldown: 0.5
-  sharpness: 1.2
-  can_ground_pound: 0
-  ground_pound_speed: 15
-  ground_pound_knockback: 300
-  ground_pound_radius: 3
+  original_colour: {r: 0, g: 0.15686275, b: 1, a: 1}
+  sprite: {fileID: 1566973169461660534}
   shake_event:
     m_PersistentCalls:
       m_Calls:
@@ -237,7 +228,16 @@ MonoBehaviour:
         m_CallState: 2
   enemy_target_count: 200
   footstep_interval: 0.2
-  wall_jump_window: 0
+  can_sprint: 0
+  knockback_immune: 0
+  can_double_jump: 0
+  can_dodge: 0
+  dodge_cooldown: 0.5
+  dodge_sharpness: 1.2
+  can_ground_pound: 0
+  ground_pound_speed: 15
+  ground_pound_knockback: 300
+  ground_pound_radius: 3
 --- !u!61 &526719723904343203
 BoxCollider2D:
   m_ObjectHideFlags: 0
