@@ -3545,23 +3545,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5353316063911773538, guid: 95073ad57011376438e5bb43180b85c0, type: 3}
   m_PrefabInstance: {fileID: 942742951}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &970672491 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4146519926980061156, guid: 0133098362e6aee4fb9221b6e877b49d, type: 3}
-  m_PrefabInstance: {fileID: 8147354138639766847}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &970672497
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 970672491}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60cb80202928940419dc3be0d35c8469, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ending_buttons
 --- !u!1001 &998636890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7622,10 +7605,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4146519926980061156, guid: 0133098362e6aee4fb9221b6e877b49d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 970672497}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0133098362e6aee4fb9221b6e877b49d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

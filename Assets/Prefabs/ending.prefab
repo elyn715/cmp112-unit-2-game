@@ -619,6 +619,7 @@ GameObject:
   - component: {fileID: 5166352816293055254}
   - component: {fileID: 2946243228202820183}
   - component: {fileID: 9050066477597023005}
+  - component: {fileID: -6010798168092651781}
   m_Layer: 5
   m_Name: ending
   m_TagString: Untagged
@@ -715,6 +716,21 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &-6010798168092651781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4146519926980061156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60cb80202928940419dc3be0d35c8469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ending_buttons
+  deaths_text: {fileID: 7207558657217764801}
+  upgrades_text: {fileID: 483692371446914434}
+  time_text: {fileID: 365873752265932887}
 --- !u!1 &5969696974763776283
 GameObject:
   m_ObjectHideFlags: 0

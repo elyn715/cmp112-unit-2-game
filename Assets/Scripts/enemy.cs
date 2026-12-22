@@ -426,7 +426,7 @@ public class enemy : MonoBehaviour
                     transform.position += new Vector3(1, 0, 0);
                     rb.AddForce(new Vector2(player.instance.ground_pound_knockback, 0));
                 }
-}
+            }
         }
     }
 }
