@@ -6294,6 +6294,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1488031410}
     - target: {fileID: 8922307455138246715, guid: 857c163027397c04396b231bfd621dd8, type: 3}
+      propertyPath: tutorial_screen
+      value: 
+      objectReference: {fileID: 2137898736}
+    - target: {fileID: 8922307455138246715, guid: 857c163027397c04396b231bfd621dd8, type: 3}
       propertyPath: end_start_button
       value: 
       objectReference: {fileID: 1840527302}

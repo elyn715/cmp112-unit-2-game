@@ -34,6 +34,7 @@ public class canvas_control : MonoBehaviour
     
     //canvases
     public Canvas pause_screen;
+    public Canvas tutorial_screen;
     
     //pause
     private bool can_pause = false;
@@ -41,7 +42,7 @@ public class canvas_control : MonoBehaviour
     void Start()
     {
         //deactivate all canvases other than title
-        tutorial_buttons.instance.gameObject.SetActive(false);
+        tutorial_screen.gameObject.SetActive(false);
         settings_buttons.instance.gameObject.SetActive(false);
         pause_screen.gameObject.SetActive(false);
         upgrades.instance.gameObject.SetActive(false);
@@ -101,7 +102,7 @@ public class canvas_control : MonoBehaviour
     {
         //hide title, show tutorial, set selected
         title_buttons.instance.gameObject.SetActive(false);
-        tutorial_buttons.instance.gameObject.SetActive(true);
+        tutorial_screen.gameObject.SetActive(true);
         if(use_controller) EventSystem.current.SetSelectedGameObject(tutorial_start_button);
     }
 
@@ -120,7 +121,7 @@ public class canvas_control : MonoBehaviour
     public void tutorial_to_game()
     {
         //hide tutorial, show game, enable pausing, set selected
-        tutorial_buttons.instance.gameObject.SetActive(false);
+        tutorial_screen.gameObject.SetActive(false);
         in_game_ui.instance.gameObject.SetActive(true);
         can_pause = true;
         if(use_controller) EventSystem.current.SetSelectedGameObject(null);
