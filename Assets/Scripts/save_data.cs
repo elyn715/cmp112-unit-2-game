@@ -200,6 +200,8 @@ public class save_data : MonoBehaviour
         PlayerPrefs.SetInt("stab", Convert.ToInt16(data.stab));
         PlayerPrefs.SetInt("teleport", Convert.ToInt16(data.teleport));
         PlayerPrefs.SetInt("data_saved", Convert.ToInt16(data.data_saved));
+
+        in_game_ui.instance.show_saved();
         
         Debug.Log("player data saved.");
     }

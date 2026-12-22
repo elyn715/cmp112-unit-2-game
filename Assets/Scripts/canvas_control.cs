@@ -234,7 +234,6 @@ public class canvas_control : MonoBehaviour
         
         //save data
         save_data.instance.save_player_data();
-        in_game_ui.instance.saved_text_pending = true;
         
         //next weather and music
         camera.instance.play_level_music();

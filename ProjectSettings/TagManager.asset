@@ -27,7 +27,6 @@ TagManager:
   - title
   - pause
   - health_bar
-  - bar_front
   - enemy_bar
   - settings
   - tutorial

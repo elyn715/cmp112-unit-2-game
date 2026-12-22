@@ -218,7 +218,7 @@ public class upgrades : MonoBehaviour
             title_buttons.instance.ignore_reload = true;
             
             //assuming data saved here
-            in_game_ui.instance.saved_text_pending = true;
+            in_game_ui.instance.show_saved();
         }
         else
         {
