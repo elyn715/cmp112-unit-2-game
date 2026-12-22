@@ -345,12 +345,13 @@ MonoBehaviour:
   start_angle: 0
   end_angle: 1
   speed: 20
+  sprite: {fileID: 2072126449705010925}
   can_sword_spin: 0
   sword_spin_wait: 1
   spin_speed: 30
   spin_rotations: 3
   length_increase: 0.2
-  extra_knockback: 200
+  spin_knockback: 300
   can_stab: 0
   stab_speed: 10
   stab_sharpness: 1
