@@ -4,16 +4,20 @@ using UnityEngine;
 
 public class money : MonoBehaviour
 {
+    //movement
+    public float speed = 0.1f;
     public float lerp_delay = 1.0f;
     private bool can_move = false;
-    public float speed = 0.1f;
     
+    //wait before moving to player
     IEnumerator delay_lerp_move()
     {
+        //wait
         yield return new WaitForSeconds(lerp_delay);
         can_move = true;
     }
 
+    //start waiting
     public void start_delay()
     {
         can_move = false;
@@ -24,7 +28,7 @@ public class money : MonoBehaviour
     {
         if (can_move)
         {
-            //prevent interference from the physics system
+            //prevent interference from the physics system, move towards player
             GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
             transform.position = new Vector3(Mathf.Lerp(transform.position.x, player.instance.transform.position.x, speed),  Mathf.Lerp(transform.position.y, player.instance.transform.position.y, speed), 0);
         }
@@ -34,9 +38,13 @@ public class money : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("player"))
         {
+            //give player the money
             player.instance.increase_money();
+            
+            //delete
             spawner.instance.money_pool.Release(this);
             
+            //play sound
             camera.instance.play_money();
         }
     }
