@@ -54,6 +54,8 @@ public class canvas_control : MonoBehaviour
         //disable pause and player input
         can_pause = false;
         player.instance.input.enabled = false;
+        player.instance.gameObject.SetActive(false);
+        Time.timeScale = 0;
     }
 
     //pause

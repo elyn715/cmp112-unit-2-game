@@ -4534,7 +4534,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa13cc1d9183c19428b8101c08b8c257, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  ignore_reload: 0
 --- !u!1001 &1775845735
 PrefabInstance:
   m_ObjectHideFlags: 0
