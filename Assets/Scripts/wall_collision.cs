@@ -4,9 +4,7 @@ public class wall_collision : MonoBehaviour
 {
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("sword"))
-        {
-            player.instance.sword.cancel_attack();
-        }
+        //stop attack if sword collides with wall
+        if (collision.CompareTag("sword")) player.instance.sword.cancel_attack();
     }
 }

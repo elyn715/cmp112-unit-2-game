@@ -33,6 +33,7 @@ TagManager:
   - player_sfx
   - enemy_sfx
   - music
+  - next_run
   layers:
   - Default
   - TransparentFX

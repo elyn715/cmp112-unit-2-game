@@ -400,7 +400,6 @@ public class sword : MonoBehaviour
         //spin charging
         if (can_sword_spin && spin_waiting)
         {
-            Debug.Log((!Keyboard.current.zKey.isPressed).ToString()  + (check_controller_for_spinwait_up()).ToString());
             if ((Keyboard.current.zKey.isPressed || check_controller_for_spinwait_down()) && Time.time >= spin_hold_start_time + sword_spin_wait)
             {
                 //attack held for long enough, spin ready

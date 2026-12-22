@@ -17,6 +17,7 @@ public class upgrades : MonoBehaviour
         }
         else Destroy(gameObject);
         
+        //save text
         foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>())
         {
             if (text.name == "time_num_text") time_text = text;
@@ -24,10 +25,10 @@ public class upgrades : MonoBehaviour
             if(text.name == "enemies_num_text") enemies_text = text;
         }
         
-        //set button values
+        //save buttons and set text
         foreach (Button button in GetComponentsInChildren<Button>())
         {
-            if (button.name == "next_button")
+            if (button.CompareTag("next_run"))
             {
                 next_button = button;
             }
@@ -98,6 +99,7 @@ public class upgrades : MonoBehaviour
     private TMP_Text money_text;
     private TMP_Text enemies_text;
 
+    private Button next_button;
     [NonSerialized] public Button health_button;
     [NonSerialized] public Button attack_button;
     //hold control to sprint
@@ -148,14 +150,12 @@ public class upgrades : MonoBehaviour
 
     public void show_end_screen()
     {
-        Time.timeScale = 0;
-        
+        //update text
         time_text.text = in_game_ui.instance.get_time_survived(in_game_ui.instance.seconds_since_start);
         money_text.text = player.instance.money.ToString();
         enemies_text.text = player.instance.enemies_defeated.ToString();
-
-        camera.instance.play_end_music();
         
+        //show screen
         canvas_control.instance.game_to_upgrades();
     }
     
@@ -166,12 +166,15 @@ public class upgrades : MonoBehaviour
         if (player.instance.money < 0) player.instance.money = 0;
     }
     
+    //check if player has the money to buy something
     private bool buy_upgrade(int price)
     {
+        //clear selected if no controller is in use
         if(!canvas_control.instance.use_controller) EventSystem.current.SetSelectedGameObject(null);
         
         if (player.instance.money >= price)
         {
+            //take player money and update text
             subtract_money(price);
             money_text.text = player.instance.money.ToString();
             ++upgrades_bought;
@@ -180,16 +183,17 @@ public class upgrades : MonoBehaviour
         return false;
     }
 
-    private Button next_button;
-
+    //set the next button to be selected when using a controller
     private void set_next_selected_button()
     {
         if (canvas_control.instance.use_controller)
         {
+            //save current selected
             GameObject current_selected = EventSystem.current.currentSelectedGameObject;
             foreach (Button button in GetComponentsInChildren<Button>())
             {
-                if (button.gameObject.activeSelf && button.name != "next_button")
+                //select the next active button that is not the next button
+                if (button.gameObject.activeSelf && button.CompareTag("next_run"))
                 {
                     EventSystem.current.SetSelectedGameObject(button.gameObject);
                     break;
@@ -197,29 +201,27 @@ public class upgrades : MonoBehaviour
             }
 
             //revert to next if no others available
-            if (EventSystem.current.currentSelectedGameObject == current_selected)
-            {
-                EventSystem.current.SetSelectedGameObject(next_button.gameObject);
-            }
+            if (EventSystem.current.currentSelectedGameObject == current_selected) EventSystem.current.SetSelectedGameObject(next_button.gameObject);
         }
     }
-    
 
     //prices will double after purchase if there are further upgrades
     public void buy_health()
     {
+        //if player has enough money
         if (buy_upgrade(health_up_price))
         {
-            //increase player health
+            //give player upgrade
             player.instance.max_health += 50;
             ++health_upgrades_used;
             
+            //hide button if all upgrades purchased
             if (health_upgrades_used >= total_health_upgrades)
             {
-                //hide button
                 health_button.gameObject.SetActive(false);
                 set_next_selected_button();
             }
+            //otherwise increase price
             else
             {
                 health_up_price *= 2;
@@ -230,17 +232,20 @@ public class upgrades : MonoBehaviour
     
     public void buy_attack()
     {
+        //if player has enough money
         if (buy_upgrade(attack_up_price))
         {
-            //increase attack
+            //give player upgrade
             ++player.instance.attack;
             ++attack_upgrades_used;
             
+            //hide button if all upgrades purchased
             if (attack_upgrades_used >= total_attack_upgrades)
             {
                 attack_button.gameObject.SetActive(false);
                 set_next_selected_button();
             }
+            //otherwise increase price
             else
             {
                 attack_up_price *= 2;
@@ -251,9 +256,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_sprint()
     {
+        //if player has enough money
         if (buy_upgrade(sprint_price))
         {
-            //sprint
+            //give player upgrade, hide button, set selected for controller
             player.instance.can_sprint = true;
             sprint_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -262,8 +268,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_null_knockback()
     {
+        //if player has enough money
         if (buy_upgrade(null_knockback_price))
         {
+            //give player upgrade, hide button, set selected for controller
             player.instance.knockback_immune = true;
             null_knockback_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -272,9 +280,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_double_jump()
     {
+        //if player has enough money
         if (buy_upgrade(double_jump_price))
         {
-            //double jump
+            //give player upgrade, hide button, set selected for controller
             player.instance.can_double_jump = true;
             double_jump_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -283,11 +292,14 @@ public class upgrades : MonoBehaviour
 
     public void buy_potion()
     {
+        //if player has enough money
         if (buy_upgrade(potion_up_price))
         {
+            //give player upgrade
             ++player.instance.max_potions;
             ++potion_upgrades_used;
             
+            //hide button if all upgrades purchased
             if (potion_upgrades_used >= total_potion_upgrades)
             {
                 more_potions_button.gameObject.SetActive(false);
@@ -298,8 +310,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_dodge()
     {
+        //if player has enough money
         if (buy_upgrade(dodge_price))
         {
+            //give player upgrade, hide button, set selected for controller
             player.instance.can_dodge = true;
             dodge_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -308,8 +322,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_sword_spin()
     {
+        //if player has enough money
         if (buy_upgrade(sword_spin_price))
         {
+            //give player upgrade, hide button, set selected for controller
             player.instance.sword.can_sword_spin = true;
             sword_spin_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -318,8 +334,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_ground_pound()
     {
+        //if player has enough money
         if (buy_upgrade(ground_pound_price))
         {
+            //give player upgrade, hide button, set selected for controller
             player.instance.can_ground_pound = true;
             ground_pound_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -328,8 +346,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_stab()
     {
+        //if player has enough money
         if (buy_upgrade(stab_price))
         {
+            //give player upgrade, hide button, set selected for controller
             player.instance.sword.can_stab = true;
             stab_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -338,8 +358,10 @@ public class upgrades : MonoBehaviour
 
     public void buy_launch()
     {
+        //if player has enough money
         if (buy_upgrade(launch_price))
         {
+            //give player upgrade, hide button, set selected for controller
             player.instance.sword.can_launch = true;
             launch_button.gameObject.SetActive(false);
             set_next_selected_button();
@@ -348,25 +370,28 @@ public class upgrades : MonoBehaviour
 
     public void buy_teleport()
     {
+        //if player has enough money
         if (buy_upgrade(teleport_price))
         {
+            //give player upgrade, hide button, set selected for controller
             player.instance.sword.can_teleport = true;
             teleport_button.gameObject.SetActive(false);
             set_next_selected_button();
         }
     }
 
+    //used to update button values for health, attack and potions after loading new player data
     public void update_multiple_upgrade_buttons(int health, int attack, int potion)
     {
         //health
         health_upgrades_used = health;
+        //hide if all upgrades purchased
         if (health_upgrades_used >= total_health_upgrades) health_button.gameObject.SetActive(false);
         else
         {
             health_button.gameObject.SetActive(true);
-            
-            //------------------------------------------------------FIX THIS
             health_up_price = 5;
+            
             //calculate what the current price should be
             for (int i = 0; i < health_upgrades_used; ++i)
             {
@@ -379,22 +404,26 @@ public class upgrades : MonoBehaviour
         
         //attack
         attack_upgrades_used = attack;
+        //hide if all upgrades purchased
         if (attack_upgrades_used >= total_attack_upgrades) attack_button.gameObject.SetActive(false);
         else
         {
             attack_button.gameObject.SetActive(true);
-
             attack_up_price = 10;
+            
+            //calculate what the current price should be
             for (int i = 0; i < attack_upgrades_used; ++i)
             {
                 attack_up_price *= 2;
             }
             
+            //update text
             attack_button.GetComponentInChildren<TMP_Text>().text = attack_up_price.ToString() + " money";
         }
         
         //potions
         potion_upgrades_used = potion;
+        ////hide if all upgrades purchased
         if(potion_upgrades_used >= total_potion_upgrades) more_potions_button.gameObject.SetActive(false);
         else more_potions_button.gameObject.SetActive(true);
     }
