@@ -272,7 +272,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2500b733128a7d94aa55220ff3a3b6fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::settings_buttons
+  volume_slider: {fileID: 7133312365627127510}
   reset_prompt: {fileID: 4194242048418016569}
+  reset_button: {fileID: 709656513712638841}
+  return_button: {fileID: 7900318595409672101}
+  yes_button: {fileID: 2216414546459296898}
+  no_button: {fileID: 986976952781320053}
 --- !u!1 &1041292700658688148
 GameObject:
   m_ObjectHideFlags: 0
