@@ -17,25 +17,16 @@ public class weather_machine : MonoBehaviour
     //rotates between these states, picking a random one from the middle three
     //starts from the middle
     
-    public static weather_machine instance;
-
-    void Awake()
-    {
-        if (!instance)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else Destroy(gameObject);
-    }
-    
+    //states
     public WeatherState weather_state = WeatherState.SUNNY;
-
     private WeatherState last_random_state = WeatherState.SUNNY;
+    
     private ParticleSystem rain;
     
+    //randomise weather
     WeatherState get_random_state()
     {
+        //generate a random state out of sunny, cloudy and rainy until different from the last generated
         int state = (int)last_random_state;
         while (state == (int)last_random_state)
         {
@@ -48,8 +39,11 @@ public class weather_machine : MonoBehaviour
     
     void Start()
     {
+        //get rain particles and set random state
         rain = GetComponent<ParticleSystem>();
         weather_state = get_random_state();
+        
+        //set weather
         switch (weather_state)
         {
             case WeatherState.SUNNY:
@@ -67,13 +61,13 @@ public class weather_machine : MonoBehaviour
         }
     }
     
+    //move to next weather
     public void next_state()
     {
         switch (weather_state)
         {
             case WeatherState.MORNING:
                 //set to one of the next three
-                camera.instance.GetComponent<Camera>().backgroundColor = Color.orange;
                 weather_state = get_random_state();
                 switch (weather_state)
                 {
@@ -91,7 +85,7 @@ public class weather_machine : MonoBehaviour
                 break;
             
             case WeatherState.SUNNY: case WeatherState.CLOUDY: case WeatherState.RAINY:
-                //set to night
+                //set to night, stop rain
                 weather_state = WeatherState.NIGHT;
                 camera.instance.GetComponent<Camera>().backgroundColor = Color.navyBlue;
                 rain.Stop();

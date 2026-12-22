@@ -96,7 +96,7 @@ public class save_data : MonoBehaviour
         }
         else Destroy(gameObject);
     }
-
+    
     //data
     [SerializeField] private PlayerSave data = new PlayerSave();
 

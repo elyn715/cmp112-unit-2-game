@@ -15,6 +15,12 @@ public class title_buttons : MonoBehaviour
         else Destroy(gameObject);
     }
 
+    void Start()
+    {
+        //load data
+        save_data.instance.load_player_data();
+    }
+    
     public void start_button()
     {
         //no data, show tutorial

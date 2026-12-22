@@ -145,21 +145,10 @@ public class upgrades : MonoBehaviour
     public int teleport_price = 4000;
 
     [NonSerialized] public int upgrades_bought = 0;
-    
-    //MAY NEED TO MOVE THIS TO AWAKE
-    void Start()
-    {
-        //hide
-        //GetComponent<Canvas>().enabled = false;
-        
-    }
 
     public void show_end_screen()
     {
         Time.timeScale = 0;
-
-        //in_game_ui.instance.GetComponent<Canvas>().enabled = false;
-        //GetComponent<Canvas>().enabled = true;
         
         time_text.text = in_game_ui.instance.get_time_survived(in_game_ui.instance.seconds_since_start);
         money_text.text = player.instance.money.ToString();
@@ -168,64 +157,6 @@ public class upgrades : MonoBehaviour
         camera.instance.play_end_music();
         
         canvas_control.instance.game_to_upgrades();
-    }
-    
-    //THIS MAKES NO SENSE
-    
-    //overall reset function
-    //set player details to current max
-    //reset enemy pools
-    //this will be used for next run and return to title
-    //trigger reset for in game ui
-    public void full_reset()
-    {
-        //reset player - also resets in game ui
-        player.instance.reset();
-        
-        //reset spawner
-        spawner.instance.reset();
-
-        canvas_control.instance.upgrades_to_game();
-        //hide end of run ui
-        //GetComponent<Canvas>().enabled = false;
-        
-        //next weather
-        camera.instance.GetComponentInChildren<weather_machine>().next_state();
-    }
-    
-    //restart button function
-    public void next_run(bool fullreset = false)
-    {
-        //reset the scene
-        //reset player
-        //reset in game ui
-        //hide self
-        //reset timescale
-        //next weather
-        
-        //if full reset is true, this is being used to move from pause to title
-        //otherwise, this is being used from upgrades to game
-        
-        
-        //SceneManager.LoadScene(0);
-        
-        full_reset();
-
-        if (!fullreset)
-        {
-            //Debug.Log("setting ignore reload");
-            Time.timeScale = 1;
-            //title_buttons.instance.ignore_reload = true;
-            
-            //assuming data saved here
-            in_game_ui.instance.show_saved();
-        }
-        else
-        {
-            
-        }
-        
-        camera.instance.play_level_music();
     }
     
     private void subtract_money(int amount)
@@ -427,7 +358,6 @@ public class upgrades : MonoBehaviour
 
     public void update_multiple_upgrade_buttons(int health, int attack, int potion)
     {
-        Debug.Log("updating multiple upgrade buttons");
         //health
         health_upgrades_used = health;
         if (health_upgrades_used >= total_health_upgrades) health_button.gameObject.SetActive(false);
@@ -442,7 +372,6 @@ public class upgrades : MonoBehaviour
             {
                 health_up_price *= 2;
             }
-            //Debug.Log("updated health cost was " + health_up_price);
             
             //update text
             health_button.GetComponentInChildren<TMP_Text>().text = health_up_price.ToString() + " money";
@@ -460,7 +389,6 @@ public class upgrades : MonoBehaviour
             {
                 attack_up_price *= 2;
             }
-            //Debug.Log("updated attack price was " + attack_up_price);
             
             attack_button.GetComponentInChildren<TMP_Text>().text = attack_up_price.ToString() + " money";
         }

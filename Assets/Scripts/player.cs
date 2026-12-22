@@ -53,7 +53,7 @@ public class player : MonoBehaviour
     public Color original_colour = Color.blue;
     public SpriteRenderer sprite;
     private ParticleSystem particles;
-    [NonSerialized] public sword sword;
+    public sword sword;
     public UnityEvent shake_event;
 
     [NonSerialized] public int deaths = 0;
@@ -117,7 +117,6 @@ public class player : MonoBehaviour
     {
         //get components, set initial values
         rb = GetComponent<Rigidbody2D>();
-        sword = GetComponentInChildren<sword>();
         particles = GetComponent<ParticleSystem>();
         health = max_health;
         potions = max_potions;
@@ -125,11 +124,10 @@ public class player : MonoBehaviour
         sprite.color = original_colour;
         
         //load data
-        save_data.instance.load_player_data();
+        //save_data.instance.load_player_data();
         
         //update ui
-        in_game_ui.instance.update_health_bar();
-        in_game_ui.instance.update_money_potions();
+        in_game_ui.instance.reset();
     }
 
     void OnMove(InputValue value)

@@ -51,7 +51,7 @@ public class canvas_control : MonoBehaviour
 
         //set selected for controller
         if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
-
+        
         //disable pause and player input
         can_pause = false;
         player.instance.input.enabled = false;
