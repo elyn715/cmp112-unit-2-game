@@ -10,7 +10,7 @@ using UnityEngine.UIElements;
 
 public class canvas_control : MonoBehaviour
 {
-    //in charge of canvas active states
+    //in charge of moving between screens
     public static canvas_control instance;
     
     void Awake()
@@ -20,28 +20,16 @@ public class canvas_control : MonoBehaviour
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
-        else
-        {
-            if (instance.awake_init_pending)
-            {
-                Debug.Log("awake init");
-                init();
-                instance.awake_init_pending = false;
-            }
-            
-            Destroy(gameObject);
-        }
+        else Destroy(gameObject);
 
-        if (Gamepad.all.Count > 0)
-        {
-            Debug.Log("controller found");
-            use_controller = true;
-        }
+        //check for controllers
+        if (Gamepad.all.Count > 0) use_controller = true;
     }
     
-    [NonSerialized] public bool awake_init_pending = false;
+    //use controller if one is connected
     [NonSerialized] public bool use_controller = false;
 
+    //first activated button for each screen
     public GameObject title_start_button;
     public GameObject tutorial_start_button;
     public GameObject settings_start_button;
@@ -49,12 +37,12 @@ public class canvas_control : MonoBehaviour
     public GameObject pause_start_button;
     public GameObject end_start_button;
     
-    //on start, show title, deactivate all others, disable in game
-
-    private void init()
+    //pause
+    private bool can_pause = false;
+    
+    void Start()
     {
-        title_buttons.instance.gameObject.SetActive(true);
-        
+        //deactivate all canvases other than title
         tutorial_buttons.instance.gameObject.SetActive(false);
         settings_buttons.instance.gameObject.SetActive(false);
         pause_buttons.instance.gameObject.SetActive(false);
@@ -62,293 +50,225 @@ public class canvas_control : MonoBehaviour
         ending_buttons.instance.gameObject.SetActive(false);
         in_game_ui.instance.gameObject.SetActive(false);
 
-        Debug.Log("selected set to title from init");
+        //set selected for controller
         if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
 
+        //disable pause and player input
         can_pause = false;
         player.instance.input.enabled = false;
-        
-        Debug.Log("init called");
-    }
-    
-    void Start()
-    {
-        Debug.Log("start init");
-        init();
     }
 
-    [SerializeField] private bool can_pause = false;
-
+    //pause
     void OnPause(InputValue value)
     {
-        if (can_pause)
-        {
-            game_to_pause();
-        }
+        if (can_pause) game_to_pause();
     }
 
+    //level management
+    private void to_level()
+    {
+        //enable player
+        player.instance.gameObject.SetActive(true);
+        player.instance.input.enabled = true;
+        
+        //reset ui and start music
+        in_game_ui.instance.reset();
+        camera.instance.play_level_music();
+        
+        //move game
+        Time.timeScale = 1;
+    }
+
+    private void reset_level()
+    {
+        //reset player
+        player.instance.reset();
+        player.instance.gameObject.SetActive(false);
+        
+        //reset spawner
+        spawner.instance.reset();
+        
+        //next weather and music
+        camera.instance.GetComponentInChildren<weather_machine>().next_state();
+        camera.instance.stop_music();
+    }
+    
+    //screen transitions
     public void title_to_tutorial()
     {
+        //hide title, show tutorial, set selected
         title_buttons.instance.gameObject.SetActive(false);
         tutorial_buttons.instance.gameObject.SetActive(true);
-        
-        Debug.Log("selected set to tutorial from title to tutorial");
         if(use_controller) EventSystem.current.SetSelectedGameObject(tutorial_start_button);
     }
 
     public void title_to_game()
     {
+        //hide title, show game, enable pausing, set selected
         title_buttons.instance.gameObject.SetActive(false);
-        //in_game_ui.instance.GetComponent<Canvas>().enabled = true;
         in_game_ui.instance.gameObject.SetActive(true);
         can_pause = true;
-        
-        
-        player.instance.gameObject.SetActive(true);
-
-        //if no data has been saved, show the controls explanation screen
-        Time.timeScale = 1;
-        
-        in_game_ui.instance.reset();
-        
-        camera.instance.play_level_music();
-
-
-        player.instance.input.enabled = true;
-        
-        Debug.Log("selected set to null from title to game");
         if(use_controller) EventSystem.current.SetSelectedGameObject(null);
+        
+        //start level
+        to_level();
     }
 
     public void tutorial_to_game()
     {
+        //hide tutorial, show game, enable pausing, set selected
         tutorial_buttons.instance.gameObject.SetActive(false);
-        //in_game_ui.instance.GetComponent<Canvas>().enabled = true;
         in_game_ui.instance.gameObject.SetActive(true);
         can_pause = true;
-        
-        
-        player.instance.gameObject.SetActive(true);
-
-        //if no data has been saved, show the controls explanation screen
-        Time.timeScale = 1;
-        
-        in_game_ui.instance.reset();
-        
-        camera.instance.play_level_music();
-
-
-        player.instance.input.enabled = true;
-        
-        
-        Debug.Log("selected set to null from tutorial to game");
         if(use_controller) EventSystem.current.SetSelectedGameObject(null);
+        
+        //start level
+        to_level();
     }
 
     public void title_to_settings()
     {
+        //hide title, show settings, set selected
         title_buttons.instance.gameObject.SetActive(false);
         settings_buttons.instance.gameObject.SetActive(true);
-        
-        
-        Debug.Log("selected set to settings from title to settings");
         if(use_controller) EventSystem.current.SetSelectedGameObject(settings_start_button);
     }
 
     public void settings_to_title()
     {
+        //hide settings, show title, set selected
         settings_buttons.instance.gameObject.SetActive(false);
         title_buttons.instance.gameObject.SetActive(true);
-        
-        Debug.Log("selected set to title from settings to title");
         if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
 
-        //awake_init_pending = true;
-        in_game_ui.instance.gameObject.SetActive(false);
         
+        //reset player
         player.instance.reset();
+        player.instance.gameObject.SetActive(false);
         
         //reset spawner
         spawner.instance.reset();
         
-        //next weather
-        //camera.instance.GetComponentInChildren<weather_machine>().next_state();
-        
-        //upgrades.instance.next_run(true);
-        player.instance.gameObject.SetActive(false);
+        //stop music
         camera.instance.stop_music();
-        
-        
-        
-        
     }
 
     public void game_to_pause()
     {
+        //show pause, hide game, disable pausing, set selected
         pause_buttons.instance.gameObject.SetActive(true);
         in_game_ui.instance.gameObject.SetActive(false);
         can_pause = false;
-        
-        Time.timeScale = 0;
-        camera.instance.pause_music();
-
-
-        player.instance.input.enabled = false;
-        
-        
-        Debug.Log("selected set to pause from game to pause");
         if(use_controller) EventSystem.current.SetSelectedGameObject(pause_start_button);
+        
+        //disable player input and music
+        player.instance.input.enabled = false;
+        camera.instance.pause_music();
+        
+        //stop game
+        Time.timeScale = 0;
     }
 
     public void pause_to_settings()
     {
+        //hide pause, show settings, set selected
         pause_buttons.instance.gameObject.SetActive(false);
         settings_buttons.instance.gameObject.SetActive(true);
-        
-        Debug.Log("selected set to settings from pause to settings");
         if(use_controller) EventSystem.current.SetSelectedGameObject(settings_start_button);
     }
 
     public void settings_to_pause()
     {
+        //hide settings, show pause, set selected
         settings_buttons.instance.gameObject.SetActive(false);
         pause_buttons.instance.gameObject.SetActive(true);
-        
-        Debug.Log("selected set to pause from settings to pause");
         if(use_controller) EventSystem.current.SetSelectedGameObject(pause_start_button);
     }
 
     public void pause_to_title()
     {
-        //SceneManager.LoadScene(0);
-        
+        //hide pause, show title, set selected
         pause_buttons.instance.gameObject.SetActive(false);
-        in_game_ui.instance.gameObject.SetActive(false);
         title_buttons.instance.gameObject.SetActive(true);
-        
-        
-        //upgrades.instance.next_run(true);
-        //player.instance.gameObject.SetActive(false);
-        //camera.instance.stop_music();
-        
-        
-        player.instance.reset();
-        
-        //reset spawner
-        spawner.instance.reset();
-        
-        //next weather
-        camera.instance.GetComponentInChildren<weather_machine>().next_state();
-        
-        //upgrades.instance.next_run(true);
-        player.instance.gameObject.SetActive(false);
-        camera.instance.stop_music();
-        
-        
-        Debug.Log("selected set to start from pause to title");
         if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
-
-        //awake_init_pending = true;
+        
+        //level reset
+        reset_level();
     }
 
     public void pause_to_game()
     {
+        //hide pause, show game, enable pausing, set selected
         pause_buttons.instance.gameObject.SetActive(false);
         in_game_ui.instance.gameObject.SetActive(true);
         can_pause = true;
-
-
-        player.instance.input.enabled = true;
-        
-        
-        Debug.Log("selected set to null from pause to game");
         if(use_controller) EventSystem.current.SetSelectedGameObject(null);
+
+        //enable player input
+        player.instance.input.enabled = true;
     }
 
     public void game_to_upgrades()
     {
+        //hide game, show upgrades, disable pausing, set selected
         in_game_ui.instance.gameObject.SetActive(false);
         upgrades.instance.gameObject.SetActive(true);
         can_pause = false;
-
-
-        player.instance.input.enabled = false;
-        
-        
-        Debug.Log("selected set to upgrade from game to upgrade");
         if(use_controller) EventSystem.current.SetSelectedGameObject(upgrade_start_button);
         else EventSystem.current.SetSelectedGameObject(null);
+
+        //disable player input
+        player.instance.input.enabled = false;
     }
 
     public void upgrades_to_game()
     {
+        //hide upgrades, show game, enable pausing, set selected
         upgrades.instance.gameObject.SetActive(false);
         in_game_ui.instance.gameObject.SetActive(true);
         can_pause = true;
-        
-        //next run stuff
-        Time.timeScale = 1;
-        in_game_ui.instance.saved_text_pending = true;
-        camera.instance.play_level_music();
-        save_data.instance.save_player_data();
+        if(use_controller) EventSystem.current.SetSelectedGameObject(null);
         
         
+        //reset player
         player.instance.reset();
+        player.instance.input.enabled = true;
         
         //reset spawner
         spawner.instance.reset();
         
-        //next weather
-        camera.instance.GetComponentInChildren<weather_machine>().next_state();
-
-
-
-        player.instance.input.enabled = true;
-
+        //save data
+        save_data.instance.save_player_data();
+        in_game_ui.instance.saved_text_pending = true;
         
-        Debug.Log("selected set to null from upgrades to game");
-        if(use_controller) EventSystem.current.SetSelectedGameObject(null);
+        //next weather and music
+        camera.instance.play_level_music();
+        camera.instance.GetComponentInChildren<weather_machine>().next_state();
+        
+        //move game
+        Time.timeScale = 1;
     }
 
     public void game_to_end()
     {
+        //hide game, show end, disable pausing, set selected
         in_game_ui.instance.gameObject.SetActive(false);
         ending_buttons.instance.gameObject.SetActive(true);
         can_pause = false;
-
-
-        player.instance.input.enabled = false;
-        
-        
-        Debug.Log("selected set to end from game to end");
         if(use_controller) EventSystem.current.SetSelectedGameObject(end_start_button);
+        
+        //disable player input
+        player.instance.input.enabled = false;
     }
 
     public void end_to_title()
     {
+        //hide end, show title, set selected
         ending_buttons.instance.gameObject.SetActive(false);
-        in_game_ui.instance.gameObject.SetActive(false);
         title_buttons.instance.gameObject.SetActive(true);
-        
-        
-        
-        
-        player.instance.reset();
-        
-        //reset spawner
-        spawner.instance.reset();
-        
-        //next weather
-        camera.instance.GetComponentInChildren<weather_machine>().next_state();
-        
-        //upgrades.instance.next_run(true);
-        player.instance.gameObject.SetActive(false);
-        camera.instance.stop_music();
-        
-        
-        
-        
-        Debug.Log("selected set title from end to title");
         if(use_controller) EventSystem.current.SetSelectedGameObject(title_start_button);
+        
+        //level reset
+        reset_level();
     }
 }
